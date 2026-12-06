@@ -7,3 +7,4 @@
 
 - [009-callback-reminder/SPEC-v0.1.md](009-callback-reminder/SPEC-v0.1.md) — 2026-12-06 01:26:35
 - [009-callback-reminder/SPEC-v0.2.md](009-callback-reminder/SPEC-v0.2.md) — 2026-12-06 09:14:36
+- [009-callback-reminder/ACCEPTANCE.md](009-callback-reminder/ACCEPTANCE.md) — 2026-12-06 09:14:40
