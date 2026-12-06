@@ -1,0 +1,28 @@
+# E02 零网络证据
+
+生成时间: 2026-12-06T13:16:07.873Z
+
+## 1) 源码网络相关 import 扫描
+```
+文件: ginger_calc.py
+全部 import 行:
+  from dataclasses import dataclass
+  from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, getcontext
+  from typing import Optional
+  import tkinter as tk
+
+其中网络相关: **无**
+```
+
+## 2) 断网状态下运行（用 socket 拦截模拟完全断网）
+```
+网络已封死（socket.socket / create_connection / getaddrinfo 全部拦截）
+计算仍正常:
+  单位成本 = 3.410526315789473684210526316
+  目标售价 = 4.092631578947368421052631579
+  预计毛利 = 648
+RESULT=计算成功，未使用网络
+```
+
+## 判定
+**PASS** —— 源码无网络 import，断网状态下计算正常

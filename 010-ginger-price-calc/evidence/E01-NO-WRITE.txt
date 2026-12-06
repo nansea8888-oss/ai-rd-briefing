@@ -1,0 +1,90 @@
+# E01 零数据落盘证据
+
+生成时间: 2026-12-06T13:16:07.752Z
+
+## 运行前文件清单（项目目录，25 个）
+```
+.gitignore
+README.md
+_过程/PROJECT.json
+_过程/acceptance/VERDICT-01.md
+_过程/architect/DECISIONS.md
+_过程/architect/LOG.md
+_过程/architect/OPEN.md
+_过程/architect/ROLE.md
+_过程/architect/STATE.json
+_过程/evidence/D01-STARTUP.txt
+_过程/evidence/D02-RECALC.txt
+_过程/evidence/SELFTEST-OUTPUT.txt
+_过程/evidence/selftest_t01.py
+_过程/spec/ACCEPTANCE.md
+_过程/spec/CHATGPT-REVIEW-01.md
+_过程/spec/CHATGPT-REVIEW-02-v02.md
+_过程/spec/CHATGPT-REVIEW-03-v03.md
+_过程/spec/CHATGPT-REVIEW-04-final.md
+_过程/spec/SPEC-v0.1.md
+_过程/spec/SPEC-v0.3.md
+_过程/spec/T01-DELIVERY-REPORT.md
+_过程/spec/TASK-T01.md
+ginger_calc.py
+tests/test_calc.py
+启动-生姜计算器.bat
+```
+
+## 运行前临时目录中含 ginger 的文件（10 个）
+```
+dsh-briefing/010-ginger-price-calc/ACCEPTANCE.md
+dsh-briefing/010-ginger-price-calc/README.md
+dsh-briefing/010-ginger-price-calc/SPEC-v0.1.md
+dsh-briefing/010-ginger-price-calc/SPEC-v0.2.md
+dsh-briefing/010-ginger-price-calc/SPEC-v0.3.md
+dsh-briefing/010-ginger-price-calc/T01-DELIVERY-REPORT.md
+dsh-briefing/010-ginger-price-calc/ginger_calc.py
+dsh-briefing/010-ginger-price-calc/tests/test_calc.py
+dsh-briefing/010-ginger-price-calc/启动-生姜计算器.bat
+mk-ginger.cjs
+```
+
+## 连算 3 次的输出
+```
+第1次: 总成本=3240 毛利=648
+第2次: 总成本=3243 毛利=648.6
+第3次: 总成本=3246 毛利=649.2
+```
+
+## 运行后文件清单（项目目录，25 个）
+```
+.gitignore
+README.md
+_过程/PROJECT.json
+_过程/acceptance/VERDICT-01.md
+_过程/architect/DECISIONS.md
+_过程/architect/LOG.md
+_过程/architect/OPEN.md
+_过程/architect/ROLE.md
+_过程/architect/STATE.json
+_过程/evidence/D01-STARTUP.txt
+_过程/evidence/D02-RECALC.txt
+_过程/evidence/SELFTEST-OUTPUT.txt
+_过程/evidence/selftest_t01.py
+_过程/spec/ACCEPTANCE.md
+_过程/spec/CHATGPT-REVIEW-01.md
+_过程/spec/CHATGPT-REVIEW-02-v02.md
+_过程/spec/CHATGPT-REVIEW-03-v03.md
+_过程/spec/CHATGPT-REVIEW-04-final.md
+_过程/spec/SPEC-v0.1.md
+_过程/spec/SPEC-v0.3.md
+_过程/spec/T01-DELIVERY-REPORT.md
+_过程/spec/TASK-T01.md
+ginger_calc.py
+tests/test_calc.py
+启动-生姜计算器.bat
+```
+
+## 差异分析
+- 新增文件: **无**
+- 删除文件: 无
+- 临时目录新增: **无**
+
+## 判定
+**PASS** —— 连算 3 次没有产生任何数据文件
