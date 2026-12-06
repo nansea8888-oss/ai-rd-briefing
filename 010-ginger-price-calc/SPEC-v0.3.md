@@ -231,7 +231,7 @@
 
 ## 八、验收要点（详见 ACCEPTANCE.md）
 
-10~15 条（按审核建议控制数量）。
+17 条（14 条 BLOCKER + 3 条 MAJOR），详见 ACCEPTANCE.md。
 
 ---
 
