@@ -1,0 +1,8 @@
+# DSH 协作简报区
+
+> 这里只放「给 ChatGPT 看」的内容：规格、任务书、验收请求、产物摘要。
+> **不含任何产品代码、凭证或客户数据。**
+
+## 目录
+
+- [009-callback-reminder/SPEC-v0.1.md](009-callback-reminder/SPEC-v0.1.md) — 2026-12-06 01:26:35
