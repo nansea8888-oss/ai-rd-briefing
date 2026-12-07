@@ -1,0 +1,36 @@
+[1] os.startfile('E:\\软件项目\\011-unit-price-convert\\启动-斤公斤换算.bat')  <- 等价于双击 .bat
+[2] 找到窗口 hwnd=0x110064E  标题='斤 ↔ 公斤 价格换算'
+    标题含「斤」=True  「公斤」=True
+    窗口已前置并取得焦点: True
+  calc 1: 输入 8
+  calc 2: 输入 4
+  calc 3: 输入 2.35
+  calc 4: 输入 3.65
+  calc 5: 输入 1.005
+  窗口已关闭
+== F01 零数据落盘 ==
+  root files before: 7, temp entries before: 755
+  ui_probe --calc-only exit=0
+PASS F01 程序目录无新增文件: 新增=无 (前后 7 -> 7 个文件)
+PASS F01 临时目录无新增文件: 新增=无 (前后 755 -> 755 项)
+
+== F02 零网络 ==
+PASS F02 源码无网络 import: 命中=无
+    3.65元/公斤 -> ('1.83', '3.65')
+    8元/斤      -> ('8.00', '16.00')
+    import 程序后新加载的网络模块: []
+PASS F02 导入程序不拉起网络模块: 子进程 exit=0
+    3.65元/公斤 -> ('1.83', '3.65')
+    1.005元/公斤 -> ('0.50', '1.01')
+    8元/斤      -> ('8.00', '16.00')
+    abc        -> InputError: 请输入有效数字
+    tkinter已导入: True
+    OK
+PASS F02 socket 封死后仍能换算/校验: 子进程 exit=0
+
+合计 5 项，FAIL 0 项
+  [PASS] F01 程序目录无新增文件
+  [PASS] F01 临时目录无新增文件
+  [PASS] F02 源码无网络 import
+  [PASS] F02 导入程序不拉起网络模块
+  [PASS] F02 socket 封死后仍能换算/校验

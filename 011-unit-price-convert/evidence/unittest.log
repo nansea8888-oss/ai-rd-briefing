@@ -1,0 +1,31 @@
+test_A01_8_yuan_per_kg (test_convert.TestConvertCorrectness.test_A01_8_yuan_per_kg) ... ok
+test_A02_4_yuan_per_jin (test_convert.TestConvertCorrectness.test_A02_4_yuan_per_jin) ... ok
+test_A03_2_35_yuan_per_jin (test_convert.TestConvertCorrectness.test_A03_2_35_yuan_per_jin) ... ok
+test_A04_3_65_yuan_per_kg (test_convert.TestConvertCorrectness.test_A04_3_65_yuan_per_kg) ... ok
+test_C01_empty (test_convert.TestInputValidation.test_C01_empty) ... ok
+test_C02_not_a_number (test_convert.TestInputValidation.test_C02_not_a_number) ... ok
+test_C03_not_positive (test_convert.TestInputValidation.test_C03_not_positive) ... ok
+test_C04_nan_inf_rejected_no_nan_displayed (test_convert.TestInputValidation.test_C04_nan_inf_rejected_no_nan_displayed) ... ok
+test_C05_too_large (test_convert.TestInputValidation.test_C05_too_large) ... ok
+test_decimal_parsing_not_float (test_convert.TestInputValidation.test_decimal_parsing_not_float) ... ok
+test_range_boundaries_ok (test_convert.TestInputValidation.test_range_boundaries_ok) ... ok
+test_C_ui_invalid_clears_previous_result (test_convert.TestRealtimeUI.test_C_ui_invalid_clears_previous_result) ... ok
+test_D01_realtime_without_button (test_convert.TestRealtimeUI.test_D01_realtime_without_button) ... ok
+test_D02_switch_unit_recalcs (test_convert.TestRealtimeUI.test_D02_switch_unit_recalcs) ... ok
+test_D03_clear_resets_to_placeholder (test_convert.TestRealtimeUI.test_D03_clear_resets_to_placeholder) ... ok
+test_E01_title_mentions_both_units (test_convert.TestRealtimeUI.test_E01_title_mentions_both_units) ... ok
+test_E02_highlight_follows_unit (test_convert.TestRealtimeUI.test_E02_highlight_follows_unit) ... ok
+test_B01_half_up_not_bankers (test_convert.TestRounding.test_B01_half_up_not_bankers) ... ok
+test_B02_1_005_per_kg (test_convert.TestRounding.test_B02_1_005_per_kg) ... ok
+test_no_premature_rounding_in_middle (test_convert.TestRounding.test_no_premature_rounding_in_middle) ... ok
+test_quantize_uses_half_up_object (test_convert.TestRounding.test_quantize_uses_half_up_object) ... ok
+test_two_decimals_always (test_convert.TestRounding.test_two_decimals_always) ... ok
+test_no_builtin_round (test_convert.TestSourceConstraints.test_no_builtin_round) ... ok
+test_no_file_writing (test_convert.TestSourceConstraints.test_no_file_writing) ... ok
+test_no_float_conversion (test_convert.TestSourceConstraints.test_no_float_conversion) ... ok
+test_no_network_import (test_convert.TestSourceConstraints.test_no_network_import) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.372s
+
+OK

@@ -1,0 +1,59 @@
+[1] os.startfile('E:\\软件项目\\011-unit-price-convert\\启动-斤公斤换算.bat')  <- 等价于双击 .bat
+[2] 找到窗口 hwnd=0x2D714E2  标题='斤 ↔ 公斤 价格换算'
+    标题含「斤」=True  「公斤」=True
+    窗口已前置并取得焦点: True
+
+[E01] 窗口出现 & 标题检查完成
+  [shot] E01-launch                   E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\E01-launch.png (PrintWindow=1)
+
+[C01] 空输入
+  [shot] C01-empty                    E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C01-empty.png (PrintWindow=1)
+
+[C02] abc
+  [shot] C02-abc                      E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C02-abc.png (PrintWindow=1)
+
+[C03] 0 / -5
+  [shot] C03a-zero                    E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C03a-zero.png (PrintWindow=1)
+  [shot] C03b-negative                E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C03b-negative.png (PrintWindow=1)
+
+[C04] nan / inf / -inf
+    (re-activate #1 -> foreground=True)
+  [shot] C04a-nan                     E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C04a-nan.png (PrintWindow=1)
+  [shot] C04b-inf                     E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C04b-inf.png (PrintWindow=1)
+  [shot] C04c-minus-inf               E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C04c-minus-inf.png (PrintWindow=1)
+
+[C05] 2000000
+  [shot] C05-too-large                E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\C05-too-large.png (PrintWindow=1)
+
+[A01] 8 元/公斤（默认单位 元/斤，先看 8.00/16.00）
+  [shot] A01-pre-8-jin                E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\A01-pre-8-jin.png (PrintWindow=1)
+  [shot] A01-8-per-kg                 E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\A01-8-per-kg.png (PrintWindow=1)
+
+[D02] 只切单位，价格不变
+  [shot] D02-switch-back-to-jin       E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\D02-switch-back-to-jin.png (PrintWindow=1)
+
+[A02] 4 元/斤
+    (re-activate #2 -> foreground=True)
+  [shot] A02-4-per-jin                E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\A02-4-per-jin.png (PrintWindow=1)
+
+[A03] 2.35 元/斤
+  [shot] A03-2.35-per-jin             E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\A03-2.35-per-jin.png (PrintWindow=1)
+
+[A04 / B01] 3.65 元/公斤 -> 斤价 1.83
+  [shot] A04-B01-3.65-per-kg          E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\A04-B01-3.65-per-kg.png (PrintWindow=1)
+
+[B02] 1.005 元/公斤 -> 斤价 0.50
+    (re-activate #3 -> foreground=True)
+  [shot] B02-1.005-per-kg             E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\B02-1.005-per-kg.png (PrintWindow=1)
+
+[D01] 只在输入框里改数字（不点任何按钮）
+  [shot] D01-edit-recalc-backspace    E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\D01-edit-recalc-backspace.png (PrintWindow=1)
+  [shot] D01b-edit-recalc-retype      E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\D01b-edit-recalc-retype.png (PrintWindow=1)
+
+[D03] 先算出结果再清空输入框
+  [shot] D03-cleared                  E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots\D03-cleared.png (PrintWindow=1)
+
+[E02] 高亮：见 A01/A02/D02 三张图里当前单位那行加粗深色
+    窗口几何: left=26 top=26 right=334 bottom=336 (308x310)
+
+全部步骤完成，截图目录：E:\软件项目\011-unit-price-convert\_过程\evidence\screenshots
