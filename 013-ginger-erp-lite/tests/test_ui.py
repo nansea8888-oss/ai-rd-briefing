@@ -25,14 +25,11 @@ class UiBase(unittest.TestCase):
         self.app.withdraw()
         self.errors = []
         self.infos = []
-        self.ask_answer = True
         self._patchers = [
             mock.patch.object(messagebox, 'showerror',
                               side_effect=lambda *a, **k: self.errors.append(a)),
             mock.patch.object(messagebox, 'showinfo',
                               side_effect=lambda *a, **k: self.infos.append(a)),
-            mock.patch.object(messagebox, 'askyesno',
-                              side_effect=lambda *a, **k: self.ask_answer),
         ]
         for patcher in self._patchers:
             patcher.start()
@@ -120,25 +117,7 @@ class PurchaseUiTest(UiBase):
         row = tab.table.tree.item(tab.table.tree.get_children()[0], 'values')
         self.assertEqual(row[1], '2025-11-01')
 
-    def test_b05_delete_cancel_keeps_row(self):
-        self.fill_purchase('2025-11-01', '张三', '小黄姜', '10', '3')
-        self.app.purchase_tab.btn_save.invoke()
-        tab = self.app.purchase_tab
-        tab.table.tree.selection_set(tab.table.tree.get_children()[0])
-        self.ask_answer = False
-        tab.btn_delete.invoke()
-        self.assertEqual(tab.table.count(), 1)
-        self.assertEqual(self.env.count_purchases(), 1)
-
-    def test_c07_delete_confirm_removes_row(self):
-        self.fill_purchase('2025-11-01', '张三', '小黄姜', '10', '3')
-        self.app.purchase_tab.btn_save.invoke()
-        tab = self.app.purchase_tab
-        tab.table.tree.selection_set(tab.table.tree.get_children()[0])
-        self.ask_answer = True
-        tab.btn_delete.invoke()
-        self.assertEqual(tab.table.count(), 0)
-        self.assertEqual(self.env.count_purchases(), 0)
+    # B05 / C07 的确认框取证见 tests/test_native_dialogs.py（真实 #32770，不替换）
 
 
 class SaleUiTest(UiBase):
@@ -169,17 +148,7 @@ class SaleUiTest(UiBase):
         tab.btn_query.invoke()
         self.assertEqual(tab.table.count(), 1)
 
-    def test_c05_c06_delete_sale(self):
-        self.fill_sale('2025-12-02', '李四', '小黄姜', '10', '5')
-        self.app.sale_tab.btn_save.invoke()
-        tab = self.app.sale_tab
-        tab.table.tree.selection_set(tab.table.tree.get_children()[0])
-        self.ask_answer = False
-        tab.btn_delete.invoke()
-        self.assertEqual(self.env.count_sales(), 1)
-        self.ask_answer = True
-        tab.btn_delete.invoke()
-        self.assertEqual(self.env.count_sales(), 0)
+    # C05 / C06 的确认框取证见 tests/test_native_dialogs.py（真实 #32770，不替换）
 
     def test_d03_profit_shown_estimated_marks(self):
         self.env.add_purchase('2025-12-01', '张三', '小黄姜', '100', '2')
@@ -195,6 +164,41 @@ class SaleUiTest(UiBase):
         values = [tab.table.tree.item(item, 'values')
                   for item in tab.table.tree.get_children()]
         self.assertTrue(any('成本未知' in str(row[8]) for row in values))
+
+    def _sale_row(self, item):
+        return self.app.sale_tab.table.tree.item(item, 'values')
+
+    def test_d06_estimated_row_orange(self):
+        self.env.add_purchase('2026-05-01', '张三', '小黄姜', '100', '2')
+        self.env.add_sale('2026-05-02', '李四', '小黄姜', '150', '5')  # 部分超卖
+        tab = self.app.sale_tab
+        tab.refresh()
+        item = tab.table.tree.get_children()[0]
+        values = self._sale_row(item)
+        tags = tab.table.tree.item(item, 'tags')
+        self.assertIn('estimated', tags)
+        self.assertEqual(values[8], '450.00（估算）')
+        self.assertEqual(values[9], '估算')
+        # 实际颜色值：ESTIMATED 橙色
+        color = tab.table.tree.tag_configure('estimated')['foreground']
+        self.assertEqual(color, '#C87000')
+        print('\nD06 标记=t%s 颜色=%s 毛利=%s 标记列=%s'
+              % (tags, color, values[8], values[9]))
+
+    def test_d07_unknown_row_red(self):
+        self.env.add_sale('2026-05-03', '王五', '小黄姜', '100', '3')  # 无进货
+        tab = self.app.sale_tab
+        tab.refresh()
+        item = tab.table.tree.get_children()[0]
+        values = self._sale_row(item)
+        tags = tab.table.tree.item(item, 'tags')
+        self.assertIn('unknown', tags)
+        self.assertEqual(values[8], '300.00（成本未知）')
+        self.assertEqual(values[9], '成本未知')
+        color = tab.table.tree.tag_configure('unknown')['foreground']
+        self.assertEqual(color, '#B00020')
+        print('D07 标记=t%s 颜色=%s 毛利=%s 标记列=%s'
+              % (tags, color, values[8], values[9]))
 
 
 class InventoryUiTest(UiBase):
@@ -322,34 +326,64 @@ class ReadOnlyUiTest(UiBase):
         self.env.db.enter_read_only('测试：只读保护')
         self.app.update_protection()
         self.assertEqual(self.app.protection_var.get(), '⚠ 只读保护模式')
-
-        self.errors[:] = []
-        self.fill_purchase('2025-11-02', '李四', '小黄姜', '10', '3')
-        self.app.purchase_tab.btn_save.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
-
-        self.fill_sale('2025-11-03', '王五', '小黄姜', '10', '5')
-        self.app.sale_tab.btn_save.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
+        self.assertEqual(self.app.protection_label.cget('fg'), '#B00020')
 
         tab = self.app.purchase_tab
         tab.table.tree.selection_set(tab.table.tree.get_children()[0])
-        tab.btn_delete.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
 
-        with mock.patch.object(filedialog, 'askopenfilename', return_value=path):
-            self.app.purchase_tab.btn_import.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
+        def op_purchase():
+            self.fill_purchase('2025-11-02', '李四', '小黄姜', '10', '3')
+            tab.btn_save.invoke()
 
-        self.app.tools_tab.btn_backup.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
+        def op_sale():
+            self.fill_sale('2025-11-03', '王五', '小黄姜', '10', '5')
+            self.app.sale_tab.btn_save.invoke()
 
-        with mock.patch.object(filedialog, 'askopenfilename', return_value=backup):
-            self.app.tools_tab.btn_restore.invoke()
-        self.assertIn('数据库处于异常状态，请人工处理', self.last_error())
+        def op_delete():
+            tab.btn_delete.invoke()
 
-        # 查看功能仍可用
-        self.assertEqual(self.app.purchase_tab.table.count(), 1)
+        def op_import():
+            with mock.patch.object(filedialog, 'askopenfilename', return_value=path):
+                tab.btn_import.invoke()
+
+        def op_backup():
+            self.app.tools_tab.btn_backup.invoke()
+
+        def op_restore():
+            with mock.patch.object(filedialog, 'askopenfilename', return_value=backup):
+                self.app.tools_tab.btn_restore.invoke()
+
+        operations = [
+            ('录入进货', op_purchase),
+            ('录入销售', op_sale),
+            ('删除', op_delete),
+            ('CSV 导入', op_import),
+            ('手动备份', op_backup),
+            ('恢复', op_restore),
+        ]
+        for name, operation in operations:
+            # 每次操作前清空错误记录 → 每种操作独立产生且只产生一条拒绝提示
+            self.errors[:] = []
+            operation()
+            self.assertEqual(len(self.errors), 1,
+                             '%s 应恰好弹一次拒绝提示，实际 %d 次'
+                             % (name, len(self.errors)))
+            self.assertIn('数据库处于异常状态，请人工处理',
+                          str(self.errors[0][1]), name)
+            print('\nF13 %s → 拒绝提示=%r' % (name, str(self.errors[0][1])))
+
+        # 查看功能仍可用：清空列表后执行一次真实查询（不是只看旧行数）
+        tab.table.clear()
+        tab.table.refresh()
+        self.assertEqual(tab.table.count(), 0)
+        set_entry(tab.entries['f_supplier'], '张三')
+        tab.btn_query.invoke()
+        self.assertEqual(tab.table.count(), 1)
+        row = tab.table.tree.item(tab.table.tree.get_children()[0], 'values')
+        self.assertEqual(row[1], '2025-11-01')
+        self.assertEqual(row[2], '张三')
+        print('F13 只读下真实查询：清空列表→按供应商查询→%d 行 %s'
+              % (tab.table.count(), row[:4]))
 
     def test_f14b_restore_degraded_status(self):
         self.env.db.enter_read_only('测试：审计与降级日志均失败')
@@ -377,20 +411,133 @@ class ReadOnlyUiTest(UiBase):
 
 
 class RestoreUiTest(UiBase):
-    def test_f05_restore_via_tools_tab(self):
-        self.fill_purchase('2025-01-01', '张三', '小黄姜', '100', '2')
-        self.app.purchase_tab.btn_save.invoke()
+    # F05 的确认框取证见 tests/test_native_dialogs.py（真实 #32770，不替换）
+    pass
+
+
+class ReportRefreshAfterRestoreTest(UiBase):
+    """R01 / F16：恢复后所有依赖数据库的标签页（含 4 个报表页）都不得残留旧数据。"""
+
+    def _month_rows(self):
+        rows = {}
+        for item in self.app.report_tab.table.tree.get_children():
+            values = self.app.report_tab.table.tree.item(item, 'values')
+            rows[values[0]] = values[1]
+        return rows
+
+    def _setup_report(self):
+        self.env.add_purchase('2026-03-05', '张三', '小黄姜', '100', '3')
+        self.env.add_sale('2026-03-20', '王五', '小黄姜', '60', '5')
         backup, error = self.env.db.make_backup()
         self.assertIsNone(error)
-        self.fill_purchase('2025-01-02', '李四', '小黄姜', '50', '3')
-        self.app.purchase_tab.btn_save.invoke()
-        self.assertEqual(self.env.count_purchases(), 2)
+        tab = self.app.report_tab
+        set_entry(tab.entry_month, '2026-03')
+        tab.btn_month.invoke()
+        self.assertEqual(self._month_rows()['月销售额'], '300.00')
+        # 恢复前又录了两笔 → 报表变脏
+        self.env.add_purchase('2026-03-25', '李四', '小黄姜', '100', '4')
+        self.env.add_sale('2026-03-26', '赵六', '小黄姜', '50', '8')
+        self.app.refresh_all()
+        self.assertEqual(self._month_rows()['月销售额'], '700.00')
+        return backup
 
-        with mock.patch.object(filedialog, 'askopenfilename', return_value=backup):
-            self.app.tools_tab.btn_restore.invoke()
-        self.assertEqual(self.env.count_purchases(), 1)
+    def test_f16_normal_restore_refreshes_report(self):
+        backup = self._setup_report()
+        result = self.env.db.restore(backup)
+        self.assertTrue(result['ok'], result)
+        self.app.after_restore(result)
+        rows = self._month_rows()
+        self.assertEqual(rows['月销售额'], '300.00')
+        self.assertEqual(rows['月进货额'], '300.00')
+        tab = self.app.report_tab
+        self.assertNotIn('700', str(tab.export_rows))
         self.assertEqual(self.app.purchase_tab.table.count(), 1)
-        self.assertTrue(self.infos)
+        self.assertEqual(self.env.count_sales(), 1)
+        print('\nF16① 正常恢复后报表=%s（恢复前脏值 700.00 已消失）' % rows)
+
+    def test_f16_all_four_reports_refresh_after_restore(self):
+        """4 个报表入口逐个验证：恢复后展示区的旧数据必须被重载替换。"""
+        self.env.add_purchase('2026-03-05', '张三', '小黄姜', '100', '3')
+        self.env.add_sale('2026-03-20', '王五', '小黄姜', '60', '5')
+        self.env.add_purchase('2026-04-10', '李四', '大黄姜', '50', '4')
+        backup, error = self.env.db.make_backup()
+        self.assertIsNone(error)
+        tab = self.app.report_tab
+
+        def table_rows():
+            return [tuple(tab.table.tree.item(item, 'values'))
+                    for item in tab.table.tree.get_children()]
+
+        entries = [
+            ('月度汇总', lambda: (set_entry(tab.entry_month, '2026-03'),
+                                  tab.btn_month.invoke())),
+            ('品种分析', tab.btn_variety.invoke),
+            ('供应商分析', tab.btn_supplier.invoke),
+            ('客户分析', tab.btn_customer.invoke),
+        ]
+        for name, action in entries:
+            with self.subTest(report=name):
+                # 每个入口从同一个备份基线开始（互不影响）
+                baseline = self.env.db.restore(backup)
+                self.assertTrue(baseline['ok'], baseline)
+                self.app.after_restore(baseline)
+                action()
+                original = table_rows()
+                self.assertGreaterEqual(len(original), 1)
+                # 造脏数据（显示月份 2026-03 内）后报表必须变化
+                self.env.add_purchase('2026-03-28', '赵六', '老姜', '30', '5')
+                self.env.add_sale('2026-03-29', '孙七', '老姜', '10', '9')
+                self.app.refresh_all()
+                dirty = table_rows()
+                self.assertNotEqual(dirty, original, '%s 脏数据未体现' % name)
+                # 恢复 → 展示区必须回到备份时点
+                result = self.env.db.restore(backup)
+                self.assertTrue(result['ok'], result)
+                self.app.after_restore(result)
+                self.assertEqual(table_rows(), original,
+                                 '%s 恢复后仍残留旧数据' % name)
+                print('\nF16 报表入口 %s：脏数据 %d 行 → 恢复后 %d 行（与备份时点一致）'
+                      % (name, len(dirty), len(table_rows())))
+
+    def test_f16_first_refresh_failure_forces_reload(self):
+        backup = self._setup_report()
+        result = self.env.db.restore(backup)
+        self.assertTrue(result['ok'], result)
+        real_refresh = self.app.refresh_all
+        calls = {'n': 0}
+
+        def flaky():
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise RuntimeError('注入：首次刷新失败')
+            return real_refresh()
+
+        with mock.patch.object(self.app, 'refresh_all', side_effect=flaky):
+            self.app.after_restore(result)
+        self.assertEqual(calls['n'], 2)
+        self.assertFalse(self.env.db.read_only)
+        self.assertEqual(self._month_rows()['月销售额'], '300.00')
+        self.assertEqual(self.app.purchase_tab.table.count(), 1)
+        print('\nF16② 首次刷新失败→强制重载：refresh_all 调用=%d 次，报表=%s'
+              % (calls['n'], self._month_rows()))
+
+    def test_f16_reload_failure_enters_readonly(self):
+        backup = self._setup_report()
+        result = self.env.db.restore(backup)
+        self.assertTrue(result['ok'], result)
+        with mock.patch.object(self.app, 'refresh_all',
+                               side_effect=RuntimeError('注入：刷新失败')):
+            self.app.after_restore(result)
+        self.assertTrue(self.env.db.read_only)
+        self.assertIn('只读保护', self.app.protection_var.get())
+        self.assertIn('请重启程序', str(self.errors[-1][1]))
+        # 所有标签页旧数据（含报表）都已清空，不残留恢复前数字
+        self.assertEqual(self.app.purchase_tab.table.count(), 0)
+        self.assertEqual(self.app.sale_tab.table.count(), 0)
+        self.assertEqual(self.app.inventory_tab.table.count(), 0)
+        self.assertEqual(self.app.report_tab.table.count(), 0)
+        self.assertEqual(self.app.tools_tab.table.count(), 0)
+        print('\nF16③ 重载失败→只读保护：所有标签页已清空（报表行数=0）')
 
 
 class StartupWarningTest(unittest.TestCase):

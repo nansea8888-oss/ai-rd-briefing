@@ -205,6 +205,7 @@ class App(tk.Tk):
         self.notebook.add(self.report_tab, text='报表')
         self.notebook.add(self.tools_tab, text='数据库')
         self.notebook.bind('<<NotebookTabChanged>>', self.on_tab_changed)
+        self._last_tab = self.purchase_tab
         self.rowconfigure(0, weight=1)
         self.columnconfigure(0, weight=1)
 
@@ -247,12 +248,18 @@ class App(tk.Tk):
         self.purchase_tab.refresh()
         self.sale_tab.refresh()
         self.inventory_tab.refresh()
+        self.report_tab.refresh()
         self.tools_tab.refresh_audit()
         self.update_protection()
 
     def _force_reload(self):
-        for tab in (self.purchase_tab, self.sale_tab, self.inventory_tab):
+        """F16：清空所有依赖数据库的标签页（含报表）后重新加载。"""
+        for tab in (self.purchase_tab, self.sale_tab, self.inventory_tab,
+                    self.report_tab, self.tools_tab):
             tab.table.clear()
+        self.report_tab.export_header = []
+        self.report_tab.export_rows = []
+        self.report_tab.hint_var.set('')
         self.refresh_all()
         self.update()
 
@@ -261,10 +268,19 @@ class App(tk.Tk):
             current = self.notebook.nametowidget(self.notebook.select())
         except Exception:
             return
-        if current is self.sale_tab:
+        if current is getattr(self, '_last_tab', None):
+            # 同一个标签重复事件（含启动时排队的首次事件）：不刷新，
+            # 避免把用户已选中的行清掉
+            return
+        self._last_tab = current
+        if current is self.purchase_tab:
+            self.purchase_tab.refresh()
+        elif current is self.sale_tab:
             self.sale_tab.refresh()
         elif current is self.inventory_tab:
             self.inventory_tab.refresh()
+        elif current is self.report_tab:
+            self.report_tab.refresh()
         elif current is self.tools_tab:
             self.tools_tab.refresh_audit()
 

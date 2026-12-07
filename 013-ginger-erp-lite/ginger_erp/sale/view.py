@@ -234,6 +234,9 @@ class SaleTab(ttk.Frame):
         self.refresh()
 
     def on_delete(self):
+        if self.db.read_only:
+            self.app.show_readonly_message()
+            return
         values = self.table.selected_values()
         if not values:
             messagebox.showinfo('提示', '请先选中一行', parent=self)

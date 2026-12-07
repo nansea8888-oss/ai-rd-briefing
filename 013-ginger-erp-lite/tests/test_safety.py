@@ -5,11 +5,15 @@ import glob
 import os
 import shutil
 import sqlite3
+import subprocess
+import sys
 import unittest
 
 from ginger_erp.core import db as dbmod
 from ginger_erp.purchase import importer as purchase_importer
 from tests.helpers import (TempEnv, snapshot, snapshot_from_file, write_text)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 PURCHASE_HEADER = '日期,供应商,品种,重量(斤),单价(元/斤),运费(元),损耗率(%),备注\n'
 
@@ -178,13 +182,56 @@ class RestoreTest(unittest.TestCase):
 
     def test_f10_step6_failure_rollback(self):
         before = snapshot(self.env)
-        result = self.env.db.restore(self.backup, fault='copy_back')
-        self.assertFalse(result['ok'])
+        before_hash = dbmod.file_sha256(self.env.db_path)
+        seen = {}
+        state = {'reopen': 0}
+        original_rollback = self.env.db._rollback
+        original_reopen = self.env.db._reopen
+
+        def spy_rollback(pre_path, cause):
+            # 回滚入口先取证：此时主库应当已经被“写了一半”
+            seen['hash_at_rollback'] = dbmod.file_sha256(self.env.db_path)
+            seen['cause'] = cause
+            return original_rollback(pre_path, cause)
+
+        def spy_reopen():
+            state['reopen'] += 1
+            return original_reopen()
+
+        self.env.db._rollback = spy_rollback
+        self.env.db._reopen = spy_reopen
+        try:
+            result = self.env.db.restore(self.backup, fault='copy_back')
+        finally:
+            self.env.db._rollback = original_rollback
+            self.env.db._reopen = original_reopen
+
+        self.assertFalse(result['ok'], result)
         self.assertFalse(result['read_only'])
         self.assertIn('已回滚', result['message'])
+        after_hash = dbmod.file_sha256(self.env.db_path)
+        # ① 故障发生时主库确实已被覆盖（不是“写回之前”抛异常）
+        self.assertNotEqual(seen['hash_at_rollback'], before_hash)
+        # ② 回滚把主库从“写了一半”的坏状态里救回来了
+        self.assertNotEqual(after_hash, seen['hash_at_rollback'])
         self.assertEqual(snapshot(self.env), before)
+        self.assertEqual(snapshot_from_file(result['pre_restore']), before)
         self.assertEqual(self.env.count_purchases(), 2)
         self.assertFalse(self.env.db.read_only)
+        # ③ 回滚后重新连接 + 双重校验
+        self.assertGreaterEqual(state['reopen'], 1)
+        conn = self.env.db.connect()
+        self.assertEqual(
+            conn.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
+        ok, reason = dbmod.validate_db_file(self.env.db_path)
+        self.assertTrue(ok, reason)
+        print('\nF10 主库 SHA256 恢复前      = %s' % before_hash)
+        print('F10 第6步失败瞬间（部分覆盖）= %s' % seen['hash_at_rollback'])
+        print('F10 回滚后                  = %s' % after_hash)
+        print('F10 回滚后数据与恢复前一致=%s（逐字节由 SQLite backup 重建）'
+              % (snapshot(self.env) == before))
+        print('F10 回滚后重连次数=%d integrity_check=ok 结构校验=%s'
+              % (state['reopen'], reason))
 
     def test_f11_step7_failure_rollback(self):
         before = snapshot(self.env)
@@ -246,14 +293,37 @@ class RestoreTest(unittest.TestCase):
         self.assertIn('已记录到文件', result['message'])
         print('\nF14a 降级日志=%s' % os.path.basename(path))
 
-    def test_f14b_both_logs_fail_readonly(self):
+    def test_f14b_restore_log_write_fails_readonly(self):
+        # 真实制造降级日志写入失败：同名目录占位，open(path, 'a') 必失败
+        import datetime
+        import io
+        from contextlib import redirect_stderr
+        log_name = 'restore-log-%s.txt' % datetime.date.today().strftime('%Y%m%d')
+        blocker = os.path.join(self.env.backup_dir, log_name)
+        os.makedirs(blocker)
         source = snapshot_from_file(self.backup)
-        result = self.env.db.restore(self.backup, fault='restore_log')
-        self.assertTrue(result['ok'])
+        buffer = io.StringIO()
+        with redirect_stderr(buffer):
+            result = self.env.db.restore(self.backup, fault='audit')
+        stderr = buffer.getvalue()
+        self.assertTrue(result['ok'], result)
         self.assertTrue(result['read_only'])
         self.assertTrue(self.env.db.read_only)
+        self.assertIn('只读保护', result['message'])
+        self.assertIn('[只读保护]', stderr)
         # 数据已恢复，不得再次回滚
         self.assertEqual(snapshot(self.env), source)
+        self.assertTrue(os.path.isdir(blocker))
+        # 只读后任何写入都被拒（证明没有二次回滚，也没有继续写）
+        with self.assertRaises(dbmod.ReadOnlyError):
+            self.env.add_purchase('2025-01-09', '王五', '小黄姜', '1', '1')
+        with self.assertRaises(dbmod.ReadOnlyError):
+            self.env.db.restore(self.backup)
+        print('\nF14b 降级日志路径=%s 是目录=%s 写入失败=真实'
+              % (os.path.basename(blocker), os.path.isdir(blocker)))
+        print('F14b stderr=%r' % stderr.strip())
+        print('F14b 数据已恢复=%s 只读保护=%s 回复后二次回滚=无'
+              % (snapshot(self.env) == source, self.env.db.read_only))
 
     def test_f15a_pre_restore_failure_main_untouched(self):
         original = self.env.db._copy_db
@@ -265,11 +335,16 @@ class RestoreTest(unittest.TestCase):
         before = dbmod.file_sha256(self.env.db_path)
         result = self.env.db.restore(self.backup)
         self.env.db._copy_db = original
+        after = dbmod.file_sha256(self.env.db_path)
         self.assertFalse(result['ok'])
         self.assertFalse(result['read_only'])
-        self.assertEqual(dbmod.file_sha256(self.env.db_path), before)
+        self.assertEqual(before, after)
         self.assertTrue(os.path.exists(self.backup))
         self.assertEqual(self.env.count_purchases(), 2)
+        print('\nF15a 主库 SHA256（恢复前）=%s' % before)
+        print('F15a 主库 SHA256（失败后）=%s' % after)
+        print('F15a 两值相等=%s 用户历史文件仍在=%s'
+              % (before == after, os.path.exists(self.backup)))
 
     def test_f15b_pre_restore_invalid_deleted(self):
         original = self.env.db._copy_db
@@ -285,14 +360,56 @@ class RestoreTest(unittest.TestCase):
         before = dbmod.file_sha256(self.env.db_path)
         result = self.env.db.restore(self.backup)
         self.env.db._copy_db = original
+        after = dbmod.file_sha256(self.env.db_path)
         self.assertFalse(result['ok'])
         self.assertFalse(result['read_only'])
         self.assertIn('已删除本次无效备份', result['message'])
-        self.assertEqual(dbmod.file_sha256(self.env.db_path), before)
+        self.assertEqual(before, after)
         self.assertEqual(self._pre_restore_files(), [])
         self.assertTrue(os.path.exists(self.backup))
-        print('\nF15b 主库哈希不变=%s 无效preRestore已删=是'
-              % before[:16])
+        print('\nF15b 主库 SHA256（恢复前）=%s' % before)
+        print('F15b 主库 SHA256（失败后）=%s' % after)
+        print('F15b 两值相等=%s 无效preRestore残留=%d 用户文件仍在=%s'
+              % (before == after, len(self._pre_restore_files()),
+                 os.path.exists(self.backup)))
+
+    def test_f15c_same_timestamp_restores_never_overwrite(self):
+        """R02：同一时间戳连续两次恢复，必须继续找空位，绝不覆盖已有 preRestore。"""
+        from unittest import mock
+        fixed = '20260101_010101'
+        base = os.path.join(self.env.backup_dir,
+                            'ledger_preRestore_%s.db' % fixed)
+        first = os.path.join(self.env.backup_dir,
+                             'ledger_preRestore_%s_1.db' % fixed)
+        shutil.copyfile(self.backup, base)
+        shutil.copyfile(self.backup, first)
+        base_hash = dbmod.file_sha256(base)
+        first_hash = dbmod.file_sha256(first)
+
+        with mock.patch.object(dbmod, 'stamp', return_value=fixed):
+            r1 = self.env.db.restore(self.backup)
+            r2 = self.env.db.restore(self.backup)
+
+        self.assertTrue(r1['ok'], r1)
+        self.assertTrue(r2['ok'], r2)
+        self.assertEqual(os.path.basename(r1['pre_restore']),
+                         'ledger_preRestore_%s_2.db' % fixed)
+        self.assertEqual(os.path.basename(r2['pre_restore']),
+                         'ledger_preRestore_%s_3.db' % fixed)
+        self.assertEqual(dbmod.file_sha256(base), base_hash)
+        self.assertEqual(dbmod.file_sha256(first), first_hash)
+        self.assertTrue(os.path.exists(r1['pre_restore']))
+        self.assertTrue(os.path.exists(r2['pre_restore']))
+        self.env.db.cleanup_backups()
+        pre = sorted(os.path.basename(p) for p in self._pre_restore_files())
+        self.assertEqual(len(pre), 4)
+        print('\nF15c 同一时间戳=%s 生成=%s / %s'
+              % (fixed, os.path.basename(r1['pre_restore']),
+                 os.path.basename(r2['pre_restore'])))
+        print('F15c 已有历史备份未被覆盖：base=%s _1=%s'
+              % (dbmod.file_sha256(base) == base_hash,
+                 dbmod.file_sha256(first) == first_hash))
+        print('F15c 清理后 preRestore 文件=%s' % pre)
 
     def test_f15c_three_delete_rules(self):
         # ① 已存在的有效 preRestore：清理不删
@@ -329,6 +446,42 @@ class CorruptDbTest(unittest.TestCase):
         self.assertTrue(os.path.exists(path))
         self.assertEqual(dbmod.file_sha256(path), before)
         folder.close()
+
+
+class CorruptStartupTest(unittest.TestCase):
+    """F08：真实启动子进程，证据是进程退出码本身。"""
+
+    def test_f08_corrupt_db_real_exit_code_4(self):
+        folder = TempEnv()
+        path = folder.db_path
+        backup_dir = folder.backup_dir
+        folder.db.close()
+        try:
+            with open(path, 'r+b') as handle:
+                handle.seek(0)
+                handle.write(b'CORRUPTED' * 500)
+            before = dbmod.file_sha256(path)
+            env = dict(os.environ)
+            env['GINGER_ERP_DB'] = path
+            env['GINGER_ERP_BACKUP_DIR'] = backup_dir
+            env['PYTHONPATH'] = ROOT
+            proc = subprocess.run(
+                [sys.executable, '-c',
+                 'import sys; from ginger_erp.main import main; sys.exit(main())'],
+                cwd=ROOT, env=env, capture_output=True, text=True)
+            after = dbmod.file_sha256(path)
+            self.assertEqual(proc.returncode, 4, proc.stderr)
+            self.assertIn('数据库损坏或不是本系统账本', proc.stderr)
+            self.assertTrue(os.path.exists(path))
+            self.assertEqual(before, after)
+            print('\nF08 子进程退出码=%d' % proc.returncode)
+            print('F08 stderr=%r' % proc.stderr.strip())
+            print('F08 主库 SHA256 前=%s' % before)
+            print('F08 主库 SHA256 后=%s' % after)
+            print('F08 文件仍在=%s 未被自动重建/删除=%s'
+                  % (os.path.exists(path), before == after))
+        finally:
+            folder.close()
 
 
 class ReadOnlyExitTest(unittest.TestCase):

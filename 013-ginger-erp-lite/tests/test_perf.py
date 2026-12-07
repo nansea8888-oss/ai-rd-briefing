@@ -105,19 +105,66 @@ class PerfTest(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     # -- P1 ---------------------------------------------------------------
+    def _tab_point(self, tab):
+        """用真实 <Button-1> 事件扫描出该标签页的点击坐标。
+
+        ttk.Notebook 的 identify(x,y) 只返回 'tab'/'label'（不返回 tabN），
+        所以这里逐个坐标发真实鼠标事件，选中该标签的第一个坐标即为命中点。
+        """
+        notebook = self.app.notebook
+        for x in range(2, 1400, 4):
+            notebook.event_generate('<Button-1>', x=x, y=10)
+            notebook.update()
+            if notebook.nametowidget(notebook.select()) is tab:
+                return x, 10
+        return None
+
     def test_g01_first_screen(self):
-        tab = self.app.purchase_tab
+        """G01：从真实点击标签页开始计时，到表格渲染完成。"""
+        notebook = self.app.notebook
+        purchase = self.app.purchase_tab
+        # identify/坐标需要窗口真实映射（withdraw 状态下拿不到标签命中区）
+        self.app.deiconify()
+        self.app.geometry('+40+40')
+        self.app.update()
+        inventory_point = self._tab_point(self.app.inventory_tab)
+        purchase_point = self._tab_point(purchase)
+        self.assertIsNotNone(inventory_point, '找不到「库存与成本」标签坐标')
+        self.assertIsNotNone(purchase_point, '找不到「进货」标签坐标')
 
-        def run():
-            tab.refresh()
-            tab.table.tree.update_idletasks()
-            return tab.table.count()
+        samples = []
+        calls = {'n': 0}
+        real_refresh = purchase.refresh
 
-        samples, count = measure(run)
+        def counting_refresh():
+            calls['n'] += 1
+            return real_refresh()
+
+        purchase.refresh = counting_refresh
+        try:
+            for _ in range(5):
+                notebook.event_generate('<Button-1>', x=inventory_point[0],
+                                        y=inventory_point[1])
+                self.app.update()
+                start = time.perf_counter()
+                # 真实鼠标点击标签页 → 切页 → 刷新 → 渲染
+                notebook.event_generate('<Button-1>', x=purchase_point[0],
+                                        y=purchase_point[1])
+                self.app.update()
+                purchase.table.tree.update_idletasks()
+                samples.append((time.perf_counter() - start) * 1000.0)
+                self.assertIs(notebook.nametowidget(notebook.select()), purchase,
+                              '点击后应切到进货页')
+            count = purchase.table.count()
+        finally:
+            purchase.refresh = real_refresh
+            self.app.withdraw()
+            self.app.update()
         self.assertEqual(count, 100)
+        self.assertGreaterEqual(calls['n'], 5, '切换标签页必须触发进货页刷新')
         med = median5(samples)
-        print('\nG01 P1 首屏(ms): 原始=%s 中位数=%.2f'
-              % (['%.2f' % x for x in samples], med))
+        print('\nG01 P1 首屏（真实点击标签→渲染完成,ms）: 原始=%s 中位数=%.2f 刷新次数=%d'
+              % (['%.2f' % x for x in samples], med, calls['n']))
         self.assertLess(med, 500)
 
     # -- P2 ---------------------------------------------------------------
@@ -222,13 +269,32 @@ class PerfTest(unittest.TestCase):
 
     # -- P6 ---------------------------------------------------------------
     def test_g06_batch_import(self):
+        """G06：每轮先恢复同一个初始数据库副本（含 sqlite_sequence），再导入 5000 行。"""
         tab = self.app.purchase_tab
         samples = []
+        baseline = None
         self.app.update_idletasks()
-        for _ in range(5):
-            with self.db.transaction() as conn:
-                conn.execute('DELETE FROM purchases')
-                conn.execute('DELETE FROM audit_log')
+        for round_index in range(5):
+            # 完整恢复同一初始副本：连序列状态（AUTOINCREMENT）一起回退
+            self.db.close()
+            shutil.copyfile(self.pristine_path, self.db_path)
+            self.db.open()
+            tab.refresh()
+            self.app.update_idletasks()
+            with self.db.read() as conn:
+                rows_before = conn.execute(
+                    'SELECT COUNT(*) FROM purchases').fetchone()[0]
+                seq_row = conn.execute(
+                    "SELECT seq FROM sqlite_sequence WHERE name='purchases'").fetchone()
+                seq_before = seq_row[0] if seq_row else 0
+            self.assertEqual(rows_before, 10000)
+            state = (rows_before, seq_before)
+            if baseline is None:
+                baseline = state
+            else:
+                self.assertEqual(state, baseline,
+                                 '每轮起始状态必须与第 1 轮完全相同')
+
             with mock.patch.object(filedialog, 'askopenfilename',
                                    return_value=self.csv_path), \
                     mock.patch.object(messagebox, 'showinfo'), \
@@ -239,6 +305,15 @@ class PerfTest(unittest.TestCase):
                 samples.append((time.perf_counter() - start) * 1000.0)
             self.assertEqual(tab.table.count(), 100)  # 首屏仍只显示 100 条
             self.assertIn('导入 5000 行', self.app.status_var.get())
+            with self.db.read() as conn:
+                rows_after = conn.execute(
+                    'SELECT COUNT(*) FROM purchases').fetchone()[0]
+                seq_after = conn.execute(
+                    "SELECT seq FROM sqlite_sequence WHERE name='purchases'").fetchone()[0]
+            self.assertEqual(rows_after, 15000)
+            self.assertEqual(seq_after, seq_before + 5000)
+            print('G06 第%d轮 起始行数=%d 起始seq=%d → 导入后行数=%d seq=%d'
+                  % (round_index + 1, rows_before, seq_before, rows_after, seq_after))
         med = median5(samples)
         print('G06 P6 批量导入(ms): 原始=%s 中位数=%.2f'
               % (['%.2f' % x for x in samples], med))

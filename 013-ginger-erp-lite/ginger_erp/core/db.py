@@ -316,6 +316,27 @@ class Database(object):
         if not os.access(self.backup_dir, os.W_OK):
             raise OSError('备份目录不可写：%s' % self.backup_dir)
 
+    def _new_pre_restore_path(self):
+        """F15c：循环找未占用名字，绝不覆盖已有历史 preRestore。"""
+        text = stamp()
+        path = os.path.join(self.backup_dir, 'ledger_preRestore_%s.db' % text)
+        suffix = 1
+        while os.path.exists(path):
+            path = os.path.join(
+                self.backup_dir, 'ledger_preRestore_%s_%d.db' % (text, suffix))
+            suffix += 1
+        return path
+
+    def _partial_overwrite_from(self, source_path):
+        """故障注入辅助（F10）：把来源文件开头一段覆盖到主库，模拟写回中途失败。"""
+        with open(source_path, 'rb') as src:
+            chunk = src.read(8192)
+        with open(self.path, 'r+b') as dst:
+            dst.seek(0)
+            dst.write(chunk)
+            dst.flush()
+            os.fsync(dst.fileno())
+
     def make_backup(self, auto=True):
         """生成一致性备份；返回 (path, error_message)。失败不影响主流程。"""
         if self.read_only:
@@ -461,8 +482,9 @@ class Database(object):
         """执行恢复第 2~8 步；第 1 步确认框、第 9 步界面刷新由调用方负责。
 
         ``fault`` 为故障注入钩子（测试用），取值：
-        None / 'copy_back'（第 6 步失败）/ 'reopen'（第 7 步失败）/
-        'audit'（第 8 步 DB 日志失败）/ 'restore_log'（降级日志也失败）
+        None / 'copy_back'（第 6 步写回中途失败，主库已被部分覆盖）/
+        'reopen'（第 7 步失败）/ 'audit'（第 8 步 DB 日志失败）。
+        降级日志写入失败不靠 fault 跳过，而是由真实文件系统错误触发（F14b）。
         """
         self.ensure_writable()
         source_path = os.path.abspath(source_path)
@@ -481,11 +503,7 @@ class Database(object):
         # 第 4 步：生成 preRestore 保命备份
         try:
             self._ensure_backup_dir()
-            pre_path = os.path.join(
-                self.backup_dir, 'ledger_preRestore_%s.db' % stamp())
-            if os.path.exists(pre_path):
-                pre_path = os.path.join(
-                    self.backup_dir, 'ledger_preRestore_%s_1.db' % stamp())
+            pre_path = self._new_pre_restore_path()
             self._copy_db(self.path, pre_path)
         except Exception as exc:
             self._reopen()
@@ -505,7 +523,9 @@ class Database(object):
         # 第 6 步：写回主库
         try:
             if fault == 'copy_back':
-                raise RuntimeError('故障注入：第 6 步写回主库失败')
+                # F10：先让主库真的被覆盖一部分，再抛异常 → 证明确实回滚了已改动的主库
+                self._partial_overwrite_from(source_path)
+                raise RuntimeError('故障注入：第 6 步写回主库中途失败（主库已被部分覆盖）')
             self._copy_db(source_path, self.path)
         except Exception as exc:
             return self._rollback(pre_path, '第 6 步写回主库失败：%s' % exc)
@@ -525,16 +545,15 @@ class Database(object):
         detail = json.dumps({'source': source_path, 'pre_restore': pre_path},
                             ensure_ascii=False)
         try:
-            if fault in ('audit', 'restore_log'):
+            if fault == 'audit':
                 raise RuntimeError('故障注入：审计日志写入失败')
             with self.transaction() as conn:
                 write_audit(conn, 'restore', 'db', detail, 1)
         except Exception as exc:
-            log_path = None
-            error = exc
-            if fault != 'restore_log':
-                log_path, error = self._append_restore_log(
-                    source_path, pre_path, str(exc))
+            # F14b：这里必须是真实的降级日志写入尝试。目录/权限问题会让它真失败，
+            # 失败后才进入只读保护（不再次回滚）。
+            log_path, error = self._append_restore_log(
+                source_path, pre_path, str(exc))
             if log_path is None:
                 self.enter_read_only(
                     '恢复成功但审计日志与降级日志均写入失败（磁盘/权限问题）：%s' % error)

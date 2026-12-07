@@ -48,6 +48,7 @@ class ReportTab(ttk.Frame):
         self.db = app.db
         self.export_header = []
         self.export_rows = []
+        self._last_action = None
         self._build()
 
     def _build(self):
@@ -80,7 +81,38 @@ class ReportTab(ttk.Frame):
         self.columnconfigure(0, weight=1)
 
     # -- 月度汇总 ---------------------------------------------------------
+    def refresh(self):
+        """F16：清空旧报表，并按上一次生成的报表类型重新加载。
+
+        恢复账本后必须让报表反映新数据；重新加载失败时保持清空并提示，
+        不把异常抛给调用方（界面刷新失败不该升级为只读保护）。
+        """
+        self.table.clear()
+        self.export_header = []
+        self.export_rows = []
+        self.hint_var.set('')
+        action = self._last_action
+        handlers = {
+            'month': self.on_month,
+            'variety': self.on_variety,
+            'supplier': self.on_supplier,
+            'customer': self.on_customer,
+        }
+        handler = handlers.get(action)
+        if handler is None:
+            self.table.refresh()
+            return
+        try:
+            handler()
+        except Exception as exc:  # 重新加载失败：保持清空，提示用户重生成
+            self.table.clear()
+            self.export_header = []
+            self.export_rows = []
+            self.hint_var.set('报表重新加载失败，请重新生成：%s' % exc)
+            self.table.refresh()
+
     def on_month(self):
+        self._last_action = 'month'
         month = self.vars_month.get().strip()
         try:
             data = service.monthly_summary(self.db, month)
@@ -117,6 +149,7 @@ class ReportTab(ttk.Frame):
 
     # -- 品种分析 ---------------------------------------------------------
     def on_variety(self):
+        self._last_action = 'variety'
         data = service.variety_analysis(self.db)
         self.table.set_columns(VARIETY_COLUMNS)
         self.table.clear()
@@ -150,6 +183,7 @@ class ReportTab(ttk.Frame):
 
     # -- 供应商分析 -------------------------------------------------------
     def on_supplier(self):
+        self._last_action = 'supplier'
         data = service.supplier_analysis(self.db)
         self.table.set_columns(SUPPLIER_COLUMNS)
         self.table.clear()
@@ -172,6 +206,7 @@ class ReportTab(ttk.Frame):
 
     # -- 客户分析 ---------------------------------------------------------
     def on_customer(self):
+        self._last_action = 'customer'
         data = service.customer_analysis(self.db)
         self.table.set_columns(CUSTOMER_COLUMNS)
         self.table.clear()
