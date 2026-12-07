@@ -1,0 +1,44 @@
+==============================================================================
+架构与约束自测（J01 J02 J03 K02 K03）
+==============================================================================
+[J01] PASS  ui.py 没有任何数据库语句/数据库关键字/数据库调用，也没有 open()
+          扫描文件: E:\软件项目\012-ginger-purchase-ledger\ginger_ledger\ui.py（370 行，15544 字节）
+          ① 数据库语句模式（select..from / insert into / update..set / delete from / create table|index / drop / alter）: 0 处
+          ② 大写 SQL 关键字独立词（SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|FROM|WHERE|JOIN|ORDER BY|GROUP BY）: 0 处
+          ③ 数据库驱动/调用词（sqlite3|execute|cursor|commit|fetch*|row_factory）: 0 处
+          ④ 大小写不敏感的 select|insert|update|delete|create 命中行: 1 处
+             L226  iid = tree.insert("", "end", values=values, tags=tags)
+             其中属于 tkinter 表格追加行（tree.insert）: 1 处，其余: 0 处
+          ⑤ 文件写入调用open( 出现次数: 0
+          ⑥ import 语句: ['tkinter', 'datetime', 'tkinter', '']
+[J02] PASS  data.py 不含 tkinter
+          扫描文件: E:\软件项目\012-ginger-purchase-ledger\ginger_ledger\data.py
+          tkinter / tk. 命中: 0 处
+          import 语句: ['os', 'sqlite3', 'datetime']
+          建表语句中的列类型: [('freight', '全部'), ('weight_jin', 'TEXT'), ('unit_price', 'TEXT'), ('freight', 'TEXT')]
+[J03] PASS  logic.py 除了 export_csv 里的 open()，没有其他文件写入
+          扫描文件: E:\软件项目\012-ginger-purchase-ledger\ginger_ledger\logic.py（AST 语法树遍历，不靠正则）
+          找到的写文件类调用（open / write* / remove / rename / makedirs / rmtree ...）共 1 处:
+             L280  open         所在函数: export_csv
+          import 语句: ['csv', 'os', 'datetime', 'decimal', '']
+          sqlite3 是否被导入: False（必须 False）
+[K02] PASS  全部源码无 socket / urllib / http / requests 等网络 import
+          data   imports = ['os', 'sqlite3', 'datetime']
+          logic  imports = ['csv', 'os', 'datetime', 'decimal', '']
+          ui     imports = ['tkinter', 'datetime', 'tkinter', '']
+          main   imports = ['sys', '']
+          init   imports = []
+          mainmod imports = ['sys', 'main']
+          命中网络模块: []（必须为空）
+[K03] PASS  README 写明需要 Python 3.9+，不需要 pip
+          README.md 存在: True（4867 字节）
+          含 'Python 3.9+': True
+          含 '不需要 pip' 或 '无需 pip': True
+------------------------------------------------------------------------------
+补充扫描（不计入 35 条）
+  [data] REAL/float(/SUM(/AVG(/round( 命中 0 处 []
+  [logic] REAL/float(/SUM(/AVG(/round( 命中 0 处 []
+  [ui] 文件写入类调用 []
+  [ui] 导入模块 = ['tkinter', 'datetime', 'tkinter', '']
+------------------------------------------------------------------------------
+合计 5 条：PASS 5 / FAIL 0

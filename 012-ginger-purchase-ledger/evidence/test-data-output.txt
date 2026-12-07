@@ -1,0 +1,76 @@
+==============================================================================
+数据层自测（A01 A02 A03 C01 C02 D01 D02 E01 E02 E03）
+Python: 3.13.17  工作目录: E:\软件项目\012-ginger-purchase-ledger
+==============================================================================
+[A01] PASS  新增 → 关闭(进程退出) → 重开 → 记录仍在且数值完全一致
+          开库并新增: rc=0
+          开库并新增 stdout: db= E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a01\ledger.db | inserted id= 1 | count_after_insert= 1
+          开库并新增 stderr: 
+          重新打开: rc=0
+          重新打开 stdout: db= E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a01\ledger.db | count_after_reopen= 1 | row= {'id': 1, 'buy_date': '2026-12-01', 'supplier': '张三姜行', 'variety': '小黄姜', 'weight_jin': '2.35', 'unit_price': '3.65', 'freight': '240', 'note': '首笔', 'created_at': '2026-12-07 23:39:56'} | total= 248.58
+          重新打开 stderr: 
+          重开后直接查库 rows=[{'id': 1, 'buy_date': '2026-12-01', 'supplier': '张三姜行', 'variety': '小黄姜', 'weight_jin': '2.35', 'unit_price': '3.65', 'freight': '240', 'note': '首笔', 'created_at': '2026-12-07 23:39:56'}]
+          库里 weight_jin='2.35' 类型=str
+[A02] PASS  GINGER_DB 绝对/相对路径都写进指定文件，程序目录不生成默认库
+          GINGER_DB=E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a02\t.db
+          默认库路径(程序目录)=E:\软件项目\012-ginger-purchase-ledger\ginger_ledger\ginger_ledger.db
+          运行前默认库存在=False
+          绝对路径启动并新增: rc=0
+          绝对路径启动并新增 stdout: resolved_db= E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a02\t.db | count= 1
+          绝对路径启动并新增 stderr: 
+          相对路径 cwd=E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a02_rel GINGER_DB=sub.db
+          相对路径启动并新增: rc=0
+          相对路径启动并新增 stdout: resolved_db= E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a02_rel\sub.db | count= 1
+          相对路径启动并新增 stderr: 
+          相对路径解析结果行=['resolved_db= E:\\软件项目\\012-ginger-purchase-ledger\\_过程\\evidence\\tmp\\a02_rel\\sub.db']
+          相对库文件存在=True
+          自定义库内记录数=1
+          运行后默认库存在=False（必须 False）
+[A03] PASS  GINGER_DB 指向不存在目录 → 非 0 退出 + stderr 提示 + 不建目录
+          命令: python -m ginger_ledger.main  (GINGER_DB=E:\软件项目\012-ginger-purchase-ledger\_过程\evidence\tmp\a03\no_such_dir\t.db)
+          退出码=2
+          stdout=''
+          stderr='数据库目录不存在：E:\\软件项目\\012-ginger-purchase-ledger\\_过程\\evidence\\tmp\\a03\\no_such_dir'
+          目录是否被创建=False（必须 False）
+          文件是否存在=False（必须 False）
+[C01] PASS  存 3.65 → 读回 Decimal('3.65')，不是 3.6500000000000001
+          库里原值 repr='3.65'  类型=str
+          Decimal(原值) repr=Decimal('3.65')
+          等于 Decimal('3.65') = True
+          比 float 路径: float('3.65')=3.65  (Decimal(float('3.65'))=Decimal('3.649999999999999911182158029987476766109466552734375'))
+          算术验证 3.65*1 = Decimal('3.65')
+[C02] PASS  库里 weight_jin 存的是字符串 "2.35"（TEXT 列）
+          sqlite3 直查: SELECT id, weight_jin, unit_price, freight, typeof(...) FROM purchases
+          fetchall()=[(1, '2.35', '3.65', '0', 'text', 'text')]
+          PRAGMA table_info 列类型: [('id', 'INTEGER'), ('buy_date', 'TEXT'), ('supplier', 'TEXT'), ('variety', 'TEXT'), ('weight_jin', 'TEXT'), ('unit_price', 'TEXT'), ('freight', 'TEXT'), ('note', 'TEXT'), ('created_at', 'TEXT')]
+          weight_jin 值 repr='2.35'
+          weight_jin 类型=str
+          weight_jin 声明类型=TEXT
+          weight_jin 存储类型(typeof)=text
+[D01] PASS  3 笔不同日期 → 列表按日期倒序
+          按录入顺序: 2026-11-20(id1), 2026-12-01(id2), 2026-11-25(id3)
+          列表返回顺序: ['2026-12-01', '2026-11-25', '2026-11-20']
+          id 顺序: [2, 3, 1]
+[D02] PASS  同日期 2 笔 → 同日期内 id 倒序（后录的在上）
+          同日期两笔：先录 id1(先录的) / 后录 id2(后录的)
+          列表返回: [(2, '后录的', '2026-12-05'), (1, '先录的', '2026-12-05')]
+          全部记录: [(4, '2026-12-05', '王五批发', '小黄姜'), (3, '2026-12-01', '张三姜行', '大黄姜'), (2, '2026-11-15', '李四农贸', '大黄姜'), (1, '2026-11-01', '张三姜行', '小黄姜')]
+[E01] PASS  只填日期起止 → 只显示区间内记录
+          条件: 起始 2026-11-10 结束 2026-12-01（供应商/品种=全部）
+          返回: [(3, '2026-12-01'), (2, '2026-11-15')]
+[E02] PASS  只选供应商 → 只显示该供应商
+          条件: 供应商=张三姜行（日期空）
+          返回: [(3, '张三姜行', '2026-12-01'), (1, '张三姜行', '2026-11-01')]
+[E03] PASS  日期+供应商+品种 组合 → 三条件同时生效（AND）
+          条件: 2026-11-01~2026-12-31 且 供应商=张三姜行 且 品种=大黄姜
+          返回: [(3, '2026-12-01', '张三姜行', '大黄姜')]
+          对照: 供应商=张三姜行 且 品种=小黄姜 → [1]
+------------------------------------------------------------------------------
+补充检查（不计入 35 条）：数据库不可写 / 文件损坏
+[补充] 只读数据库 → 退出码 3，stderr='无法写入数据库：E:\\软件项目\\012-ginger-purchase-ledger\\_过程\\evidence\\tmp\\extra\\readonly.db。原因：attempt to write a readonly database'
+        期望：退出码 3 + 「无法写入数据库：<路径>。原因：...」
+[补充] 损坏的数据库文件 → 退出码 4，stderr='数据库初始化失败：file is not a database'
+        期望：退出码 4 + 「数据库初始化失败：...」
+        判定：只读=True，损坏=True，两个文件都还在=True
+------------------------------------------------------------------------------
+合计 10 条：PASS 10 / FAIL 0
