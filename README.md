@@ -15,3 +15,4 @@
 - [010-ginger-price-calc/T01-DELIVERY-REPORT.md](010-ginger-price-calc/T01-DELIVERY-REPORT.md) — 2026-12-06 13:11:15
 - [011-unit-price-convert/SPEC-v0.1.md](011-unit-price-convert/SPEC-v0.1.md) — 2026-12-07 12:08:00
 - [011-unit-price-convert/SPEC-v0.2.md](011-unit-price-convert/SPEC-v0.2.md) — 2026-12-07 12:14:21
+- [011-unit-price-convert/ACCEPTANCE.md](011-unit-price-convert/ACCEPTANCE.md) — 2026-12-07 12:14:27
