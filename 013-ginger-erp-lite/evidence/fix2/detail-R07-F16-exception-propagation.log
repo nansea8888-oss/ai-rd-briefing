@@ -1,0 +1,35 @@
+test_f16_all_four_reports_refresh_after_restore (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_all_four_reports_refresh_after_restore)
+4 个报表入口逐个验证：恢复后展示区的旧数据必须被重载替换。 ... 
+F16 报表入口 月度汇总：脏数据 6 行 → 恢复后 6 行（与备份时点一致）
+
+F16 报表入口 品种分析：脏数据 3 行 → 恢复后 2 行（与备份时点一致）
+
+F16 报表入口 供应商分析：脏数据 3 行 → 恢复后 2 行（与备份时点一致）
+
+F16 报表入口 客户分析：脏数据 2 行 → 恢复后 1 行（与备份时点一致）
+ok
+test_f16_both_report_loads_fail_readonly (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_both_report_loads_fail_readonly)
+路径②：首次与第二次报表加载均失败 → 只读保护 + 「请重启程序」。 ... [只读保护] 界面重新加载失败：注入：报表加载失败 #2
+
+F16② 两次报表加载均失败→只读保护：调用=2 次，失败瞬间=[(0, [], []), (0, [], [])]，最终报表行数=0 导出缓存=([], []) 只读=True 提示='界面重新加载失败：注入：报表加载失败 #2\n请重启程序'
+ok
+test_f16_first_report_load_failure_forces_reload (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_first_report_load_failure_forces_reload)
+路径①：首次报表加载失败（故障注入在真实 monthly_summary 内部）→ 强制重载成功。 ... 
+F16① 首次报表加载失败→强制重载成功：monthly_summary 调用=2 次，失败瞬间行数=0 导出缓存=[]，重载后报表=300.00
+ok
+test_f16_normal_restore_refreshes_report (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_normal_restore_refreshes_report) ... 
+F16 正常恢复后报表={'月进货额': '300.00', '月销售额': '300.00', '月毛利': '120.00', '月毛利率': '40.0%', '已知成本毛利': '120.00', '含估算毛利': '120.00'}（恢复前脏值 700.00 已消失）
+ok
+test_f16_plain_tab_switch_keeps_friendly_hint (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_plain_tab_switch_keeps_friendly_hint)
+普通标签页切换（非恢复流程）：报表加载失败只提示，不进入只读保护。 ... 
+F16 普通切换失败：提示='报表重新加载失败，请重新生成：注入：普通切换加载失败' 报表行数=0 导出缓存=([], []) 只读=False
+ok
+test_f16_refresh_propagates_only_on_request (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_refresh_propagates_only_on_request)
+refresh() 的契约：默认吞掉并提示，raise_on_error=True 时清空后抛出。 ... 
+F16 refresh(raise_on_error=True) 抛出；默认 False 提示='报表重新加载失败，请重新生成：注入：直接调用' 不抛
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.397s
+
+OK

@@ -1,0 +1,75 @@
+test_j06_ui_kilogram_keeps_five_decimals (tests.test_ui_validation.KilogramUiTest.test_j06_ui_kilogram_keeps_five_decimals) ... 
+J06 公斤价 3.1235 → 入库原文='1.56175'（5 位，未截断为 1.5618）
+J06 界面提示='已按 3.12 元/公斤 折算为 1.56 元/斤入库'
+ok
+test_j01_weight_zero (tests.test_ui_validation.PurchaseValidationUiTest.test_j01_weight_zero) ... 
+J 拒绝='重量必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j02_price_not_number (tests.test_ui_validation.PurchaseValidationUiTest.test_j02_price_not_number) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j03_loss_rate_100 (tests.test_ui_validation.PurchaseValidationUiTest.test_j03_loss_rate_100) ... 
+J 拒绝='损耗率必须在 0 到 100 之间（不含 100）' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j04_future_date (tests.test_ui_validation.PurchaseValidationUiTest.test_j04_future_date) ... 
+J 拒绝='日期不能晚于今天' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j05_weight_four_decimals (tests.test_ui_validation.PurchaseValidationUiTest.test_j05_weight_four_decimals) ... 
+J 拒绝='重量最多 3 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j07_nan_inf (tests.test_ui_validation.PurchaseValidationUiTest.test_j07_nan_inf) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 3→3→4（未写入→仍可交互）
+ok
+test_j08_weight_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j08_weight_too_large) ... 
+J 拒绝='重量过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j09_price_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j09_price_too_large) ... 
+J 拒绝='单价过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j10_freight_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j10_freight_too_large) ... 
+J 拒绝='运费过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j11_amount_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j11_amount_too_large) ... 
+J 拒绝='单笔金额过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j12_negative_weight (tests.test_ui_validation.PurchaseValidationUiTest.test_j12_negative_weight) ... 
+J 拒绝='重量必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j13_negative_loss (tests.test_ui_validation.PurchaseValidationUiTest.test_j13_negative_loss) ... 
+J 拒绝='损耗率必须在 0 到 100 之间（不含 100）' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j14_supplier_too_long (tests.test_ui_validation.PurchaseValidationUiTest.test_j14_supplier_too_long) ... 
+J 拒绝='供应商最多 50 字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j15_bad_date (tests.test_ui_validation.PurchaseValidationUiTest.test_j15_bad_date) ... 
+J 拒绝='日期格式应为 YYYY-MM-DD' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j16_empty_supplier (tests.test_ui_validation.PurchaseValidationUiTest.test_j16_empty_supplier) ... 
+J 拒绝='请填写供应商' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j17_negative_price (tests.test_ui_validation.PurchaseValidationUiTest.test_j17_negative_price) ... 
+J 拒绝='单价必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j18_negative_freight (tests.test_ui_validation.PurchaseValidationUiTest.test_j18_negative_freight) ... 
+J 拒绝='运费不能为负数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j19_decimals (tests.test_ui_validation.PurchaseValidationUiTest.test_j19_decimals) ... 
+J 拒绝='单价最多 4 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+
+J 拒绝='运费最多 2 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 3→3→4（未写入→仍可交互）
+
+J 拒绝='损耗率最多 2 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 5→5→6（未写入→仍可交互）
+ok
+test_j20_note_too_long (tests.test_ui_validation.PurchaseValidationUiTest.test_j20_note_too_long) ... 
+J 拒绝='备注最多 200 字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j21_negative_inf (tests.test_ui_validation.PurchaseValidationUiTest.test_j21_negative_inf) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 9.525s
+
+OK

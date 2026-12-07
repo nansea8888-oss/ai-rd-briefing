@@ -1,0 +1,42 @@
+========================================================================
+R06 UI 取证：D06 / D07 / F16
+========================================================================
+
+【D06】进100@2 → 卖150@5（部分超卖）→ ESTIMATED 橙色
+  行=('1', '2026-05-02', '李四', '小黄姜', '150.000', '5.00', '750.00', '300.00', '450.00（估算）', '估算', '')
+  tag=('estimated',) tag颜色=#C87000
+E:\软件项目\013-ginger-erp-lite\tests\ui_evidence_probe.py:65: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  colors = len(set(image.getdata()))
+  截图 R06-D06-ESTIMATED橙色.png  1792x1226  31396 字节  颜色数=528
+  实际渲染像素：橙色像素=972
+
+【D07】无进货 → 直接卖 100@3 → UNKNOWN 红色
+  行=('1', '2026-05-03', '王五', '小黄姜', '100.000', '3.00', '300.00', '0.00', '300.00（成本未知）', '成本未知', '')
+  tag=('unknown',) tag颜色=#B00020
+  截图 R06-D07-UNKNOWN红色.png  1792x1226  30887 字节  颜色数=504
+  实际渲染像素：红色像素=778
+
+【F16】恢复后报表现场截图（4 个报表页共用表，重载后不得留旧数）
+  恢复前报表={'月进货额': '300.00', '月销售额': '300.00', '月毛利': '120.00', '月毛利率': '40.0%', '已知成本毛利': '120.00', '含估算毛利': '120.00'}
+  恢复前脏数据报表={'月进货额': '700.00', '月销售额': '700.00', '月毛利': '334.29', '月毛利率': '47.8%', '已知成本毛利': '334.29', '含估算毛利': '334.29'}
+  恢复后报表={'月进货额': '300.00', '月销售额': '300.00', '月毛利': '120.00', '月毛利率': '40.0%', '已知成本毛利': '120.00', '含估算毛利': '120.00'}
+  截图 R06-F16-恢复后报表重载.png  1792x1226  23114 字节  颜色数=434
+
+汇总：D06 橙色像素=972，D07 红色像素=778，F16 报表={'月进货额': '300.00', '月销售额': '300.00', '月毛利': '120.00', '月毛利率': '40.0%', '已知成本毛利': '120.00', '含估算毛利': '120.00'}
+证据目录：E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2
+  R06-D06-ESTIMATED橙色.png
+  R06-D07-UNKNOWN红色.png
+  R06-F16-恢复后报表重载.png
+  RUN-SUMMARY.txt
+  detail-R02-R03-F-safety.log
+  detail-R04-native-dialogs.log
+  detail-R05-G-perf.log
+  detail-R06-A01-A02-restart.log
+  detail-R06-D06-D07-F16-ui-probe.log
+  detail-R06-J-validation.log
+  detail-R06-K-constraints.log
+  unittest-full-py310.log
+  unittest-full-py311.log
+  unittest-full-py312.log
+  unittest-full-py313.log
+  unittest-full-py39.log

@@ -1,0 +1,40 @@
+test_b05_delete_cancel_keeps_row (tests.test_native_dialogs.PurchaseNativeDialogTest.test_b05_delete_cancel_keeps_row) ... 
+[R04-B05-进货删除-点取消] hwnd=79430960 class=#32770 title='确认删除'
+[R04-B05-进货删除-点取消] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的进货记录（ID=1）吗？']
+[R04-B05-进货删除-点取消] 点击按钮='否(&N)' 用时=0.42s 动作耗时=0.603s
+[R04-B05-进货删除-点取消] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-B05-进货删除-点取消.png（8606 字节）
+[B05] 取消后 表格行数=1 数据库行数=1 → 记录未被删除
+ok
+test_c07_delete_confirm_removes_row (tests.test_native_dialogs.PurchaseNativeDialogTest.test_c07_delete_confirm_removes_row) ... 
+[R04-C07-进货删除-点确定] hwnd=79496496 class=#32770 title='确认删除'
+[R04-C07-进货删除-点确定] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的进货记录（ID=1）吗？']
+[R04-C07-进货删除-点确定] 点击按钮='是(&Y)' 用时=0.42s 动作耗时=0.627s
+[R04-C07-进货删除-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C07-进货删除-点确定.png（8606 字节）
+[C07] 确定后 表格行数=0 数据库行数=0 → 记录已删除
+ok
+test_f05_restore_confirm (tests.test_native_dialogs.RestoreNativeDialogTest.test_f05_restore_confirm) ... 
+[R04-F05-恢复-点确定] hwnd=79562032 class=#32770 title='确认恢复'
+[R04-F05-恢复-点确定] 对话框文字=['是(&Y)', '否(&N)', '恢复会用所选文件覆盖当前全部数据，该操作不可撤销。\n\n来源：E:\\DevCache\\temp\\ginger_erp_test_6t3qxvq8\\backups\\ledger_20261208_011540.db\n\n确定继续吗？']
+[R04-F05-恢复-点确定] 点击按钮='是(&Y)' 用时=0.42s 动作耗时=0.671s
+[R04-F05-恢复-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-F05-恢复-点确定.png（14221 字节）
+[F05] 确定后 数据回到备份时点：数据库行数=1 表格行数=1 preRestore=['ledger_preRestore_20261208_011541.db']
+ok
+test_c05_delete_confirm_removes_row (tests.test_native_dialogs.SaleNativeDialogTest.test_c05_delete_confirm_removes_row) ... 
+[R04-C05-销售删除-点确定] hwnd=79627568 class=#32770 title='确认删除'
+[R04-C05-销售删除-点确定] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的销售记录（ID=1）吗？']
+[R04-C05-销售删除-点确定] 点击按钮='是(&Y)' 用时=0.43s 动作耗时=0.626s
+[R04-C05-销售删除-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C05-销售删除-点确定.png（8595 字节）
+[C05] 确定后 销售表行数=0 → 记录已删除
+ok
+test_c06_delete_cancel_keeps_row (tests.test_native_dialogs.SaleNativeDialogTest.test_c06_delete_cancel_keeps_row) ... 
+[R04-C06-销售删除-点取消] hwnd=79693104 class=#32770 title='确认删除'
+[R04-C06-销售删除-点取消] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的销售记录（ID=1）吗？']
+[R04-C06-销售删除-点取消] 点击按钮='否(&N)' 用时=0.42s 动作耗时=0.607s
+[R04-C06-销售删除-点取消] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C06-销售删除-点取消.png（8595 字节）
+[C06] 取消后 销售表行数=1 → 记录未被删除
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.825s
+
+OK

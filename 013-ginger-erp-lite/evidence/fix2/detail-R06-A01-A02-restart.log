@@ -1,0 +1,17 @@
+test_a01_full_restart_keeps_all_fields (tests.test_restart.RestartPersistenceTest.test_a01_full_restart_keeps_all_fields) ... 
+A01 进程1 pid=3004 进程2 pid=26572（完整重启）
+A01 purchases=[1, '2026-01-05', '张三', '小黄姜', '100', '3', '240', '5', '重启测试', '2026-12-08 01:09:00']
+A01 sales    =[1, '2026-01-06', '李四', '小黄姜', '10', '5', '', '2026-12-08 01:09:00']
+A01 全部字段一致=True
+ok
+test_a02_real_start_no_default_db (tests.test_restart.StartupPathTest.test_a02_real_start_no_default_db) ... 
+A02 启动进程 pid=52052（真实 `python -m ginger_erp`）
+A02 GINGER_ERP_DB=E:\DevCache\temp\ginger_a02_h44hngse\e.db 存在=True 行数=1
+A02 程序目录默认库 E:\软件项目\013-ginger-erp-lite\ginger_erp.db 存在=False
+A02 GINGER_ERP_BACKUP_DIR 自动备份=['ledger_20261208_010903.db']
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.982s
+
+OK

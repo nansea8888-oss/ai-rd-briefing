@@ -1,0 +1,35 @@
+test_k02_real_view_path (tests.test_constraints.InstrumentationTest.test_k02_real_view_path) ... 
+K02 真实 UI 操作路径 execute 次数=68，调用者文件=['db.py', 'repo.py', 'repo.py']
+K02 view.py 命中=0
+ok
+test_k03_no_network_full_ops (tests.test_constraints.NetworkTest.test_k03_no_network_full_ops) ... 
+K03 网络调用计数（含录入/查询/删除/导入/导出/备份/恢复）={'socket': 0, 'urlopen': 0, 'http': 0}
+ok
+test_k01_calc_pure (tests.test_constraints.SourceScanTest.test_k01_calc_pure) ... 
+K01 core/calc.py imports=['decimal']
+ok
+test_k04_db_no_tkinter (tests.test_constraints.SourceScanTest.test_k04_db_no_tkinter) ... K04 core/db.py imports=['contextlib', 'datetime', 'hashlib', 'json', 'os', 're', 'sqlite3', 'sys']
+ok
+test_k05_no_sql_sum_avg (tests.test_constraints.SourceScanTest.test_k05_no_sql_sum_avg) ... ok
+test_k05_sqlite_master_has_no_sum_avg (tests.test_constraints.SourceScanTest.test_k05_sqlite_master_has_no_sum_avg)
+K05：不只看源码，直接查 sqlite_master 里的 SQL 定义。 ... 
+K05 sqlite_master 对象=12 个，SUM/AVG 命中=0
+  table  purchases        CREATE TABLE purchases (
+  table  sqlite_sequence  CREATE TABLE sqlite_sequence(name,seq)
+  table  sales            CREATE TABLE sales (
+  table  audit_log        CREATE TABLE audit_log (
+  table  app_meta         CREATE TABLE app_meta (
+  index  sqlite_autoindex_app_meta_1 
+  index  idx_p_date       CREATE INDEX idx_p_date     ON purchases(buy_date)
+  index  idx_p_supplier   CREATE INDEX idx_p_supplier ON purchases(supplier)
+  index  idx_p_variety    CREATE INDEX idx_p_variety  ON purchases(variety)
+  index  idx_s_date       CREATE INDEX idx_s_date     ON sales(sell_date)
+  index  idx_s_customer   CREATE INDEX idx_s_customer ON sales(customer)
+  index  idx_s_variety    CREATE INDEX idx_s_variety  ON sales(variety)
+ok
+test_views_have_no_sql_and_no_open_write (tests.test_constraints.SourceScanTest.test_views_have_no_sql_and_no_open_write) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.511s
+
+OK

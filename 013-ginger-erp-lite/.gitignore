@@ -21,3 +21,5 @@ backups/
 *.db.abnormal
 ginger_erp.db
 
+# 证据包里的原始日志必须能进公开仓库（README/SHA256SUMS 指向它们）
+!evidence/fix2/*.log

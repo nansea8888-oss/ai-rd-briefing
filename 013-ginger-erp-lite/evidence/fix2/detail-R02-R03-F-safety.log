@@ -1,0 +1,76 @@
+test_f02_first_start_backup (tests.test_safety.BackupTest.test_f02_first_start_backup) ... ok
+test_f03_cleanup_keeps_seven_and_pre_restore (tests.test_safety.BackupTest.test_f03_cleanup_keeps_seven_and_pre_restore) ... 
+F03 删除=['ledger_20260102_010101.db', 'ledger_20260101_010101.db'] 普通备份剩余=7 preRestore=2
+ok
+test_f17_manual_backup (tests.test_safety.BackupTest.test_f17_manual_backup) ... ok
+test_f18_same_day_only_once (tests.test_safety.BackupTest.test_f18_same_day_only_once) ... ok
+test_f08_corrupt_db_exit_4 (tests.test_safety.CorruptDbTest.test_f08_corrupt_db_exit_4) ... ok
+test_f08_corrupt_db_real_exit_code_4 (tests.test_safety.CorruptStartupTest.test_f08_corrupt_db_real_exit_code_4) ... 
+F08 子进程退出码=4
+F08 stderr='数据库损坏或不是本系统账本：E:\\DevCache\\temp\\ginger_erp_test_nfy0vowj\\ledger.db（完整性校验失败：file is not a database）'
+F08 主库 SHA256 前=5454df7801a8072049e6a8a219bba2d372f8b945a3d44b6072d2c7a2081c2835
+F08 主库 SHA256 后=5454df7801a8072049e6a8a219bba2d372f8b945a3d44b6072d2c7a2081c2835
+F08 文件仍在=True 未被自动重建/删除=True
+ok
+test_readonly_exit_code_5_and_marker (tests.test_safety.ReadOnlyExitTest.test_readonly_exit_code_5_and_marker) ... 数据库：E:\DevCache\temp\ginger_erp_test_i7tot8x_\ledger.db
+备份目录：E:\DevCache\temp\ginger_erp_test_i7tot8x_\backups
+[只读保护] 测试：只读保护
+ok
+test_f04_reject_foreign_file_keeps_it (tests.test_safety.RestoreTest.test_f04_reject_foreign_file_keeps_it) ... ok
+test_f05_restore_success (tests.test_safety.RestoreTest.test_f05_restore_success) ... ok
+test_f09_corrupt_source (tests.test_safety.RestoreTest.test_f09_corrupt_source) ... ok
+test_f10_step6_failure_rollback (tests.test_safety.RestoreTest.test_f10_step6_failure_rollback) ... 
+F10 主库 SHA256 恢复前      = 886fa20cf7dda3989b0f909e61c20510452a6d381e9a0191a0008091ba12b605
+F10 第6步失败瞬间（部分覆盖）= b9185cef05cc00302136cb6ed81d533b44206eb300f6ed4eaef0f142729a7dea
+F10 回滚后                  = 702d572f4ad19bc5fa1890c669c01d385a41994392a3ebe846ebd3582c2bb2b0
+F10 回滚后数据与恢复前一致=True（逐字节由 SQLite backup 重建）
+F10 回滚后重连次数=1 integrity_check=ok 结构校验=ok
+ok
+test_f11_step7_failure_rollback (tests.test_safety.RestoreTest.test_f11_step7_failure_rollback) ... ok
+test_f12_rollback_then_validation_fails_readonly (tests.test_safety.RestoreTest.test_f12_rollback_then_validation_fails_readonly) ... [只读保护] 回滚后双重校验失败：file is not a database
+ok
+test_f13_readonly_blocks_all_writes (tests.test_safety.RestoreTest.test_f13_readonly_blocks_all_writes) ... [只读保护] 测试：只读保护
+ok
+test_f14a_audit_fail_degrades_to_file (tests.test_safety.RestoreTest.test_f14a_audit_fail_degrades_to_file) ... 
+F14a 降级日志=restore-log-20261208.txt
+ok
+test_f14b_restore_log_write_fails_readonly (tests.test_safety.RestoreTest.test_f14b_restore_log_write_fails_readonly) ... 
+F14b 降级日志路径=restore-log-20261208.txt 是目录=True 写入失败=真实
+F14b stderr="[只读保护] 恢复成功但审计日志与降级日志均写入失败（磁盘/权限问题）：[Errno 13] Permission denied: 'E:\\\\DevCache\\\\temp\\\\ginger_erp_test_5cgo5131\\\\backups\\\\restore-log-20261208.txt'"
+F14b 数据已恢复=True 只读保护=True 回复后二次回滚=无
+ok
+test_f15a_pre_restore_failure_main_untouched (tests.test_safety.RestoreTest.test_f15a_pre_restore_failure_main_untouched) ... 
+F15a 主库 SHA256（恢复前）=07453c4f29c4776aaa00525e586e8fc819d40d7796916e71548429bfdcf7d737
+F15a 主库 SHA256（失败后）=07453c4f29c4776aaa00525e586e8fc819d40d7796916e71548429bfdcf7d737
+F15a 两值相等=True
+F15a 用户历史文件=E:\DevCache\temp\ginger_erp_test_ipfv2msp\backups\ledger_20261208_010858.db
+F15a 用户历史文件存在=True
+F15a 拒绝原因=生成恢复前备份失败：fault injection: preRestore failed
+ok
+test_f15b_pre_restore_invalid_deleted (tests.test_safety.RestoreTest.test_f15b_pre_restore_invalid_deleted) ... 
+F15b 主库 SHA256（恢复前）=d7e7bfe3d968b1cf474ac3aae6dc8d5688a1adfd75741a66fd45a322b135b747
+F15b 主库 SHA256（失败后）=d7e7bfe3d968b1cf474ac3aae6dc8d5688a1adfd75741a66fd45a322b135b747
+F15b 两值相等=True
+F15b 本次无效preRestore=E:\DevCache\temp\ginger_erp_test_5xhok8yj\backups\ledger_preRestore_20261208_010859.db
+F15b 本次无效preRestore存在=False（断言：已删除）
+F15b 无效preRestore残留=0
+F15b 用户历史文件=E:\DevCache\temp\ginger_erp_test_5xhok8yj\backups\ledger_20261208_010858.db
+F15b 用户历史文件存在=True
+F15b 拒绝原因=恢复前备份校验失败（已删除本次无效备份）：完整性校验失败：file is not a database
+ok
+test_f15c_same_timestamp_restores_never_overwrite (tests.test_safety.RestoreTest.test_f15c_same_timestamp_restores_never_overwrite)
+R02：同一时间戳连续两次恢复，必须继续找空位，绝不覆盖已有 preRestore。 ... 
+F15c 同一时间戳=20260101_010101 生成=ledger_preRestore_20260101_010101_2.db / ledger_preRestore_20260101_010101_3.db
+F15c 已有历史备份未被覆盖：base=True _1=True
+F15c 清理后 preRestore 文件=['ledger_preRestore_20260101_010101.db', 'ledger_preRestore_20260101_010101_1.db', 'ledger_preRestore_20260101_010101_2.db', 'ledger_preRestore_20260101_010101_3.db']
+ok
+test_f15c_three_delete_rules (tests.test_safety.RestoreTest.test_f15c_three_delete_rules) ... ok
+test_f01_import_rolls_back (tests.test_safety.TransactionTest.test_f01_import_rolls_back) ... ok
+test_f07_audit_failure_rolls_back_business (tests.test_safety.TransactionTest.test_f07_audit_failure_rolls_back_business) ... 
+F07 purchases=0 audit=0（异常注入后均未变）
+ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.272s
+
+OK

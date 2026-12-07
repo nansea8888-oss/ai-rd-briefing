@@ -1,0 +1,34 @@
+test_g01_first_screen (tests.test_perf.PerfTest.test_g01_first_screen)
+G01：从真实点击标签页开始计时，到表格渲染完成。 ... 
+G01 P1 首屏（真实点击标签→渲染完成,ms）: 原始=['136.83', '99.53', '98.07', '88.99', '86.70'] 中位数=98.07 刷新次数=5
+ok
+test_g02_date_filter (tests.test_perf.PerfTest.test_g02_date_filter) ... G02 P2 日期筛选(ms): 原始=['15.58', '15.29', '14.47', '16.25', '14.44'] 中位数=15.29 行数=1260
+ok
+test_g03_monthly_summary (tests.test_perf.PerfTest.test_g03_monthly_summary) ... G03 P3 月度汇总(ms): 原始=['68.94', '75.56', '65.27', '91.87', '62.97'] 中位数=68.94 行数=6
+ok
+test_g04_variety_analysis (tests.test_perf.PerfTest.test_g04_variety_analysis) ... G04 P4 品种分析(ms): 原始=['100.22', '95.97', '94.19', '93.04', '92.13'] 中位数=94.19 品种数=8
+ok
+test_g05_cold_start (tests.test_perf.PerfTest.test_g05_cold_start) ... G05 P5 冷启动(ms): 原始=['569.55', '703.32', '741.97', '734.48', '661.36'] 中位数=703.32
+ok
+test_g06_batch_import (tests.test_perf.PerfTest.test_g06_batch_import)
+G06：每轮先恢复同一个初始数据库副本（含 sqlite_sequence），再导入 5000 行。 ... G06 第1轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第2轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第3轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第4轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第5轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 P6 批量导入(ms): 原始=['256.85', '89.43', '91.48', '115.60', '79.85'] 中位数=91.48
+ok
+test_g07_full_replay (tests.test_perf.PerfTest.test_g07_full_replay) ... G07 G07 全量重放(ms): 原始=['36.87', '38.32', '44.65', '47.03', '43.26'] 中位数=43.26 事件=20000
+ok
+test_q1_q6_query_plans (tests.test_perf.PerfTest.test_q1_q6_query_plans) ... Q1 首屏: SCAN purchases USING INDEX idx_p_date
+Q2 日期范围: SEARCH purchases USING INDEX idx_p_date (buy_date>? AND buy_date<?)
+Q3 供应商: SEARCH purchases USING INDEX idx_p_supplier (supplier=?) | USE TEMP B-TREE FOR ORDER BY
+Q4 销售日期: SEARCH sales USING INDEX idx_s_date (sell_date>? AND sell_date<?)
+Q5 销售客户: SEARCH sales USING INDEX idx_s_customer (customer=?) | USE TEMP B-TREE FOR ORDER BY
+Q6 品种聚合: SEARCH purchases USING INDEX idx_p_variety (variety=?)
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.981s
+
+OK

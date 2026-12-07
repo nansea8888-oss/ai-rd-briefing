@@ -1,0 +1,420 @@
+Python 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+exe E:\devkit\python312\python.exe
+test_h08_chinese_db_backup_export (tests.test_compat.ChinesePathTest.test_h08_chinese_db_backup_export) ... 
+H08 数据库=D:\生姜数据\自测\erp.db
+H08 备份=D:\生姜数据\自测\备份\ledger_20261208_011346.db
+H08 导出=D:\生姜数据\自测\导出\进货.csv
+ok
+test_export_csv_has_bom (tests.test_compat.EncodingTest.test_export_csv_has_bom) ... H09 导出 CSV 前 3 字节=EF BB BF
+ok
+test_missing_file_header_bytes (tests.test_compat.EncodingTest.test_missing_file_header_bytes) ... H09 源码 ginger_erp\core\calc.py 前 3 字节=23 20 2D
+ok
+test_source_files_have_no_bom (tests.test_compat.EncodingTest.test_source_files_have_no_bom) ... 
+H09 源码文件数=26，带 BOM 的=0
+ok
+test_a01_reopen (tests.test_compat.PersistenceTest.test_a01_reopen) ... ok
+test_k02_real_view_path (tests.test_constraints.InstrumentationTest.test_k02_real_view_path) ... 
+K02 真实 UI 操作路径 execute 次数=68，调用者文件=['db.py', 'repo.py', 'repo.py']
+K02 view.py 命中=0
+ok
+test_k03_no_network_full_ops (tests.test_constraints.NetworkTest.test_k03_no_network_full_ops) ... 
+K03 网络调用计数（含录入/查询/删除/导入/导出/备份/恢复）={'socket': 0, 'urlopen': 0, 'http': 0}
+ok
+test_k01_calc_pure (tests.test_constraints.SourceScanTest.test_k01_calc_pure) ... 
+K01 core/calc.py imports=['decimal']
+ok
+test_k04_db_no_tkinter (tests.test_constraints.SourceScanTest.test_k04_db_no_tkinter) ... K04 core/db.py imports=['contextlib', 'datetime', 'hashlib', 'json', 'os', 're', 'sqlite3', 'sys']
+ok
+test_k05_no_sql_sum_avg (tests.test_constraints.SourceScanTest.test_k05_no_sql_sum_avg) ... ok
+test_k05_sqlite_master_has_no_sum_avg (tests.test_constraints.SourceScanTest.test_k05_sqlite_master_has_no_sum_avg)
+K05：不只看源码，直接查 sqlite_master 里的 SQL 定义。 ... 
+K05 sqlite_master 对象=12 个，SUM/AVG 命中=0
+  table  purchases        CREATE TABLE purchases (
+  table  sqlite_sequence  CREATE TABLE sqlite_sequence(name,seq)
+  table  sales            CREATE TABLE sales (
+  table  audit_log        CREATE TABLE audit_log (
+  table  app_meta         CREATE TABLE app_meta (
+  index  sqlite_autoindex_app_meta_1 
+  index  idx_p_date       CREATE INDEX idx_p_date     ON purchases(buy_date)
+  index  idx_p_supplier   CREATE INDEX idx_p_supplier ON purchases(supplier)
+  index  idx_p_variety    CREATE INDEX idx_p_variety  ON purchases(variety)
+  index  idx_s_date       CREATE INDEX idx_s_date     ON sales(sell_date)
+  index  idx_s_customer   CREATE INDEX idx_s_customer ON sales(customer)
+  index  idx_s_variety    CREATE INDEX idx_s_variety  ON sales(variety)
+ok
+test_views_have_no_sql_and_no_open_write (tests.test_constraints.SourceScanTest.test_views_have_no_sql_and_no_open_write) ... ok
+test_d01_basic (tests.test_core.CoreAlgorithmTest.test_d01_basic) ... ok
+test_d02_loss_and_freight (tests.test_core.CoreAlgorithmTest.test_d02_loss_and_freight) ... ok
+test_d03_d04_moving_average (tests.test_core.CoreAlgorithmTest.test_d03_d04_moving_average) ... ok
+test_d05_exact_sellout_no_remainder (tests.test_core.CoreAlgorithmTest.test_d05_exact_sellout_no_remainder) ... 
+D05 sales_cost=10 qty=0 cost=0 avg=None flag=EXACT
+ok
+test_d06_partial_oversell (tests.test_core.CoreAlgorithmTest.test_d06_partial_oversell) ... ok
+test_d07_no_stock_sale_unknown (tests.test_core.CoreAlgorithmTest.test_d07_no_stock_sale_unknown) ... ok
+test_d08_restock_exact_shortage (tests.test_core.CoreAlgorithmTest.test_d08_restock_exact_shortage) ... ok
+test_d09_restock_partial_shortage (tests.test_core.CoreAlgorithmTest.test_d09_restock_partial_shortage) ... ok
+test_d10_delete_purchase_replay (tests.test_core.CoreAlgorithmTest.test_d10_delete_purchase_replay) ... ok
+test_d11_multi_purchase_average (tests.test_core.CoreAlgorithmTest.test_d11_multi_purchase_average) ... ok
+test_d12_partial_sale_then_purchase (tests.test_core.CoreAlgorithmTest.test_d12_partial_sale_then_purchase) ... ok
+test_d13_same_day_purchase_first (tests.test_core.CoreAlgorithmTest.test_d13_same_day_purchase_first) ... ok
+test_d14_restock_less_than_shortage (tests.test_core.CoreAlgorithmTest.test_d14_restock_less_than_shortage) ... ok
+test_d15_variety_isolation (tests.test_core.CoreAlgorithmTest.test_d15_variety_isolation) ... ok
+test_d16_profit_not_retroactive (tests.test_core.CoreAlgorithmTest.test_d16_profit_not_retroactive) ... ok
+test_kilogram_conversion_precision (tests.test_core.ModelTest.test_kilogram_conversion_precision) ... ok
+test_sellable_rounding (tests.test_core.ModelTest.test_sellable_rounding) ... ok
+test_e01_monthly_summary (tests.test_core.ReportTest.test_e01_monthly_summary) ... 
+E01 月进货额=1130.00 月销售额=900.00 月毛利=302.00 月毛利率=33.6%
+ok
+test_e02_zero_sales_rate_dash (tests.test_core.ReportTest.test_e02_zero_sales_rate_dash) ... ok
+test_e03_variety_analysis_fields (tests.test_core.ReportTest.test_e03_variety_analysis_fields) ... ok
+test_e04_supplier_analysis (tests.test_core.ReportTest.test_e04_supplier_analysis) ... ok
+test_e05_estimated_profit_mixed (tests.test_core.ReportTest.test_e05_estimated_profit_mixed) ... 
+E05 已知成本毛利=150.00 含估算毛利=490.00 估算笔数=2
+ok
+test_e05b_only_estimated (tests.test_core.ReportTest.test_e05b_only_estimated) ... ok
+test_e06_customer_analysis (tests.test_core.ReportTest.test_e06_customer_analysis) ... ok
+test_e07_purchase_sellable_field (tests.test_core.ReportTest.test_e07_purchase_sellable_field) ... ok
+test_f01_csv_import_rollback (tests.test_data.CsvImportTest.test_f01_csv_import_rollback) ... ok
+test_i01_import_three (tests.test_data.CsvImportTest.test_i01_import_three) ... ok
+test_i02_empty_file (tests.test_data.CsvImportTest.test_i02_empty_file) ... ok
+test_i03_header_only (tests.test_data.CsvImportTest.test_i03_header_only) ... ok
+test_i04_bad_header (tests.test_data.CsvImportTest.test_i04_bad_header) ... ok
+test_i05_missing_columns_line_number (tests.test_data.CsvImportTest.test_i05_missing_columns_line_number) ... ok
+test_i06_blank_row_skipped (tests.test_data.CsvImportTest.test_i06_blank_row_skipped) ... ok
+test_i07_gbk (tests.test_data.CsvImportTest.test_i07_gbk) ... ok
+test_i08_sale_import (tests.test_data.CsvImportTest.test_i08_sale_import) ... ok
+test_i09_sale_bad_row_rolls_back (tests.test_data.CsvImportTest.test_i09_sale_bad_row_rolls_back) ... ok
+test_i10_bom_and_no_bom (tests.test_data.CsvImportTest.test_i10_bom_and_no_bom) ... ok
+test_i11_too_many_columns (tests.test_data.CsvImportTest.test_i11_too_many_columns) ... ok
+test_i12_bad_encoding (tests.test_data.CsvImportTest.test_i12_bad_encoding) ... ok
+test_i13_duplicate_import_no_dedup (tests.test_data.CsvImportTest.test_i13_duplicate_import_no_dedup) ... ok
+test_i14_15_errors_5_valid (tests.test_data.CsvImportTest.test_i14_15_errors_5_valid) ... ok
+test_i14b_blank_rows_counted (tests.test_data.CsvImportTest.test_i14b_blank_rows_counted) ... ok
+test_a02_absolute_env (tests.test_data.PathTest.test_a02_absolute_env) ... ok
+test_a03_missing_directory_exit_2 (tests.test_data.PathTest.test_a03_missing_directory_exit_2) ... ok
+test_a04_readonly_file_exit_3 (tests.test_data.PathTest.test_a04_readonly_file_exit_3) ... ok
+test_a05_relative_path (tests.test_data.PathTest.test_a05_relative_path) ... ok
+test_a05_startup_prints_absolute_path (tests.test_data.PathTest.test_a05_startup_prints_absolute_path) ... ok
+test_a06_backup_dir_unwritable (tests.test_data.PathTest.test_a06_backup_dir_unwritable) ... ok
+test_b01_b02_purchase (tests.test_data.PurchaseSaleTest.test_b01_b02_purchase) ... ok
+test_b03_order (tests.test_data.PurchaseSaleTest.test_b03_order) ... ok
+test_b04_b06_filters (tests.test_data.PurchaseSaleTest.test_b04_b06_filters) ... ok
+test_c01_c02_sales (tests.test_data.PurchaseSaleTest.test_c01_c02_sales) ... ok
+test_c03_c04_customer_filters (tests.test_data.PurchaseSaleTest.test_c03_c04_customer_filters) ... ok
+test_j06_kilogram_stored_as_text (tests.test_data.PurchaseSaleTest.test_j06_kilogram_stored_as_text) ... ok
+test_j01_weight_zero (tests.test_data.ValidationTest.test_j01_weight_zero) ... ok
+test_j02_price_not_number (tests.test_data.ValidationTest.test_j02_price_not_number) ... ok
+test_j03_loss_rate_100 (tests.test_data.ValidationTest.test_j03_loss_rate_100) ... ok
+test_j04_future_date (tests.test_data.ValidationTest.test_j04_future_date) ... ok
+test_j05_weight_four_decimals (tests.test_data.ValidationTest.test_j05_weight_four_decimals) ... ok
+test_j07_nan_inf (tests.test_data.ValidationTest.test_j07_nan_inf) ... ok
+test_j08_weight_too_large (tests.test_data.ValidationTest.test_j08_weight_too_large) ... ok
+test_j09_price_too_large (tests.test_data.ValidationTest.test_j09_price_too_large) ... ok
+test_j10_freight_too_large (tests.test_data.ValidationTest.test_j10_freight_too_large) ... ok
+test_j11_amount_too_large (tests.test_data.ValidationTest.test_j11_amount_too_large) ... ok
+test_j12_negative_weight (tests.test_data.ValidationTest.test_j12_negative_weight) ... ok
+test_j13_negative_loss (tests.test_data.ValidationTest.test_j13_negative_loss) ... ok
+test_j14_supplier_too_long (tests.test_data.ValidationTest.test_j14_supplier_too_long) ... ok
+test_j15_bad_date (tests.test_data.ValidationTest.test_j15_bad_date) ... ok
+test_j16_empty_supplier (tests.test_data.ValidationTest.test_j16_empty_supplier) ... ok
+test_j17_negative_price (tests.test_data.ValidationTest.test_j17_negative_price) ... ok
+test_j18_negative_freight (tests.test_data.ValidationTest.test_j18_negative_freight) ... ok
+test_j19_decimals (tests.test_data.ValidationTest.test_j19_decimals) ... ok
+test_j20_note_too_long (tests.test_data.ValidationTest.test_j20_note_too_long) ... ok
+test_j21_negative_inf (tests.test_data.ValidationTest.test_j21_negative_inf) ... ok
+test_b05_delete_cancel_keeps_row (tests.test_native_dialogs.PurchaseNativeDialogTest.test_b05_delete_cancel_keeps_row) ... 
+[R04-B05-进货删除-点取消] hwnd=68161928 class=#32770 title='确认删除'
+[R04-B05-进货删除-点取消] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的进货记录（ID=1）吗？']
+[R04-B05-进货删除-点取消] 点击按钮='否(&N)' 用时=0.43s 动作耗时=0.612s
+[R04-B05-进货删除-点取消] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-B05-进货删除-点取消.png（8606 字节）
+[B05] 取消后 表格行数=1 数据库行数=1 → 记录未被删除
+ok
+test_c07_delete_confirm_removes_row (tests.test_native_dialogs.PurchaseNativeDialogTest.test_c07_delete_confirm_removes_row) ... 
+[R04-C07-进货删除-点确定] hwnd=68227464 class=#32770 title='确认删除'
+[R04-C07-进货删除-点确定] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的进货记录（ID=1）吗？']
+[R04-C07-进货删除-点确定] 点击按钮='是(&Y)' 用时=0.43s 动作耗时=0.628s
+[R04-C07-进货删除-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C07-进货删除-点确定.png（8606 字节）
+[C07] 确定后 表格行数=0 数据库行数=0 → 记录已删除
+ok
+test_f05_restore_confirm (tests.test_native_dialogs.RestoreNativeDialogTest.test_f05_restore_confirm) ... 
+[R04-F05-恢复-点确定] hwnd=68293000 class=#32770 title='确认恢复'
+[R04-F05-恢复-点确定] 对话框文字=['是(&Y)', '否(&N)', '恢复会用所选文件覆盖当前全部数据，该操作不可撤销。\n\n来源：E:\\DevCache\\temp\\ginger_erp_test_b1uwg5s_\\backups\\ledger_20261208_011357.db\n\n确定继续吗？']
+[R04-F05-恢复-点确定] 点击按钮='是(&Y)' 用时=0.43s 动作耗时=0.695s
+[R04-F05-恢复-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-F05-恢复-点确定.png（14159 字节）
+[F05] 确定后 数据回到备份时点：数据库行数=1 表格行数=1 preRestore=['ledger_preRestore_20261208_011358.db']
+ok
+test_c05_delete_confirm_removes_row (tests.test_native_dialogs.SaleNativeDialogTest.test_c05_delete_confirm_removes_row) ... 
+[R04-C05-销售删除-点确定] hwnd=68358536 class=#32770 title='确认删除'
+[R04-C05-销售删除-点确定] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的销售记录（ID=1）吗？']
+[R04-C05-销售删除-点确定] 点击按钮='是(&Y)' 用时=0.44s 动作耗时=0.664s
+[R04-C05-销售删除-点确定] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C05-销售删除-点确定.png（8595 字节）
+[C05] 确定后 销售表行数=0 → 记录已删除
+ok
+test_c06_delete_cancel_keeps_row (tests.test_native_dialogs.SaleNativeDialogTest.test_c06_delete_cancel_keeps_row) ... 
+[R04-C06-销售删除-点取消] hwnd=143655020 class=#32770 title='确认删除'
+[R04-C06-销售删除-点取消] 对话框文字=['是(&Y)', '否(&N)', '确定删除选中的销售记录（ID=1）吗？']
+[R04-C06-销售删除-点取消] 点击按钮='否(&N)' 用时=0.44s 动作耗时=0.626s
+[R04-C06-销售删除-点取消] 截图=E:\软件项目\013-ginger-erp-lite\_过程\evidence\013-developer\fix2\R04-C06-销售删除-点取消.png（8595 字节）
+[C06] 取消后 销售表行数=1 → 记录未被删除
+ok
+test_g01_first_screen (tests.test_perf.PerfTest.test_g01_first_screen)
+G01：从真实点击标签页开始计时，到表格渲染完成。 ... 
+G01 P1 首屏（真实点击标签→渲染完成,ms）: 原始=['170.14', '156.42', '141.47', '163.06', '151.96'] 中位数=156.42 刷新次数=5
+ok
+test_g02_date_filter (tests.test_perf.PerfTest.test_g02_date_filter) ... G02 P2 日期筛选(ms): 原始=['14.56', '17.07', '15.71', '15.93', '15.62'] 中位数=15.71 行数=1260
+ok
+test_g03_monthly_summary (tests.test_perf.PerfTest.test_g03_monthly_summary) ... G03 P3 月度汇总(ms): 原始=['63.61', '71.16', '63.12', '68.03', '71.85'] 中位数=68.03 行数=6
+ok
+test_g04_variety_analysis (tests.test_perf.PerfTest.test_g04_variety_analysis) ... G04 P4 品种分析(ms): 原始=['92.68', '96.23', '94.70', '99.71', '97.20'] 中位数=96.23 品种数=8
+ok
+test_g05_cold_start (tests.test_perf.PerfTest.test_g05_cold_start) ... G05 P5 冷启动(ms): 原始=['614.03', '638.05', '548.34', '590.22', '525.73'] 中位数=590.22
+ok
+test_g06_batch_import (tests.test_perf.PerfTest.test_g06_batch_import)
+G06：每轮先恢复同一个初始数据库副本（含 sqlite_sequence），再导入 5000 行。 ... G06 第1轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第2轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第3轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第4轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 第5轮 起始行数=10000 起始seq=10000 → 导入后行数=15000 seq=15000
+G06 P6 批量导入(ms): 原始=['126.42', '74.90', '78.52', '73.27', '74.62'] 中位数=74.90
+ok
+test_g07_full_replay (tests.test_perf.PerfTest.test_g07_full_replay) ... G07 G07 全量重放(ms): 原始=['29.29', '32.51', '27.72', '33.57', '27.14'] 中位数=29.29 事件=20000
+ok
+test_q1_q6_query_plans (tests.test_perf.PerfTest.test_q1_q6_query_plans) ... Q1 首屏: SCAN purchases USING INDEX idx_p_date
+Q2 日期范围: SEARCH purchases USING INDEX idx_p_date (buy_date>? AND buy_date<?)
+Q3 供应商: SEARCH purchases USING INDEX idx_p_supplier (supplier=?) | USE TEMP B-TREE FOR ORDER BY
+Q4 销售日期: SEARCH sales USING INDEX idx_s_date (sell_date>? AND sell_date<?)
+Q5 销售客户: SEARCH sales USING INDEX idx_s_customer (customer=?) | USE TEMP B-TREE FOR ORDER BY
+Q6 品种聚合: SEARCH purchases USING INDEX idx_p_variety (variety=?)
+ok
+test_a01_full_restart_keeps_all_fields (tests.test_restart.RestartPersistenceTest.test_a01_full_restart_keeps_all_fields) ... 
+A01 进程1 pid=52644 进程2 pid=13768（完整重启）
+A01 purchases=[1, '2026-01-05', '张三', '小黄姜', '100', '3', '240', '5', '重启测试', '2026-12-08 01:14:10']
+A01 sales    =[1, '2026-01-06', '李四', '小黄姜', '10', '5', '', '2026-12-08 01:14:10']
+A01 全部字段一致=True
+ok
+test_a02_real_start_no_default_db (tests.test_restart.StartupPathTest.test_a02_real_start_no_default_db) ... 
+A02 启动进程 pid=48568（真实 `python -m ginger_erp`）
+A02 GINGER_ERP_DB=E:\DevCache\temp\ginger_a02_gjnzqwao\e.db 存在=True 行数=1
+A02 程序目录默认库 E:\软件项目\013-ginger-erp-lite\ginger_erp.db 存在=False
+A02 GINGER_ERP_BACKUP_DIR 自动备份=['ledger_20261208_011410.db']
+ok
+test_f02_first_start_backup (tests.test_safety.BackupTest.test_f02_first_start_backup) ... ok
+test_f03_cleanup_keeps_seven_and_pre_restore (tests.test_safety.BackupTest.test_f03_cleanup_keeps_seven_and_pre_restore) ... 
+F03 删除=['ledger_20260102_010101.db', 'ledger_20260101_010101.db'] 普通备份剩余=7 preRestore=2
+ok
+test_f17_manual_backup (tests.test_safety.BackupTest.test_f17_manual_backup) ... ok
+test_f18_same_day_only_once (tests.test_safety.BackupTest.test_f18_same_day_only_once) ... ok
+test_f08_corrupt_db_exit_4 (tests.test_safety.CorruptDbTest.test_f08_corrupt_db_exit_4) ... ok
+test_f08_corrupt_db_real_exit_code_4 (tests.test_safety.CorruptStartupTest.test_f08_corrupt_db_real_exit_code_4) ... 
+F08 子进程退出码=4
+F08 stderr='数据库损坏或不是本系统账本：E:\\DevCache\\temp\\ginger_erp_test_umxtxz3y\\ledger.db（完整性校验失败：file is not a database）'
+F08 主库 SHA256 前=5454df7801a8072049e6a8a219bba2d372f8b945a3d44b6072d2c7a2081c2835
+F08 主库 SHA256 后=5454df7801a8072049e6a8a219bba2d372f8b945a3d44b6072d2c7a2081c2835
+F08 文件仍在=True 未被自动重建/删除=True
+ok
+test_readonly_exit_code_5_and_marker (tests.test_safety.ReadOnlyExitTest.test_readonly_exit_code_5_and_marker) ... 数据库：E:\DevCache\temp\ginger_erp_test_8k7nhn5g\ledger.db
+备份目录：E:\DevCache\temp\ginger_erp_test_8k7nhn5g\backups
+[只读保护] 测试：只读保护
+ok
+test_f04_reject_foreign_file_keeps_it (tests.test_safety.RestoreTest.test_f04_reject_foreign_file_keeps_it) ... ok
+test_f05_restore_success (tests.test_safety.RestoreTest.test_f05_restore_success) ... ok
+test_f09_corrupt_source (tests.test_safety.RestoreTest.test_f09_corrupt_source) ... ok
+test_f10_step6_failure_rollback (tests.test_safety.RestoreTest.test_f10_step6_failure_rollback) ... 
+F10 主库 SHA256 恢复前      = 4cb5b845a7132b1f59f2478747411829185b4c1e885fefca58996c59771c02bf
+F10 第6步失败瞬间（部分覆盖）= b6be564322e29bc6a12ddc89a1db847502053fa0cfc71c93770ae3623d6b1783
+F10 回滚后                  = 23276e8e733a2ed3c8b7af157848d066e0fee93f5e70f6b78dbed5f4d560553d
+F10 回滚后数据与恢复前一致=True（逐字节由 SQLite backup 重建）
+F10 回滚后重连次数=1 integrity_check=ok 结构校验=ok
+ok
+test_f11_step7_failure_rollback (tests.test_safety.RestoreTest.test_f11_step7_failure_rollback) ... ok
+test_f12_rollback_then_validation_fails_readonly (tests.test_safety.RestoreTest.test_f12_rollback_then_validation_fails_readonly) ... [只读保护] 回滚后双重校验失败：file is not a database
+ok
+test_f13_readonly_blocks_all_writes (tests.test_safety.RestoreTest.test_f13_readonly_blocks_all_writes) ... [只读保护] 测试：只读保护
+ok
+test_f14a_audit_fail_degrades_to_file (tests.test_safety.RestoreTest.test_f14a_audit_fail_degrades_to_file) ... 
+F14a 降级日志=restore-log-20261208.txt
+ok
+test_f14b_restore_log_write_fails_readonly (tests.test_safety.RestoreTest.test_f14b_restore_log_write_fails_readonly) ... 
+F14b 降级日志路径=restore-log-20261208.txt 是目录=True 写入失败=真实
+F14b stderr="[只读保护] 恢复成功但审计日志与降级日志均写入失败（磁盘/权限问题）：[Errno 13] Permission denied: 'E:\\\\DevCache\\\\temp\\\\ginger_erp_test_5lopi_6z\\\\backups\\\\restore-log-20261208.txt'"
+F14b 数据已恢复=True 只读保护=True 回复后二次回滚=无
+ok
+test_f15a_pre_restore_failure_main_untouched (tests.test_safety.RestoreTest.test_f15a_pre_restore_failure_main_untouched) ... 
+F15a 主库 SHA256（恢复前）=3dd522fecf55a6c4870d6db3115fcbeec96cdd7c6c845ad8907834bc94cafda0
+F15a 主库 SHA256（失败后）=3dd522fecf55a6c4870d6db3115fcbeec96cdd7c6c845ad8907834bc94cafda0
+F15a 两值相等=True
+F15a 用户历史文件=E:\DevCache\temp\ginger_erp_test_rpdl3r1i\backups\ledger_20261208_011413.db
+F15a 用户历史文件存在=True
+F15a 拒绝原因=生成恢复前备份失败：fault injection: preRestore failed
+ok
+test_f15b_pre_restore_invalid_deleted (tests.test_safety.RestoreTest.test_f15b_pre_restore_invalid_deleted) ... 
+F15b 主库 SHA256（恢复前）=f4577eb0e1fc710d614293b41c0d8cfbe64b24fff294b24fc1cd8300040ce945
+F15b 主库 SHA256（失败后）=f4577eb0e1fc710d614293b41c0d8cfbe64b24fff294b24fc1cd8300040ce945
+F15b 两值相等=True
+F15b 本次无效preRestore=E:\DevCache\temp\ginger_erp_test_3u95hw2d\backups\ledger_preRestore_20261208_011413.db
+F15b 本次无效preRestore存在=False（断言：已删除）
+F15b 无效preRestore残留=0
+F15b 用户历史文件=E:\DevCache\temp\ginger_erp_test_3u95hw2d\backups\ledger_20261208_011413.db
+F15b 用户历史文件存在=True
+F15b 拒绝原因=恢复前备份校验失败（已删除本次无效备份）：完整性校验失败：file is not a database
+ok
+test_f15c_same_timestamp_restores_never_overwrite (tests.test_safety.RestoreTest.test_f15c_same_timestamp_restores_never_overwrite)
+R02：同一时间戳连续两次恢复，必须继续找空位，绝不覆盖已有 preRestore。 ... 
+F15c 同一时间戳=20260101_010101 生成=ledger_preRestore_20260101_010101_2.db / ledger_preRestore_20260101_010101_3.db
+F15c 已有历史备份未被覆盖：base=True _1=True
+F15c 清理后 preRestore 文件=['ledger_preRestore_20260101_010101.db', 'ledger_preRestore_20260101_010101_1.db', 'ledger_preRestore_20260101_010101_2.db', 'ledger_preRestore_20260101_010101_3.db']
+ok
+test_f15c_three_delete_rules (tests.test_safety.RestoreTest.test_f15c_three_delete_rules) ... ok
+test_f01_import_rolls_back (tests.test_safety.TransactionTest.test_f01_import_rolls_back) ... ok
+test_f07_audit_failure_rolls_back_business (tests.test_safety.TransactionTest.test_f07_audit_failure_rolls_back_business) ... 
+F07 purchases=0 audit=0（异常注入后均未变）
+ok
+test_i01_import_via_button (tests.test_ui.CsvUiTest.test_i01_import_via_button) ... ok
+test_i08_sale_import_via_button (tests.test_ui.CsvUiTest.test_i08_sale_import_via_button) ... ok
+test_inventory_rows (tests.test_ui.InventoryUiTest.test_inventory_rows) ... ok
+test_b01_b02_save_and_sellable (tests.test_ui.PurchaseUiTest.test_b01_b02_save_and_sellable) ... 
+B02 preview=可卖量 95.000 斤 ／ 总成本 540.00 元
+ok
+test_b03_list_order (tests.test_ui.PurchaseUiTest.test_b03_list_order) ... ok
+test_b04_b06_filter_three_conditions (tests.test_ui.PurchaseUiTest.test_b04_b06_filter_three_conditions) ... ok
+test_f13_six_writes_rejected (tests.test_ui.ReadOnlyUiTest.test_f13_six_writes_rejected) ... [只读保护] 测试：只读保护
+
+F13 录入进货 → 拒绝提示='数据库处于异常状态，请人工处理'
+
+F13 录入销售 → 拒绝提示='数据库处于异常状态，请人工处理'
+
+F13 删除 → 拒绝提示='数据库处于异常状态，请人工处理'
+
+F13 CSV 导入 → 拒绝提示='数据库处于异常状态，请人工处理'
+
+F13 手动备份 → 拒绝提示='数据库处于异常状态，请人工处理'
+
+F13 恢复 → 拒绝提示='数据库处于异常状态，请人工处理'
+F13 只读下真实查询：清空列表→按供应商查询→1 行 ('1', '2025-11-01', '张三', '小黄姜')
+ok
+test_f14a_degraded_yellow_status (tests.test_ui.ReadOnlyUiTest.test_f14a_degraded_yellow_status) ... ok
+test_f14b_restore_degraded_status (tests.test_ui.ReadOnlyUiTest.test_f14b_restore_degraded_status) ... [只读保护] 测试：审计与降级日志均失败
+ok
+test_f16_all_four_reports_refresh_after_restore (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_all_four_reports_refresh_after_restore)
+4 个报表入口逐个验证：恢复后展示区的旧数据必须被重载替换。 ... 
+F16 报表入口 月度汇总：脏数据 6 行 → 恢复后 6 行（与备份时点一致）
+
+F16 报表入口 品种分析：脏数据 3 行 → 恢复后 2 行（与备份时点一致）
+
+F16 报表入口 供应商分析：脏数据 3 行 → 恢复后 2 行（与备份时点一致）
+
+F16 报表入口 客户分析：脏数据 2 行 → 恢复后 1 行（与备份时点一致）
+ok
+test_f16_both_report_loads_fail_readonly (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_both_report_loads_fail_readonly)
+路径②：首次与第二次报表加载均失败 → 只读保护 + 「请重启程序」。 ... [只读保护] 界面重新加载失败：注入：报表加载失败 #2
+
+F16② 两次报表加载均失败→只读保护：调用=2 次，失败瞬间=[(0, [], []), (0, [], [])]，最终报表行数=0 导出缓存=([], []) 只读=True 提示='界面重新加载失败：注入：报表加载失败 #2\n请重启程序'
+ok
+test_f16_first_report_load_failure_forces_reload (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_first_report_load_failure_forces_reload)
+路径①：首次报表加载失败（故障注入在真实 monthly_summary 内部）→ 强制重载成功。 ... 
+F16① 首次报表加载失败→强制重载成功：monthly_summary 调用=2 次，失败瞬间行数=0 导出缓存=[]，重载后报表=300.00
+ok
+test_f16_normal_restore_refreshes_report (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_normal_restore_refreshes_report) ... 
+F16 正常恢复后报表={'月进货额': '300.00', '月销售额': '300.00', '月毛利': '120.00', '月毛利率': '40.0%', '已知成本毛利': '120.00', '含估算毛利': '120.00'}（恢复前脏值 700.00 已消失）
+ok
+test_f16_plain_tab_switch_keeps_friendly_hint (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_plain_tab_switch_keeps_friendly_hint)
+普通标签页切换（非恢复流程）：报表加载失败只提示，不进入只读保护。 ... 
+F16 普通切换失败：提示='报表重新加载失败，请重新生成：注入：普通切换加载失败' 报表行数=0 导出缓存=([], []) 只读=False
+ok
+test_f16_refresh_propagates_only_on_request (tests.test_ui.ReportRefreshAfterRestoreTest.test_f16_refresh_propagates_only_on_request)
+refresh() 的契约：默认吞掉并提示，raise_on_error=True 时清空后抛出。 ... 
+F16 refresh(raise_on_error=True) 抛出；默认 False 提示='报表重新加载失败，请重新生成：注入：直接调用' 不抛
+ok
+test_e01_monthly_ui (tests.test_ui.ReportUiTest.test_e01_monthly_ui) ... 
+E01 UI rows={'月进货额': '1130.00', '月销售额': '900.00', '月毛利': '302.00', '月毛利率': '33.6%', '已知成本毛利': '302.00', '含估算毛利': '302.00'}
+ok
+test_e02_zero_sales_dash (tests.test_ui.ReportUiTest.test_e02_zero_sales_dash) ... ok
+test_e03_variety_columns (tests.test_ui.ReportUiTest.test_e03_variety_columns) ... ok
+test_e05_estimated_rows_ui (tests.test_ui.ReportUiTest.test_e05_estimated_rows_ui) ... ok
+test_e06_customer_ui (tests.test_ui.ReportUiTest.test_e06_customer_ui) ... ok
+test_c01_c02_kilogram (tests.test_ui.SaleUiTest.test_c01_c02_kilogram) ... 
+C02 preview=已按 10.00 元/公斤 折算为 5.00 元/斤入库 stored_unit_price=5
+ok
+test_c03_c04_sale_filter (tests.test_ui.SaleUiTest.test_c03_c04_sale_filter) ... ok
+test_d03_profit_shown_estimated_marks (tests.test_ui.SaleUiTest.test_d03_profit_shown_estimated_marks) ... ok
+test_d06_estimated_row_orange (tests.test_ui.SaleUiTest.test_d06_estimated_row_orange) ... 
+D06 标记=t('estimated',) 颜色=#C87000 毛利=450.00（估算） 标记列=估算
+ok
+test_d07_unknown_row_red (tests.test_ui.SaleUiTest.test_d07_unknown_row_red) ... D07 标记=t('unknown',) 颜色=#B00020 毛利=300.00（成本未知） 标记列=成本未知
+ok
+test_a06_status_warning (tests.test_ui.StartupWarningTest.test_a06_status_warning) ... ok
+test_j06_ui_kilogram_keeps_five_decimals (tests.test_ui_validation.KilogramUiTest.test_j06_ui_kilogram_keeps_five_decimals) ... 
+J06 公斤价 3.1235 → 入库原文='1.56175'（5 位，未截断为 1.5618）
+J06 界面提示='已按 3.12 元/公斤 折算为 1.56 元/斤入库'
+ok
+test_j01_weight_zero (tests.test_ui_validation.PurchaseValidationUiTest.test_j01_weight_zero) ... 
+J 拒绝='重量必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j02_price_not_number (tests.test_ui_validation.PurchaseValidationUiTest.test_j02_price_not_number) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j03_loss_rate_100 (tests.test_ui_validation.PurchaseValidationUiTest.test_j03_loss_rate_100) ... 
+J 拒绝='损耗率必须在 0 到 100 之间（不含 100）' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j04_future_date (tests.test_ui_validation.PurchaseValidationUiTest.test_j04_future_date) ... 
+J 拒绝='日期不能晚于今天' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j05_weight_four_decimals (tests.test_ui_validation.PurchaseValidationUiTest.test_j05_weight_four_decimals) ... 
+J 拒绝='重量最多 3 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j07_nan_inf (tests.test_ui_validation.PurchaseValidationUiTest.test_j07_nan_inf) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 3→3→4（未写入→仍可交互）
+ok
+test_j08_weight_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j08_weight_too_large) ... 
+J 拒绝='重量过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j09_price_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j09_price_too_large) ... 
+J 拒绝='单价过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j10_freight_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j10_freight_too_large) ... 
+J 拒绝='运费过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j11_amount_too_large (tests.test_ui_validation.PurchaseValidationUiTest.test_j11_amount_too_large) ... 
+J 拒绝='单笔金额过大' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j12_negative_weight (tests.test_ui_validation.PurchaseValidationUiTest.test_j12_negative_weight) ... 
+J 拒绝='重量必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j13_negative_loss (tests.test_ui_validation.PurchaseValidationUiTest.test_j13_negative_loss) ... 
+J 拒绝='损耗率必须在 0 到 100 之间（不含 100）' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j14_supplier_too_long (tests.test_ui_validation.PurchaseValidationUiTest.test_j14_supplier_too_long) ... 
+J 拒绝='供应商最多 50 字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j15_bad_date (tests.test_ui_validation.PurchaseValidationUiTest.test_j15_bad_date) ... 
+J 拒绝='日期格式应为 YYYY-MM-DD' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j16_empty_supplier (tests.test_ui_validation.PurchaseValidationUiTest.test_j16_empty_supplier) ... 
+J 拒绝='请填写供应商' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j17_negative_price (tests.test_ui_validation.PurchaseValidationUiTest.test_j17_negative_price) ... 
+J 拒绝='单价必须大于 0' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j18_negative_freight (tests.test_ui_validation.PurchaseValidationUiTest.test_j18_negative_freight) ... 
+J 拒绝='运费不能为负数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j19_decimals (tests.test_ui_validation.PurchaseValidationUiTest.test_j19_decimals) ... 
+J 拒绝='单价最多 4 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+
+J 拒绝='运费最多 2 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 3→3→4（未写入→仍可交互）
+
+J 拒绝='损耗率最多 2 位小数' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 5→5→6（未写入→仍可交互）
+ok
+test_j20_note_too_long (tests.test_ui_validation.PurchaseValidationUiTest.test_j20_note_too_long) ... 
+J 拒绝='备注最多 200 字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+test_j21_negative_inf (tests.test_ui_validation.PurchaseValidationUiTest.test_j21_negative_inf) ... 
+J 拒绝='请输入有效数字' | 结果区 '可卖量 100.000 斤 ／ 总成本 300.00 元'→'' | 行数 1→1→2（未写入→仍可交互）
+ok
+
+----------------------------------------------------------------------
+Ran 169 tests in 49.322s
+
+OK
