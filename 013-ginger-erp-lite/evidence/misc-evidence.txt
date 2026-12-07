@@ -1,0 +1,18 @@
+﻿=== 环境 ===
+CPU: Intel(R) Core(TM) i7-14700KF cores=20 threads=28
+RAM: 63.8 GB
+OS: Microsoft Windows 11 专业版 build 26200
+Disk:
+  Samsung SSD 990 EVO Plus 1TB MediaType=4 BusType=17 Size=1000204886016
+  SSK SSK MediaType=0 BusType=7 Size=2000398934016
+Python: 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+
+=== H09 编码 ===
+source calc.py first3: 23 20 2D
+export csv first3: EF BB BF
+
+=== 启动 bat ===
+ready=True db=True backups=1（cmd /c "启动-进货系统.bat"，窗口隐藏启动，4 秒后检查）
+
+=== 依赖 ===
+仅标准库（tkinter / sqlite3 / decimal / csv / ctypes），无第三方运行时依赖

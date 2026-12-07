@@ -1,0 +1,23 @@
+# 协作过程资料不进产品仓库
+_过程/
+
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.env
+.env.*
+runtime/
+*.tmp
+*.temp
+.DS_Store
+
+# 运行期数据
+backups/
+*.db
+*.db-journal
+*.db.abnormal
+ginger_erp.db
+
