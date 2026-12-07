@@ -1,3 +1,5 @@
+# ⚠️ 已废弃，看 SPEC.md
+
 # 生姜进货台账 · 规格 v0.1
 
 > 项目：012-ginger-purchase-ledger
