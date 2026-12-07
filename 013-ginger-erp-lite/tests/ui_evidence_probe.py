@@ -4,7 +4,7 @@
 不 mock 任何东西；真实建窗口、真实点按钮、PrintWindow 截整窗，
 再用 PIL 数目标颜色的像素数（颜色值来自 ttk tag 配置，不是“看起来像”）。
 
-输出：_过程/evidence/013-developer/fix1/
+输出：_过程/evidence/013-developer/fix2/
 运行：python tests/ui_evidence_probe.py
 """
 
@@ -22,7 +22,7 @@ from ginger_erp.ui.app import App                       # noqa: E402
 from tests.helpers import TempEnv                       # noqa: E402
 from tests.native_dialog import capture_window          # noqa: E402
 
-OUT = os.path.join(PROJ, '_过程', 'evidence', '013-developer', 'fix1')
+OUT = os.path.join(PROJ, '_过程', 'evidence', '013-developer', 'fix2')
 os.makedirs(OUT, exist_ok=True)
 
 ORANGE = (0xC8, 0x70, 0x00)   # ESTIMATED

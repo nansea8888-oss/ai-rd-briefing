@@ -343,15 +343,19 @@ class RestoreTest(unittest.TestCase):
         self.assertEqual(self.env.count_purchases(), 2)
         print('\nF15a 主库 SHA256（恢复前）=%s' % before)
         print('F15a 主库 SHA256（失败后）=%s' % after)
-        print('F15a 两值相等=%s 用户历史文件仍在=%s'
-              % (before == after, os.path.exists(self.backup)))
+        print('F15a 两值相等=%s' % (before == after))
+        print('F15a 用户历史文件=%s' % self.backup)
+        print('F15a 用户历史文件存在=%s' % os.path.exists(self.backup))
+        print('F15a 拒绝原因=%s' % result.get('message'))
 
     def test_f15b_pre_restore_invalid_deleted(self):
         original = self.env.db._copy_db
+        created = {}
 
         def faulty(src, dst):
             result = original(src, dst)
             if 'preRestore' in dst:
+                created['path'] = dst
                 with open(dst, 'wb') as handle:
                     handle.write(b'broken backup')
             return result
@@ -365,13 +369,21 @@ class RestoreTest(unittest.TestCase):
         self.assertFalse(result['read_only'])
         self.assertIn('已删除本次无效备份', result['message'])
         self.assertEqual(before, after)
+        # 断言：本次生成的无效 preRestore 文件确实不存在
+        self.assertIn('path', created)
+        self.assertFalse(os.path.exists(created['path']))
         self.assertEqual(self._pre_restore_files(), [])
         self.assertTrue(os.path.exists(self.backup))
         print('\nF15b 主库 SHA256（恢复前）=%s' % before)
         print('F15b 主库 SHA256（失败后）=%s' % after)
-        print('F15b 两值相等=%s 无效preRestore残留=%d 用户文件仍在=%s'
-              % (before == after, len(self._pre_restore_files()),
-                 os.path.exists(self.backup)))
+        print('F15b 两值相等=%s' % (before == after))
+        print('F15b 本次无效preRestore=%s' % created['path'])
+        print('F15b 本次无效preRestore存在=%s（断言：已删除）'
+              % os.path.exists(created['path']))
+        print('F15b 无效preRestore残留=%d' % len(self._pre_restore_files()))
+        print('F15b 用户历史文件=%s' % self.backup)
+        print('F15b 用户历史文件存在=%s' % os.path.exists(self.backup))
+        print('F15b 拒绝原因=%s' % result.get('message'))
 
     def test_f15c_same_timestamp_restores_never_overwrite(self):
         """R02：同一时间戳连续两次恢复，必须继续找空位，绝不覆盖已有 preRestore。"""

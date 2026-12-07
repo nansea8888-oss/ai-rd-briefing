@@ -244,23 +244,31 @@ class App(tk.Tk):
             self.destroy()
 
     # -- 刷新 -------------------------------------------------------------
-    def refresh_all(self):
+    def refresh_all(self, raise_report_errors=False):
         self.purchase_tab.refresh()
         self.sale_tab.refresh()
         self.inventory_tab.refresh()
-        self.report_tab.refresh()
+        self.report_tab.refresh(raise_on_error=raise_report_errors)
         self.tools_tab.refresh_audit()
         self.update_protection()
 
-    def _force_reload(self):
-        """F16：清空所有依赖数据库的标签页（含报表）后重新加载。"""
+    def _clear_tab_data(self):
+        """清空所有依赖数据库的展示区（含报表导出缓存）。"""
         for tab in (self.purchase_tab, self.sale_tab, self.inventory_tab,
                     self.report_tab, self.tools_tab):
             tab.table.clear()
         self.report_tab.export_header = []
         self.report_tab.export_rows = []
         self.report_tab.hint_var.set('')
-        self.refresh_all()
+
+    def _force_reload(self):
+        """F16：清空所有依赖数据库的标签页（含报表）后重新加载。
+
+        报表加载异常在此仍然向上传播：只有全部标签页（含报表）真的重载成功，
+        恢复流程才算完成；再次失败由 after_restore 进入只读保护。
+        """
+        self._clear_tab_data()
+        self.refresh_all(raise_report_errors=True)
         self.update()
 
     def on_tab_changed(self, _event=None):
@@ -290,7 +298,7 @@ class App(tk.Tk):
             self.set_status(result.get('message', '恢复失败'), 'error')
             return
         try:
-            self.refresh_all()
+            self.refresh_all(raise_report_errors=True)
             if result.get('degraded_log'):
                 self.set_status(result.get('message', '已恢复但审计日志写入失败'),
                                 'warn')
@@ -302,6 +310,8 @@ class App(tk.Tk):
                 self._force_reload()
             except Exception as exc2:
                 self.db.enter_read_only('界面重新加载失败：%s' % exc2)
+                # 两次加载都失败：绝不残留恢复前的旧报表/旧导出缓存
+                self._clear_tab_data()
                 self.update_protection()
                 messagebox.showerror('请重启程序',
                                      '界面重新加载失败：%s\n请重启程序' % exc2,

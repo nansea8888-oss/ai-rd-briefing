@@ -6,7 +6,7 @@ ACCEPTANCE §13：**原生确认框不替换**。
   真实点按钮 → 真弹 #32770 → PrintWindow 截图 → EnumChildWindows 找按钮
   → SendMessageW(BM_CLICK) → 断言业务结果
 
-截图输出：_过程/evidence/013-developer/fix1/R04-*.png
+截图输出：_过程/evidence/013-developer/fix2/R04-*.png
 运行：python -m unittest tests.test_native_dialogs -v
 """
 
@@ -20,7 +20,7 @@ from tests.helpers import TempEnv
 from tests.native_dialog import run_confirm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EVIDENCE = os.path.join(ROOT, '_过程', 'evidence', '013-developer', 'fix1')
+EVIDENCE = os.path.join(ROOT, '_过程', 'evidence', '013-developer', 'fix2')
 
 
 def set_entry(entry, value):

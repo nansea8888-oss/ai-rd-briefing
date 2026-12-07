@@ -399,16 +399,6 @@ class ReadOnlyUiTest(UiBase):
         self.assertIn('已记录到文件', self.app.status_var.get())
         self.assertEqual(self.app.status_label.cget('fg'), '#B36B00')
 
-    def test_f16_refresh_failure_forces_readonly(self):
-        with mock.patch.object(self.app, 'refresh_all',
-                               side_effect=RuntimeError('注入：刷新失败')), \
-                mock.patch.object(self.app, '_force_reload',
-                                  side_effect=RuntimeError('注入：重载失败')):
-            self.app.after_restore({'ok': True, 'message': '恢复成功'})
-        self.assertTrue(self.env.db.read_only)
-        self.assertIn('只读保护', self.app.protection_var.get())
-        self.assertIn('请重启程序', str(self.errors[-1][1]))
-
 
 class RestoreUiTest(UiBase):
     # F05 的确认框取证见 tests/test_native_dialogs.py（真实 #32770，不替换）
@@ -453,7 +443,7 @@ class ReportRefreshAfterRestoreTest(UiBase):
         self.assertNotIn('700', str(tab.export_rows))
         self.assertEqual(self.app.purchase_tab.table.count(), 1)
         self.assertEqual(self.env.count_sales(), 1)
-        print('\nF16① 正常恢复后报表=%s（恢复前脏值 700.00 已消失）' % rows)
+        print('\nF16 正常恢复后报表=%s（恢复前脏值 700.00 已消失）' % rows)
 
     def test_f16_all_four_reports_refresh_after_restore(self):
         """4 个报表入口逐个验证：恢复后展示区的旧数据必须被重载替换。"""
@@ -499,45 +489,133 @@ class ReportRefreshAfterRestoreTest(UiBase):
                 print('\nF16 报表入口 %s：脏数据 %d 行 → 恢复后 %d 行（与备份时点一致）'
                       % (name, len(dirty), len(table_rows())))
 
-    def test_f16_first_refresh_failure_forces_reload(self):
+    def test_f16_first_report_load_failure_forces_reload(self):
+        """路径①：首次报表加载失败（故障注入在真实 monthly_summary 内部）→ 强制重载成功。"""
+        from ginger_erp.report import service as report_service
         backup = self._setup_report()
         result = self.env.db.restore(backup)
         self.assertTrue(result['ok'], result)
-        real_refresh = self.app.refresh_all
+        tab = self.app.report_tab
+        real = report_service.monthly_summary
         calls = {'n': 0}
+        seen = {}
 
-        def flaky():
+        def flaky(db, month):
             calls['n'] += 1
             if calls['n'] == 1:
-                raise RuntimeError('注入：首次刷新失败')
-            return real_refresh()
+                # 失败瞬间取证：旧报表与导出缓存必须已经被丢弃
+                seen['rows'] = tab.table.count()
+                seen['header'] = list(tab.export_header)
+                seen['export'] = [list(row) for row in tab.export_rows]
+                raise RuntimeError('注入：首次报表加载失败')
+            return real(db, month)
 
-        with mock.patch.object(self.app, 'refresh_all', side_effect=flaky):
+        with mock.patch.object(report_service, 'monthly_summary', flaky):
             self.app.after_restore(result)
-        self.assertEqual(calls['n'], 2)
+
+        self.assertEqual(calls['n'], 2, '首次失败后应再真实重载一次')
+        self.assertEqual(seen['rows'], 0)
+        self.assertEqual(seen['header'], [])
+        self.assertEqual(seen['export'], [])
         self.assertFalse(self.env.db.read_only)
         self.assertEqual(self._month_rows()['月销售额'], '300.00')
+        self.assertIn(['月销售额', '300.00'], [list(row) for row in tab.export_rows])
+        self.assertNotIn('700', str(tab.export_rows))
         self.assertEqual(self.app.purchase_tab.table.count(), 1)
-        print('\nF16② 首次刷新失败→强制重载：refresh_all 调用=%d 次，报表=%s'
-              % (calls['n'], self._month_rows()))
+        print('\nF16① 首次报表加载失败→强制重载成功：monthly_summary 调用=%d 次，'
+              '失败瞬间行数=%d 导出缓存=%r，重载后报表=%s'
+              % (calls['n'], seen['rows'], seen['export'],
+                 self._month_rows()['月销售额']))
 
-    def test_f16_reload_failure_enters_readonly(self):
+    def test_f16_both_report_loads_fail_readonly(self):
+        """路径②：首次与第二次报表加载均失败 → 只读保护 + 「请重启程序」。"""
+        from ginger_erp.report import service as report_service
         backup = self._setup_report()
         result = self.env.db.restore(backup)
         self.assertTrue(result['ok'], result)
-        with mock.patch.object(self.app, 'refresh_all',
-                               side_effect=RuntimeError('注入：刷新失败')):
+        tab = self.app.report_tab
+        calls = {'n': 0}
+        seen = []
+
+        def always_fail(db, month):
+            calls['n'] += 1
+            seen.append((tab.table.count(), list(tab.export_header),
+                         [list(row) for row in tab.export_rows]))
+            raise RuntimeError('注入：报表加载失败 #%d' % calls['n'])
+
+        with mock.patch.object(report_service, 'monthly_summary', always_fail):
             self.app.after_restore(result)
+
+        self.assertEqual(calls['n'], 2, '首次失败后强制重载必须再真实失败一次')
         self.assertTrue(self.env.db.read_only)
         self.assertIn('只读保护', self.app.protection_var.get())
         self.assertIn('请重启程序', str(self.errors[-1][1]))
-        # 所有标签页旧数据（含报表）都已清空，不残留恢复前数字
-        self.assertEqual(self.app.purchase_tab.table.count(), 0)
-        self.assertEqual(self.app.sale_tab.table.count(), 0)
-        self.assertEqual(self.app.inventory_tab.table.count(), 0)
-        self.assertEqual(self.app.report_tab.table.count(), 0)
-        self.assertEqual(self.app.tools_tab.table.count(), 0)
-        print('\nF16③ 重载失败→只读保护：所有标签页已清空（报表行数=0）')
+        # 两次失败瞬间：旧报表数据与导出缓存都不残留
+        for rows, header, export in seen:
+            self.assertEqual(rows, 0)
+            self.assertEqual(header, [])
+            self.assertEqual(export, [])
+        self.assertEqual(tab.table.count(), 0)
+        self.assertEqual(tab.export_header, [])
+        self.assertEqual(tab.export_rows, [])
+        for other in (self.app.purchase_tab, self.app.sale_tab,
+                      self.app.inventory_tab, self.app.tools_tab):
+            self.assertEqual(other.table.count(), 0)
+        print('\nF16② 两次报表加载均失败→只读保护：调用=%d 次，失败瞬间=%r，'
+              '最终报表行数=%d 导出缓存=%r 只读=%s 提示=%r'
+              % (calls['n'], seen, tab.table.count(),
+                 (tab.export_header, tab.export_rows),
+                 self.env.db.read_only, str(self.errors[-1][1])))
+
+    def test_f16_plain_tab_switch_keeps_friendly_hint(self):
+        """普通标签页切换（非恢复流程）：报表加载失败只提示，不进入只读保护。"""
+        from ginger_erp.report import service as report_service
+        backup = self._setup_report()
+        result = self.env.db.restore(backup)
+        self.assertTrue(result['ok'], result)
+        self.app.after_restore(result)
+        tab = self.app.report_tab
+        self.assertEqual(self._month_rows()['月销售额'], '300.00')
+        calls = {'n': 0}
+
+        def fail_on_tab_switch(db, month):
+            calls['n'] += 1
+            raise RuntimeError('注入：普通切换加载失败')
+
+        with mock.patch.object(report_service, 'monthly_summary',
+                               fail_on_tab_switch):
+            # 真实切换标签页：Notebook 选中报表页 → on_tab_changed → refresh()
+            self.app.notebook.select(tab)
+            self.app.update()
+
+        self.assertEqual(calls['n'], 1)
+        self.assertIn('报表重新加载失败', tab.hint_var.get())
+        self.assertEqual(tab.table.count(), 0)
+        self.assertEqual(tab.export_header, [])
+        self.assertEqual(tab.export_rows, [])
+        self.assertFalse(self.env.db.read_only)
+        print('\nF16 普通切换失败：提示=%r 报表行数=%d 导出缓存=%r 只读=%s'
+              % (tab.hint_var.get(), tab.table.count(),
+                 (tab.export_header, tab.export_rows), self.env.db.read_only))
+
+    def test_f16_refresh_propagates_only_on_request(self):
+        """refresh() 的契约：默认吞掉并提示，raise_on_error=True 时清空后抛出。"""
+        from ginger_erp.report import service as report_service
+        self._setup_report()
+        tab = self.app.report_tab
+        with mock.patch.object(report_service, 'monthly_summary',
+                               side_effect=RuntimeError('注入：直接调用')):
+            with self.assertRaises(RuntimeError):
+                tab.refresh(raise_on_error=True)
+            self.assertEqual(tab.table.count(), 0)
+            self.assertEqual(tab.export_header, [])
+            self.assertEqual(tab.export_rows, [])
+            tab.refresh()  # 默认 False：不抛异常
+        self.assertIn('报表重新加载失败', tab.hint_var.get())
+        self.assertEqual(tab.table.count(), 0)
+        self.assertFalse(self.env.db.read_only)
+        print('\nF16 refresh(raise_on_error=True) 抛出；默认 False 提示=%r 不抛'
+              % tab.hint_var.get())
 
 
 class StartupWarningTest(unittest.TestCase):

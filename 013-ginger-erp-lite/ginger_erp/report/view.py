@@ -81,11 +81,14 @@ class ReportTab(ttk.Frame):
         self.columnconfigure(0, weight=1)
 
     # -- 月度汇总 ---------------------------------------------------------
-    def refresh(self):
+    def refresh(self, raise_on_error=False):
         """F16：清空旧报表，并按上一次生成的报表类型重新加载。
 
-        恢复账本后必须让报表反映新数据；重新加载失败时保持清空并提示，
-        不把异常抛给调用方（界面刷新失败不该升级为只读保护）。
+        恢复账本后必须让报表反映新数据。重新加载失败时先把表格与导出缓存清空，
+        保证旧数据不残留：
+        · 普通标签页切换（raise_on_error=False）：只显示友好提示，不升级故障；
+        · 恢复流程（raise_on_error=True）：异常继续向上抛，由 App.after_restore
+          执行「强制重载 → 再失败则只读保护」。
         """
         self.table.clear()
         self.export_header = []
@@ -104,12 +107,16 @@ class ReportTab(ttk.Frame):
             return
         try:
             handler()
-        except Exception as exc:  # 重新加载失败：保持清空，提示用户重生成
+        except Exception as exc:
+            # 失败即丢弃旧报表与导出缓存，界面保持清空
             self.table.clear()
             self.export_header = []
             self.export_rows = []
-            self.hint_var.set('报表重新加载失败，请重新生成：%s' % exc)
             self.table.refresh()
+            if raise_on_error:
+                raise
+            # 普通切换：保持友好提示，不把界面刷新失败升级为只读保护
+            self.hint_var.set('报表重新加载失败，请重新生成：%s' % exc)
 
     def on_month(self):
         self._last_action = 'month'
