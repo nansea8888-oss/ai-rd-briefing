@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "mode": "install-chain",
+  "finishedAt": "2026-12-08T14:37:25.225Z",
+  "setup": {
+    "file": "待办事件_0.1.0_x64-setup.exe",
+    "bytes": 2036331,
+    "sha256": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+  },
+  "installDir": "C:\\Users\\Administrator\\AppData\\Local\\待办事件",
+  "db": {
+    "path": "C:\\Users\\Administrator\\AppData\\Roaming\\com.nansea.todoevents\\todo.db",
+    "before": 49152,
+    "after": 49152,
+    "wal": 259592
+  },
+  "total": 23,
+  "passed": 23,
+  "checks": [
+    {
+      "name": "安装包存在",
+      "ok": true,
+      "detail": "待办事件_0.1.0_x64-setup.exe  2036331 B"
+    },
+    {
+      "name": "安装包文件名符合新命名",
+      "ok": true,
+      "detail": "待办事件_0.1.0_x64-setup.exe"
+    },
+    {
+      "name": "安装包 SHA256 已记录",
+      "ok": true,
+      "detail": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+    },
+    {
+      "name": "清场：第一阶段旧安装已不存在",
+      "ok": true,
+      "detail": "D:\\ruanjian\\代办事件"
+    },
+    {
+      "name": "清场：新安装目录已清空",
+      "ok": true,
+      "detail": "C:\\Users\\Administrator\\AppData\\Local\\待办事件"
+    },
+    {
+      "name": "静默安装退出码 0",
+      "ok": true,
+      "detail": "exit=0  6967ms"
+    },
+    {
+      "name": "安装目录存在",
+      "ok": true,
+      "detail": "C:\\Users\\Administrator\\AppData\\Local\\待办事件"
+    },
+    {
+      "name": "安装后可执行文件落地",
+      "ok": true,
+      "detail": "5140480 B"
+    },
+    {
+      "name": "注册表卸载项存在且显示名为待办事件",
+      "ok": true,
+      "detail": "待办事件"
+    },
+    {
+      "name": "注册表 InstallLocation 指向真实目录",
+      "ok": true,
+      "detail": "C:\\Users\\Administrator\\AppData\\Local\\待办事件"
+    },
+    {
+      "name": "安装版可启动并渲染界面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "安装版数据写入成功（新建任务出现在任务页）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "安装版 JS 运行期错误为 0",
+      "ok": true,
+      "detail": "错误数=0"
+    },
+    {
+      "name": "安装版写入已落库（主库或 WAL 有变化）",
+      "ok": true,
+      "detail": "db 49152→49152  wal=259592"
+    },
+    {
+      "name": "安装版启动后自动注册 0900 提醒任务",
+      "ok": true,
+      "detail": "待办事件-0900"
+    },
+    {
+      "name": "提醒任务指向安装目录的程序",
+      "ok": true,
+      "detail": "\"C:\\Users\\Administrator\\AppData\\Local\\待办事件\\todo-events.exe\" --remind morning"
+    },
+    {
+      "name": "提醒任务有下次运行时间",
+      "ok": true,
+      "detail": "12/09/2026 09:00:00"
+    },
+    {
+      "name": "安装版提醒窗口弹出",
+      "ok": true,
+      "detail": "工作提醒 | 待办事件 | Default IME | MSCTFIME UI"
+    },
+    {
+      "name": "静默卸载退出码 0",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "卸载后安装目录已移除",
+      "ok": true,
+      "detail": "C:\\Users\\Administrator\\AppData\\Local\\待办事件"
+    },
+    {
+      "name": "卸载后注册表项已清除",
+      "ok": true,
+      "detail": "NONE"
+    },
+    {
+      "name": "卸载后用户数据保留（APPDATA 数据库仍在）",
+      "ok": true,
+      "detail": "C:\\Users\\Administrator\\AppData\\Roaming\\com.nansea.todoevents\\todo.db"
+    },
+    {
+      "name": "卸载后无残留进程",
+      "ok": true,
+      "detail": "processes=0"
+    }
+  ]
+}

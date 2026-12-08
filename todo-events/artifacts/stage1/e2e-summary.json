@@ -1,0 +1,145 @@
+﻿{
+    "finishedAt":  "2026-12-08 08:51:01",
+    "exe":  "F:\\代办事件\\dsh-v01\\src-tauri\\target\\release\\dsh-workbench.exe",
+    "exeBytes":  5133312,
+    "total":  25,
+    "passed":  25,
+    "failed":  0,
+    "verdict":  "PASS",
+    "checks":  [
+                   {
+                       "name":  "编译产物可启动并出现主窗口",
+                       "ok":  true,
+                       "detail":  "hwnd=27134808 title=代办事件"
+                   },
+                   {
+                       "name":  "启动截图非空白（颜色数\u003e3）",
+                       "ok":  true,
+                       "detail":  "colors=255 mode=printwindow"
+                   },
+                   {
+                       "name":  "窗口尺寸合理",
+                       "ok":  true,
+                       "detail":  "1702x1196"
+                   },
+                   {
+                       "name":  "界面功能端到端（录入/分组/完成）",
+                       "ok":  true,
+                       "detail":  "见 artifacts/e2e-ui-result.json"
+                   },
+                   {
+                       "name":  "功能操作后截图非空白",
+                       "ok":  true,
+                       "detail":  "colors=351"
+                   },
+                   {
+                       "name":  "窗口关闭后进程正常退出",
+                       "ok":  true,
+                       "detail":  "exitcode=0 ms=67"
+                   },
+                   {
+                       "name":  "DB 文件已真实落盘",
+                       "ok":  true,
+                       "detail":  "F:\\代办事件\\dsh-v01\\artifacts\\e2e\\e2e.db"
+                   },
+                   {
+                       "name":  "schema user_version = 2",
+                       "ok":  true,
+                       "detail":  "v=2"
+                   },
+                   {
+                       "name":  "四张业务表齐备",
+                       "ok":  true,
+                       "detail":  "project,setting,task,worklog"
+                   },
+                   {
+                       "name":  "任务已落库（含编辑后标题）",
+                       "ok":  true,
+                       "detail":  "expect E2E-任务-MXDZGK78-改"
+                   },
+                   {
+                       "name":  "任务页新建的任务已落库",
+                       "ok":  true,
+                       "detail":  "expect E2E-新任务-MXDZGK78"
+                   },
+                   {
+                       "name":  "项目已落库",
+                       "ok":  true,
+                       "detail":  "expect E2E项目-MXDZGK78"
+                   },
+                   {
+                       "name":  "每日日志已落库",
+                       "ok":  true,
+                       "detail":  "expect E2E 日志 MXDZGK78：上午写方案，下午评审。"
+                   },
+                   {
+                       "name":  "记录流水非空",
+                       "ok":  true,
+                       "detail":  "logs=1"
+                   },
+                   {
+                       "name":  "项目进度已持久化",
+                       "ok":  true,
+                       "detail":  "progress=40"
+                   },
+                   {
+                       "name":  "自动备份已生成",
+                       "ok":  true,
+                       "detail":  "files=7"
+                   },
+                   {
+                       "name":  "重启后再次出现主窗口",
+                       "ok":  true,
+                       "detail":  "hwnd=1574216"
+                   },
+                   {
+                       "name":  "重启截图非空白",
+                       "ok":  true,
+                       "detail":  "colors=291"
+                   },
+                   {
+                       "name":  "重启后数据在界面上仍然正确",
+                       "ok":  true,
+                       "detail":  "见 artifacts/e2e-restart-result.json"
+                   },
+                   {
+                       "name":  "重启后关闭正常退出",
+                       "ok":  true,
+                       "detail":  "exitcode=0"
+                   },
+                   {
+                       "name":  "app.log 记录两次启动",
+                       "ok":  true,
+                       "detail":  "新增=4 总行数=69"
+                   },
+                   {
+                       "name":  "提醒模式弹出独立提醒窗口",
+                       "ok":  true,
+                       "detail":  "title=工作提醒"
+                   },
+                   {
+                       "name":  "提醒窗口截图非空白（只截本程序窗口，不截桌面）",
+                       "ok":  true,
+                       "detail":  "colors=199 712x506"
+                   },
+                   {
+                       "name":  "提醒内容来自本地真实数据",
+                       "ok":  true,
+                       "detail":  "见 artifacts/e2e-remind-result.json"
+                   },
+                   {
+                       "name":  "点「知道了」后提醒进程退出",
+                       "ok":  true,
+                       "detail":  "exited=True code=0"
+                   }
+               ],
+    "shots":  [
+                  "01-launch-empty.png",
+                  "02-after-input.png",
+                  "03-restart.png",
+                  "04-remind.png",
+                  "05-schedule-registered.png",
+                  "06-installed-d-drive.png",
+                  "07-renamed-daiban.png"
+              ]
+}

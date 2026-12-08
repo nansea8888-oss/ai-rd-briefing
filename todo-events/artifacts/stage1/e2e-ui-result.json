@@ -1,0 +1,144 @@
+{
+  "ok": true,
+  "tag": "MXDZGK78",
+  "t1": "E2E-任务-MXDZGK78-改",
+  "t2": "E2E-新任务-MXDZGK78",
+  "project": "E2E项目-MXDZGK78",
+  "note": "E2E 日志 MXDZGK78：上午写方案，下午评审。",
+  "checks": [
+    {
+      "name": "七个功能页签齐备",
+      "ok": true,
+      "detail": "[\"首页\",\"任务\",\"项目\",\"记录\",\"日历\",\"助理\",\"数据\"]"
+    },
+    {
+      "name": "首页显示未完成总数",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "首页快速记录落入「今日必须完成」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未完成总数 +1",
+      "ok": true,
+      "detail": "计数"
+    },
+    {
+      "name": "任务页能看到刚建的任务",
+      "ok": true,
+      "detail": "列表"
+    },
+    {
+      "name": "编辑标题写入成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "顺延一天生效",
+      "ok": true,
+      "detail": "12-08 -> 12-09"
+    },
+    {
+      "name": "软删除后仍可查到（含已删除）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "任务页新建成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "项目进度与下一步行动已落库",
+      "ok": true,
+      "detail": "E2E项目-MXDZGK78进行中40%阶段：设计　节点：—下一步：先出视觉稿未完成 0 项 · 已完成 0 项 · 最后动作 2026-12-08编辑标记完成"
+    },
+    {
+      "name": "当日日志保存成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日志已进入记录流水",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日报由真实数据生成",
+      "ok": true,
+      "detail": "日报2026-12-08 ~ 2026-12-08完成 0 项任务，新增 2 项。当前仍有 0 项逾期未完成。期间记录 1 条工作日志。涉及项目：无。"
+    },
+    {
+      "name": "任务动作或日志进入流水",
+      "ok": true,
+      "detail": "日志2026-12-08E2E 日志 MXDZGK78：上午写方案，下午评审。"
+    },
+    {
+      "name": "日历是 7 列",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "当前月份正确",
+      "ok": true,
+      "detail": "2026 年 12 月"
+    },
+    {
+      "name": "今天有高亮单元格",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "如实标明模型未接入",
+      "ok": true,
+      "detail": "模型接入状态状态：未接入当前没有任何模型接入。本页的解析与拆解全部由本地规则完成（关键词+日期词法），不是 AI 生成，"
+    },
+    {
+      "name": "本地解析出日期",
+      "ok": true,
+      "detail": "{\"title\":\"交季度报告 重要\",\"due\":\"2026-12-09\",\"important\":true}"
+    },
+    {
+      "name": "本地解析出重要标记",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "拆解模板产出步骤",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "助理录入落到真实任务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "显示 schema v2",
+      "ok": true,
+      "detail": "数据库F:\\代办事件\\dsh-v01\\artifacts\\e2e\\e2e.dbschemav2数据量任务 3 · 项目 1 · 日志 1模型接入未接入"
+    },
+    {
+      "name": "显示模型状态",
+      "ok": true,
+      "detail": "数据库F:\\代办事件\\dsh-v01\\artifacts\\e2e\\e2e.dbschemav2数据量任务 3 · 项目 1 · 日志 1模型接入未接入"
+    },
+    {
+      "name": "备份列表出现文件",
+      "ok": true,
+      "detail": "7"
+    }
+  ],
+  "snap": {
+    "tasks": 7,
+    "body": 798
+  }
+}

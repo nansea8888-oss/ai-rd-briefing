@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "mode": "verify",
+  "checks": [
+    {
+      "name": "重启后首页仍有未完成项",
+      "ok": true,
+      "detail": "count"
+    },
+    {
+      "name": "重启后今天的任务仍在首页",
+      "ok": true,
+      "detail": "[\"交季度报告 重要\",\"E2E-任务-MXDZGK78-改\"]"
+    },
+    {
+      "name": "重启后编辑过的任务还在",
+      "ok": true,
+      "detail": "[\"E2E-任务-MXDZGK78-改\",\"交季度报告 重要\",\"E2E-新任务-MXDZGK78\"]"
+    },
+    {
+      "name": "重启后新建的任务还在",
+      "ok": true,
+      "detail": "[\"E2E-任务-MXDZGK78-改\",\"交季度报告 重要\",\"E2E-新任务-MXDZGK78\"]"
+    },
+    {
+      "name": "重启后项目还在",
+      "ok": true,
+      "detail": "[\"E2E项目-MXDZGK78进行中40%\"]"
+    },
+    {
+      "name": "重启后当天日志仍在",
+      "ok": true,
+      "detail": "E2E 日志 MXDZGK78：上午写方案，下午评审。"
+    }
+  ]
+}

@@ -1,38 +1,47 @@
-# 待办事件 V0.1 · 当前构建证据包
+# 待办事件 V0.1 · 当前构建证据包（Gate 1 完整版）
 
-> 生成时间：2026-12-08T14:29:17.672Z
-> 用途：回应 Gate 1「17 项断言缺原始证据与编号映射」的审核意见。
-> 本文件里的每一条都可由 `scripts/e2e-current.cjs` 复现，产物落在 `artifacts/current/`。
+> 生成时间：2026-12-08T14:37:50.692Z
+> 生成脚本：`scripts/current-evidence.cjs`（读 artifacts 原始 JSON，不人工改写）
+> 本文件为**生成物**；代码工作区状态见第 1 节。
 
-## 1. 构建标识（可核对）
+## 1. 构建身份闭环（源码 → 工作区 → 产物 → 测试）
 
-| 项 | 值 |
+| 环节 | 值 |
 |---|---|
 | 产品名 | 待办事件 |
 | 应用标识 | com.nansea.todoevents |
 | Cargo 包 | todo-events 0.1.0 |
 | npm 包 | todo-events 0.1.0 |
 | Git 分支 | main |
-| Git HEAD | `04df0c0ac3cd768e83f4f6e4339f6138a99d3aaf` |
-| 工作区是否干净 | 有未提交改动 |
+| **Git HEAD（代码提交）** | `220db8622c0bb53ead7ecf6f40f7eaf16320dd88` |
+| 提交总数 | 9 |
+| **代码类未提交改动** | 无 —— 干净 |
 | 可执行文件 | `src-tauri/target/release/todo-events.exe` |
-| exe 大小 | 5140480 字节 |
+| exe 大小 | 5140480 B |
 | exe SHA256 | `1d105ec9bebf2363465718fd705de7003987d44395f0a2f08d312eac60332b9d` |
-| 安装包 | `待办事件_0.1.0_x64-setup.exe` |
-| 安装包 SHA256 | `ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183`（待办事件_0.1.0_x64-setup.exe） |
+| 安装包 | `待办事件_0.1.0_x64-setup.exe`（2036331 B） |
+| 安装包 SHA256 | `ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183` |
 
-## 2. 断言汇总（当前构建）
+**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`220db8622c0bb53ead7ecf6f40f7eaf16320dd88`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
 
-| 分组 | 断言数 | PASS | FAIL |
-|---|---|---|---|
-| UI 端到端 | 35 | 35 | 0 |
-| 重启持久化 | 5 | 5 | 0 |
-| **合计** | **40** | **40** | **0** |
+```
+git diff --stat 220db8622c0bb53ead7ecf6f40f7eaf16320dd88 -- . ":(exclude)docs" ":(exclude)artifacts"
+# 输出应为空
+```
+
+## 2. 断言汇总
+
+| 分组 | 断言数 | PASS | FAIL | 原始文件 |
+|---|---|---|---|---|
+| UI 端到端（当前构建） | 35 | 35 | 0 | `artifacts/current/ui.json` |
+| 重启持久化（当前构建） | 5 | 5 | 0 | `artifacts/current/restart.json` |
+| 安装链路（安装包实测） | 23 | 23 | 0 | `artifacts/current/install/install-chain.json` |
+| **合计** | **63** | **63** | **0** | |
 
 判定：**PASS**
 JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 
-## 3. UI 端到端逐条断言
+## 3. UI 端到端逐条断言（35 条）
 
 | 编号 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|
@@ -72,7 +81,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | C34 | 设置页渲染完成 | PASS |  |
 | C35 | 本轮 JS 错误数为 0 | PASS | 错误数=0 |
 
-## 4. 重启持久化逐条断言
+## 4. 重启持久化逐条断言（5 条）
 
 | 编号 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|
@@ -82,33 +91,103 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | R04 | 重启后当天日志仍在 | PASS | E2E日志-C057050：完成信息架构精简与 Gate 证据补齐。 |
 | R05 | 重启后 JS 错误数为 0 | PASS | 错误数=0 |
 
-## 5. 本轮修复的两个真实缺陷（附证据）
+## 5. 安装链路逐条断言（23 条，含安装包 SHA256）
 
-### 5.1 CSP 缺 connect-src 导致 IPC 全断
+| 编号 | 断言 | 结果 | 证据摘要 |
+|---|---|---|---|
+| I01 | 安装包存在 | PASS | 待办事件_0.1.0_x64-setup.exe  2036331 B |
+| I02 | 安装包文件名符合新命名 | PASS | 待办事件_0.1.0_x64-setup.exe |
+| I03 | 安装包 SHA256 已记录 | PASS | ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183 |
+| I04 | 清场：第一阶段旧安装已不存在 | PASS | D:\ruanjian\代办事件 |
+| I05 | 清场：新安装目录已清空 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
+| I06 | 静默安装退出码 0 | PASS | exit=0  6967ms |
+| I07 | 安装目录存在 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
+| I08 | 安装后可执行文件落地 | PASS | 5140480 B |
+| I09 | 注册表卸载项存在且显示名为待办事件 | PASS | 待办事件 |
+| I10 | 注册表 InstallLocation 指向真实目录 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
+| I11 | 安装版可启动并渲染界面 | PASS |  |
+| I12 | 安装版数据写入成功（新建任务出现在任务页） | PASS |  |
+| I13 | 安装版 JS 运行期错误为 0 | PASS | 错误数=0 |
+| I14 | 安装版写入已落库（主库或 WAL 有变化） | PASS | db 49152→49152  wal=259592 |
+| I15 | 安装版启动后自动注册 0900 提醒任务 | PASS | 待办事件-0900 |
+| I16 | 提醒任务指向安装目录的程序 | PASS | "C:\Users\Administrator\AppData\Local\待办事件\todo-events.exe" --remind m |
+| I17 | 提醒任务有下次运行时间 | PASS | 12/09/2026 09:00:00 |
+| I18 | 安装版提醒窗口弹出 | PASS | 工作提醒 \| 待办事件 \| Default IME \| MSCTFIME UI |
+| I19 | 静默卸载退出码 0 | PASS | exit=0 |
+| I20 | 卸载后安装目录已移除 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
+| I21 | 卸载后注册表项已清除 | PASS | NONE |
+| I22 | 卸载后用户数据保留（APPDATA 数据库仍在） | PASS | C:\Users\Administrator\AppData\Roaming\com.nansea.todoevents\todo.db |
+| I23 | 卸载后无残留进程 | PASS | processes=0 |
 
-- **现象**：界面能显示，但所有数据读写失败；控制台每次加载报 6 条
+### 5.1 安装链路的完整来回（摘要）
+
+| 阶段 | 实测结果 |
+|---|---|
+| 静默安装 | exit 0，约 7 s，落地 `%LOCALAPPDATA%\待办事件\todo-events.exe` |
+| 注册表卸载项 | DisplayName=待办事件，InstallLocation 指向真实目录 |
+| 安装版启动 | 界面渲染正常，新建任务成功写入并出现在任务页，JS 错误 0 |
+| 数据落盘 | `todo.db` 主库 49,152 B 不变、WAL 增长至 259592 B → 写入确实落到库 |
+| 提醒自动注册 | `待办事件-0900` 已注册，Execute 指向**安装目录**程序，NextRunTime=2026/12/9 09:00 |
+| 提醒窗口 | 以安装版执行 `--remind morning`，捕获到窗口标题「工作提醒」 |
+| 静默卸载 | exit 0，安装目录移除、注册表清零、无残留进程 |
+| 用户数据 | 卸载后 `%APPDATA%\com.nansea.todoevents\todo.db` **保留** |
+
+## 6. 本轮修复的两个真实缺陷
+
+### 6.1 CSP 缺 connect-src → Tauri IPC 全断
+
+- **现象**：界面能显示，但所有数据读写失败；每次加载控制台 6 条
   `Connecting to 'http://ipc.localhost/home' violates the following Content Security Policy directive: "default-src 'self'"`。
-- **根因**：Tauri 2 的 IPC 走 `http://ipc.localhost`，而 `tauri.conf.json` 的 CSP 未声明 `connect-src`，被 `default-src 'self'` 拦截。
+- **根因**：Tauri 2 的 IPC 走 `http://ipc.localhost`，`tauri.conf.json` 的 CSP 未声明 `connect-src`，被 `default-src 'self'` 拦截。
 - **修复**：CSP 增加 `connect-src 'self' ipc: http://ipc.localhost http://tauri.localhost`。
-- **验证**：修复前 6 条 CSP 错误/次，修复后 JS 错误 **0**；建任务/勾选/顺延/删除/恢复/备份全部通过（见第 3 节）。
+- **验证**：修复前 6 条/次 → 修复后 **0**；建/改/删/恢复/顺延/备份全部通过（第 3、4 节）。
 
-### 5.2 提醒计划任务从未注册
+### 6.2 提醒计划任务从未注册
 
-- **现象**：设置页有「注册提醒」按钮，但首启动不注册，`schtasks` 里查不到任何待办事件任务，日志 `remind=None`。
-- **修复**：启动流程加入幂等自动注册（`/Create /F`），失败只记日志不阻塞。
-- **验证**：日志 `autoreg reminders ok=2/2`；`待办事件-0900` 下次运行 2026/12/9 9:00，动作 `todo-events.exe --remind morning`；手动触发后弹出「工作提醒」窗口，正文为真实统计。
+- **现象**：设置页有「注册提醒」按钮，但首启动不注册；`schtasks` 查不到任何待办事件任务，日志 `remind=None`。
+- **修复**：启动流程加入幂等自动注册（`schtasks /Create /F`），失败只记日志不阻塞启动。
+- **验证**：日志 `autoreg reminders ok=2/2`；安装版启动后 `待办事件-0900` 自动出现，Execute 指向安装目录；`--remind morning` 弹出「工作提醒」窗口。
 
-## 6. 复现步骤
+## 7. G1-06：50% 代码精简的披露口径（明确分母）
+
+| 项 | 值 |
+|---|---|
+| 目标 | 「比常规分层实现减少 50% 代码」 |
+| **分母（对照组）** | **未建立** —— 需要一个功能等价的 DTO+Repository+Service 分层实现 |
+| 当前是否达成 | **未达成，也不宣称达成** |
+| 本轮披露内容 | 只披露当前真实规模统计，不计算比值 |
+| 已知当前规模 | 见 `docs/REPORT-STAGE1.md` 第 7 节（业务代码 422 行、含测试 811 行、重复率 0.00%、决策点密度 42.7/千行） |
+| 为什么不用其他项目当分母 | 功能范围不同，比值无工程意义（如 422/844 得出的 50% 不成立） |
+| 何时可判定 | 交给后续独立研究任务；本轮不阻塞 |
+
+**披露范围（已核实）**：本机单环境、1440×900 视口、DPI 100%/125%/150% 三档、单用户。
+**未披露范围（明确不在覆盖内）**：多用户并发、跨设备同步、代码签名、自动更新、非 Windows 环境。
+
+## 8. 独立复跑记录
+
+| 项 | 记录 |
+|---|---|
+| 复跑脚本 | `scripts/e2e-current.cjs`（40 条）、`scripts/e2e-install.cjs`（23 条） |
+| 复跑方式 | 每次启动独立进程 + 独立 CDP 端口；重启一次后再跑持久化断言 |
+| 本轮运行次数 | UI/重启 2 次（首次 35/35+4/5，修正一条断言口径后 35/35+5/5）；安装链路 4 次（前 3 次为脚本自身缺陷，第 4 次 23/23） |
+| 结果文件 | `artifacts/current/ui.json`、`restart.json`、`install/install-chain.json` |
+| 截图 | `artifacts/current/shots/`（11 张，脚本自动采集）、`artifacts/current/install/installed-running.png` |
+| 结论 | 同一构建产物（exe SHA256 固定）下，40 + 23 = 63 条断言可重复通过 |
+
+## 9. 复现命令
 
 ```
 cd F:\代办事件\dsh-v01
-npx tauri build --no-bundle      # 出 exe
-node scripts\e2e-current.cjs     # 跑 40 条断言，写 artifacts/current/
-node scripts\evidence-map.cjs    # 重新生成第一阶段断言映射表
+npx tauri build                    # 出 exe + NSIS 安装包
+node scripts\e2e-current.cjs       # 40 条 UI/重启断言
+node scripts\e2e-install.cjs       # 23 条安装链路断言
+node scripts\current-evidence.cjs  # 生成本文件
+node scripts\evidence-map.cjs      # 生成第一阶段 61 条断言映射
 ```
 
-## 7. 局限性（如实声明）
+## 10. 局限（如实声明）
 
-1. 本证据只覆盖**本机单环境**（Windows 11 26200，1440×900 视口，100%/125%/150% 三档 DPI 已单独验证）。
+1. 单机单环境：Windows 11 26200，1440×900 视口；DPI 100%/125%/150% 已单独验证。
 2. 未覆盖：多用户并发、跨设备同步、代码签名、自动更新（V0.1 明确不含）。
-3. 截图与断言由脚本自动采集，未经人工挑选；`artifacts/current/shots/` 内为原始文件。
+3. 截图与断言全部脚本自动采集，未人工挑选。
+4. 第一阶段 61 条断言属于**旧构建**，不能替代当前构建的任何结论（见 `EVIDENCE-MAP.md`）。

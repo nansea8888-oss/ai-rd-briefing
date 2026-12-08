@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "mode": "schedule",
+  "on": false,
+  "lines": [
+    "DSH-Workbench-0900 未注册",
+    "DSH-Workbench-2230 未注册"
+  ],
+  "checks": [
+    {
+      "name": "计划任务状态全部为「未注册」",
+      "ok": true,
+      "detail": "[\"DSH-Workbench-0900 未注册\",\"DSH-Workbench-2230 未注册\"]"
+    }
+  ]
+}

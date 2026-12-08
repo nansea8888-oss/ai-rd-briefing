@@ -1,0 +1,5 @@
+DisplayName=待办事件
+DisplayVersion=0.1.0
+InstallLocation="C:\Users\Administrator\AppData\Local\待办事件"
+UninstallString="C:\Users\Administrator\AppData\Local\待办事件\uninstall.exe"
+KeyPath=HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\待办事件

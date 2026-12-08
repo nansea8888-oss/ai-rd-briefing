@@ -1,0 +1,5 @@
+TaskName=待办事件-0900
+State=Ready
+Execute="C:\Users\Administrator\AppData\Local\待办事件\todo-events.exe"
+Arguments=--remind morning
+NextRunTime=12/09/2026 09:00:00

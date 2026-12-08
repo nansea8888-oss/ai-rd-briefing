@@ -1,14 +1,12 @@
-# 待办事件 V0.1 · 断言证据映射表（可追溯）
+# 待办事件 V0.1 · 第一阶段断言证据映射表（可追溯）
 
-> 生成时间：2026-12-08T14:25:40.429Z
-> 生成方式：脚本读取 `artifacts/` 下真实 JSON，逐条展开为编号断言。**不做任何人工改写或推测。**
-> 用途：回应「报告声称 17/17 PASS 但缺编号映射」的审核意见。
+> 生成时间：2026-12-08T14:37:50.485Z
+> 生成脚本：`scripts/evidence-map.cjs` —— 读取 `artifacts/` 下真实 JSON，逐条展开，不人工改写。
+> 适用范围：**仅第一阶段构建**（exe 名为 `dsh-workbench.exe`、界面 7 页）。当前构建的证据见 `CURRENT-EVIDENCE.md`。
 
-## 0. 先说明一处必须纠正的数字
+## 0. 必须纠正的三个旧数字
 
-第一阶段报告正文写的是「界面 13 项断言 + 重启 6 项断言 = 19 项」「17/17 PASS」。
-
-实测 `artifacts/` 原始文件后，真实断言数是：
+第一阶段报告正文写的是「界面 13 项断言 + 重启 6 项断言 = 19 项」，结论又写「17/17 PASS」。实测原始 artifacts：
 
 | 来源文件 | 断言数 | PASS | FAIL |
 |---|---|---|---|
@@ -17,12 +15,19 @@
 | 提醒窗口 | 2 | 2 | 0 |
 | 计划任务 | 2 | 2 | 0 |
 | 总流程 | 25 | 25 | 0 |
-| **合计** | **61** | **61** | **0** |
+| **合计** | **61** | **61** | **0** | |
 
-**结论**：报告里的「13 项 / 17 项 / 17/17」三个数字与 artifacts 对不上。
-真实可追溯的数字是上表。本文件取代报告正文里的旧口径，视为唯一断言清单。
+### 0.1 三个数字的来源追溯（回应 G1-02）
 
-## 1. 逐条断言（编号 + 来源 + 字段路径 + 结果）
+| 数字 | 出处 | 是否可由 artifacts 复现 | 处置 |
+|---|---|---|---|
+| **13** | 报告 §6 表格里「界面录入 → 落库 → 归组」那一行的实测数据列 | **不能**。`e2e-ui-result.json` 实际有 26 条 | 作废，改用 26 |
+| **19** | 报告里 13 + 6 的算术和 | **不能**（13 本身不可复现） | 作废 |
+| **17 / 17/17** | 报告结论段的口号式表述，未指明来源脚本或统计阶段 | **不能**。第一阶段任何脚本都不产出 17 这个数 | **作废，且不再尝试把它解释成有效测试总数** |
+
+**结论**：17 不是任何脚本的输出，也不是 13+6 去重后的结果，而是报告写作过程中形成的、无出处的数字。本文件以 **E01–E61 共 61 条**为第一阶段唯一有效口径，取代 13 / 19 / 17 三个旧数字。
+
+## 1. 逐条断言
 
 | 编号 | 分组 | 来源文件 | 字段路径 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|---|---|---|
@@ -36,21 +41,21 @@
 | E08 | 界面端到端 | e2e-ui-result.json | `checks[7]` | 软删除后仍可查到（含已删除） | PASS |  |
 | E09 | 界面端到端 | e2e-ui-result.json | `checks[8]` | 恢复成功 | PASS |  |
 | E10 | 界面端到端 | e2e-ui-result.json | `checks[9]` | 任务页新建成功 | PASS |  |
-| E11 | 界面端到端 | e2e-ui-result.json | `checks[10]` | 项目进度与下一步行动已落库 | PASS | E2E项目-MXDZGK78进行中40%阶段：设计　节点：—下一步：先出视觉稿未完成 0 项 · 已完成 0 项 · 最 |
+| E11 | 界面端到端 | e2e-ui-result.json | `checks[10]` | 项目进度与下一步行动已落库 | PASS | E2E项目-MXDZGK78进行中40%阶段：设计　节点：—下一步：先出视觉稿未完成 0 项 · 已完成 0 项 |
 | E12 | 界面端到端 | e2e-ui-result.json | `checks[11]` | 当日日志保存成功 | PASS |  |
 | E13 | 界面端到端 | e2e-ui-result.json | `checks[12]` | 日志已进入记录流水 | PASS |  |
-| E14 | 界面端到端 | e2e-ui-result.json | `checks[13]` | 日报由真实数据生成 | PASS | 日报2026-12-08 ~ 2026-12-08完成 0 项任务，新增 2 项。当前仍有 0 项逾期未完成。期间记录  |
+| E14 | 界面端到端 | e2e-ui-result.json | `checks[13]` | 日报由真实数据生成 | PASS | 日报2026-12-08 ~ 2026-12-08完成 0 项任务，新增 2 项。当前仍有 0 项逾期未完成。期 |
 | E15 | 界面端到端 | e2e-ui-result.json | `checks[14]` | 任务动作或日志进入流水 | PASS | 日志2026-12-08E2E 日志 MXDZGK78：上午写方案，下午评审。 |
 | E16 | 界面端到端 | e2e-ui-result.json | `checks[15]` | 日历是 7 列 | PASS | 7 |
 | E17 | 界面端到端 | e2e-ui-result.json | `checks[16]` | 当前月份正确 | PASS | 2026 年 12 月 |
 | E18 | 界面端到端 | e2e-ui-result.json | `checks[17]` | 今天有高亮单元格 | PASS | true |
-| E19 | 界面端到端 | e2e-ui-result.json | `checks[18]` | 如实标明模型未接入 | PASS | 模型接入状态状态：未接入当前没有任何模型接入。本页的解析与拆解全部由本地规则完成（关键词+日期词法），不是 AI 生成， |
+| E19 | 界面端到端 | e2e-ui-result.json | `checks[18]` | 如实标明模型未接入 | PASS | 模型接入状态状态：未接入当前没有任何模型接入。本页的解析与拆解全部由本地规则完成（关键词+日期词法），不是 AI |
 | E20 | 界面端到端 | e2e-ui-result.json | `checks[19]` | 本地解析出日期 | PASS | {"title":"交季度报告 重要","due":"2026-12-09","important":true} |
 | E21 | 界面端到端 | e2e-ui-result.json | `checks[20]` | 本地解析出重要标记 | PASS | true |
 | E22 | 界面端到端 | e2e-ui-result.json | `checks[21]` | 拆解模板产出步骤 | PASS | 5 |
 | E23 | 界面端到端 | e2e-ui-result.json | `checks[22]` | 助理录入落到真实任务 | PASS |  |
-| E24 | 界面端到端 | e2e-ui-result.json | `checks[23]` | 显示 schema v2 | PASS | 数据库F:\代办事件\dsh-v01\artifacts\e2e\e2e.dbschemav2数据量任务 3 · 项目  |
-| E25 | 界面端到端 | e2e-ui-result.json | `checks[24]` | 显示模型状态 | PASS | 数据库F:\代办事件\dsh-v01\artifacts\e2e\e2e.dbschemav2数据量任务 3 · 项目  |
+| E24 | 界面端到端 | e2e-ui-result.json | `checks[23]` | 显示 schema v2 | PASS | 数据库F:\代办事件\dsh-v01\artifacts\e2e\e2e.dbschemav2数据量任务 3 · |
+| E25 | 界面端到端 | e2e-ui-result.json | `checks[24]` | 显示模型状态 | PASS | 数据库F:\代办事件\dsh-v01\artifacts\e2e\e2e.dbschemav2数据量任务 3 · |
 | E26 | 界面端到端 | e2e-ui-result.json | `checks[25]` | 备份列表出现文件 | PASS | 7 |
 | E27 | 重启保持 | e2e-restart-result.json | `checks[0]` | 重启后首页仍有未完成项 | PASS | count |
 | E28 | 重启保持 | e2e-restart-result.json | `checks[1]` | 重启后今天的任务仍在首页 | PASS | ["交季度报告 重要","E2E-任务-MXDZGK78-改"] |
@@ -88,19 +93,21 @@
 | E60 | 总流程 | e2e/summary.json | `checks[23]` | 提醒内容来自本地真实数据 | PASS | 见 artifacts/e2e-remind-result.json |
 | E61 | 总流程 | e2e/summary.json | `checks[24]` | 点「知道了」后提醒进程退出 | PASS | exited=True code=0 |
 
-## 2. 复现方式
+## 2. 原始文件与复现
+
+第一阶段 6 份原始 JSON 已同步公开（同目录 `artifacts/stage1/`）：
 
 ```
-# 校验映射表与 artifacts 一致（重新生成并比对）
-node F:\代办事件\dsh-v01\scripts\evidence-map.cjs
-
-# 复跑端到端（会生成新的 artifacts/e2e*）
-powershell -NoProfile -ExecutionPolicy Bypass -File F:\代办事件\dsh-v01\scripts\e2e.ps1
+e2e-ui-result.json  e2e-restart-result.json  e2e-remind-result.json
+e2e-schedule-on.json  e2e-schedule-off.json  e2e/summary.json
 ```
 
-## 3. 重要局限（如实写明）
+```
+node F:\代办事件\dsh-v01\scripts\evidence-map.cjs   # 重新生成本表并比对
+```
 
-1. 以上证据来自 **第一阶段构建**（可执行文件当时名为 `dsh-workbench.exe`，界面为 7 页）。
-2. 当前构建已变更为：产品名「待办事件」、标识 `com.nansea.todoevents`、界面 4 页、修复 CSP 导致 IPC 全断的缺陷。
-3. 因此本表可用于**证明第一阶段当时的实际结果**，**不能**直接当作当前构建的验收证据。
-4. 当前构建的等价断言需重新跑一遍，产物在 `artifacts/current/`（见同目录 CURRENT-EVIDENCE.md）。
+## 3. 局限（如实声明）
+
+1. 本表全部断言来自**第一阶段构建**，不能作为当前构建的验收依据。
+2. 当前构建（待办事件 / `com.nansea.todoevents` / 4 页 / CSP 已修）的 40 条 + 安装链路 23 条见 `CURRENT-EVIDENCE.md`。
+3. 第一阶段 artifacts 里的截图与 DB 快照仍保存在仓库 `artifacts/`，未做删改。
