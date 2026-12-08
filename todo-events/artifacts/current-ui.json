@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "tag": "C057050",
-  "finishedAt": "2026-12-08T14:29:06.652Z",
+  "tag": "C862385",
+  "finishedAt": "2026-12-08T14:59:12.414Z",
   "exe": "F:\\代办事件\\dsh-v01\\src-tauri\\target\\release\\todo-events.exe",
-  "exeSha256": "1d105ec9bebf2363465718fd705de7003987d44395f0a2f08d312eac60332b9d",
+  "exeSha256": "cb249bc06698518ab24f34127117fb5e6d37866de73f6567cc94ba7f0b15eae3",
   "total": 35,
   "passed": 35,
   "checks": [
@@ -60,7 +60,7 @@
     {
       "name": "列表↔日历切换后列表数据不变",
       "ok": true,
-      "detail": "条数=4"
+      "detail": "条数=9"
     },
     {
       "name": "行内顺延按钮可用",
@@ -170,7 +170,7 @@
     {
       "name": "校验返回真实库信息",
       "ok": true,
-      "detail": "v2 · 任务 4 · 项目 2 · 日志 3"
+      "detail": "v2 · 任务 9 · 项目 3 · 日志 4"
     },
     {
       "name": "设置页渲染完成",

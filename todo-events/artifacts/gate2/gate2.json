@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "mode": "gate2-data-safety",
+  "finishedAt": "2026-12-08T14:57:36.696Z",
+  "total": 20,
+  "passed": 20,
+  "checks": [
+    {
+      "name": "构造 v1 老库（2 条任务）",
+      "ok": true,
+      "detail": "v1 库已建，2 条任务"
+    },
+    {
+      "name": "迁移后可启动（进程能渲染界面）",
+      "ok": true,
+      "detail": "view 文本长度=128"
+    },
+    {
+      "name": "迁移后老任务 A 仍在（界面可见）",
+      "ok": true,
+      "detail": "老任务A | 老任务B"
+    },
+    {
+      "name": "迁移后老任务 B 仍在（界面可见）",
+      "ok": true,
+      "detail": "老任务A | 老任务B"
+    },
+    {
+      "name": "迁移后 JS 错误为 0",
+      "ok": true,
+      "detail": "错误数=0"
+    },
+    {
+      "name": "迁移后 user_version=2",
+      "ok": true,
+      "detail": "user_version=2\r tasks=2\r has_status=True\r has_uuid=True\r done_migrated=1\r "
+    },
+    {
+      "name": "迁移后新增 status/uuid 列",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "done=1 被折算为 status=done",
+      "ok": true,
+      "detail": "done_migrated=1\r"
+    },
+    {
+      "name": "迁移前自动备份已生成",
+      "ok": true,
+      "detail": "E:\\DevCache\\temp\\g2-migrate-1796741719869\\backups"
+    },
+    {
+      "name": "变体库迁移后界面能读出任务",
+      "ok": true,
+      "detail": "变体任务"
+    },
+    {
+      "name": "变体库迁移后无数据库错误",
+      "ok": true,
+      "detail": "无错误"
+    },
+    {
+      "name": "变体库补出 done_at 且版本升到 2",
+      "ok": true,
+      "detail": "uv=2\r has_done_at=True\r done_migrated=1\r "
+    },
+    {
+      "name": "构造会迁移失败的 v1 库（worklog 缺 day 列）",
+      "ok": true,
+      "detail": "构造会迁移失败的 v1 库：已有 worklog 表但缺 day 列，SCHEMA_V2 建 idx_worklog_day 时会报 no such column"
+    },
+    {
+      "name": "迁移失败后 user_version 仍为 1（事务整体回滚）",
+      "ok": true,
+      "detail": "user_version=1"
+    },
+    {
+      "name": "迁移失败后没有残留新增列",
+      "ok": true,
+      "detail": "cols=id,title,due,important,done,created_at,done_at"
+    },
+    {
+      "name": "迁移失败后原数据未损坏（1 条仍在）",
+      "ok": true,
+      "detail": "rows=1\r"
+    },
+    {
+      "name": "正常库 integrity_check = ok",
+      "ok": true,
+      "detail": "integrity=ok"
+    },
+    {
+      "name": "损坏库被 integrity_check 检出（非 ok）",
+      "ok": true,
+      "detail": "integrity=exception: database disk image is malformed"
+    },
+    {
+      "name": "损坏库无法进入正常界面（启动被拒或界面不渲染数据）",
+      "ok": true,
+      "detail": "进程未起窗口"
+    },
+    {
+      "name": "迁移前备份可打开且含原始数据",
+      "ok": true,
+      "detail": "uv=1\r rows=2\r titles=老任务A,老任务B\r "
+    }
+  ]
+}

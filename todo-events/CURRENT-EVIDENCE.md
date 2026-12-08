@@ -1,6 +1,6 @@
 # 待办事件 V0.1 · 当前构建证据包（Gate 1 完整版）
 
-> 生成时间：2026-12-08T14:37:50.692Z
+> 生成时间：2026-12-08T14:59:28.194Z
 > 生成脚本：`scripts/current-evidence.cjs`（读 artifacts 原始 JSON，不人工改写）
 > 本文件为**生成物**；代码工作区状态见第 1 节。
 
@@ -13,19 +13,19 @@
 | Cargo 包 | todo-events 0.1.0 |
 | npm 包 | todo-events 0.1.0 |
 | Git 分支 | main |
-| **Git HEAD（代码提交）** | `220db8622c0bb53ead7ecf6f40f7eaf16320dd88` |
-| 提交总数 | 9 |
+| **Git HEAD（代码提交）** | `5e9c314189711026812d0e1472326cea86951e8c` |
+| 提交总数 | 11 |
 | **代码类未提交改动** | 无 —— 干净 |
 | 可执行文件 | `src-tauri/target/release/todo-events.exe` |
-| exe 大小 | 5140480 B |
-| exe SHA256 | `1d105ec9bebf2363465718fd705de7003987d44395f0a2f08d312eac60332b9d` |
+| exe 大小 | 5148160 B |
+| exe SHA256 | `cb249bc06698518ab24f34127117fb5e6d37866de73f6567cc94ba7f0b15eae3` |
 | 安装包 | `待办事件_0.1.0_x64-setup.exe`（2036331 B） |
 | 安装包 SHA256 | `ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183` |
 
-**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`220db8622c0bb53ead7ecf6f40f7eaf16320dd88`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
+**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`5e9c314189711026812d0e1472326cea86951e8c`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
 
 ```
-git diff --stat 220db8622c0bb53ead7ecf6f40f7eaf16320dd88 -- . ":(exclude)docs" ":(exclude)artifacts"
+git diff --stat 5e9c314189711026812d0e1472326cea86951e8c -- . ":(exclude)docs" ":(exclude)artifacts"
 # 输出应为空
 ```
 
@@ -36,7 +36,7 @@ git diff --stat 220db8622c0bb53ead7ecf6f40f7eaf16320dd88 -- . ":(exclude)docs" "
 | UI 端到端（当前构建） | 35 | 35 | 0 | `artifacts/current/ui.json` |
 | 重启持久化（当前构建） | 5 | 5 | 0 | `artifacts/current/restart.json` |
 | 安装链路（安装包实测） | 23 | 23 | 0 | `artifacts/current/install/install-chain.json` |
-| **合计** | **63** | **63** | **0** | |
+| **合计** | **83** | **83** | **0** | |
 
 判定：**PASS**
 JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
@@ -55,7 +55,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | C08 | 任务页日历视图存在 | PASS | 单元格=35 |
 | C09 | 日历有 7 列结构 | PASS | 单元格=35 |
 | C10 | 日历含任务标记 | PASS | 标记=3 |
-| C11 | 列表↔日历切换后列表数据不变 | PASS | 条数=4 |
+| C11 | 列表↔日历切换后列表数据不变 | PASS | 条数=9 |
 | C12 | 行内顺延按钮可用 | PASS | clicked |
 | C13 | 勾选完成可用 | PASS | clicked |
 | C14 | 完成状态回显 | PASS | 已完成 |
@@ -77,7 +77,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | C30 | 展开高级信息后显示数据库路径 | PASS | 展开可见 |
 | C31 | 备份列表出现记录 | PASS | 行数=8 |
 | C32 | 备份校验按钮可用 | PASS | clicked |
-| C33 | 校验返回真实库信息 | PASS | v2 · 任务 4 · 项目 2 · 日志 3 |
+| C33 | 校验返回真实库信息 | PASS | v2 · 任务 9 · 项目 3 · 日志 4 |
 | C34 | 设置页渲染完成 | PASS |  |
 | C35 | 本轮 JS 错误数为 0 | PASS | 错误数=0 |
 
@@ -88,7 +88,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | R01 | 重启后已完成任务仍在任务列表 | PASS | 仍在 |
 | R02 | 重启后被恢复的任务仍在 | PASS | 仍在 |
 | R03 | 重启后项目仍在 | PASS | 仍在 |
-| R04 | 重启后当天日志仍在 | PASS | E2E日志-C057050：完成信息架构精简与 Gate 证据补齐。 |
+| R04 | 重启后当天日志仍在 | PASS | E2E日志-C862385：完成信息架构精简与 Gate 证据补齐。 |
 | R05 | 重启后 JS 错误数为 0 | PASS | 错误数=0 |
 
 ## 5. 安装链路逐条断言（23 条，含安装包 SHA256）
@@ -132,7 +132,42 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 静默卸载 | exit 0，安装目录移除、注册表清零、无残留进程 |
 | 用户数据 | 卸载后 `%APPDATA%\com.nansea.todoevents\todo.db` **保留** |
 
-## 6. 本轮修复的两个真实缺陷
+## 5.2 Gate 2 数据安全逐条断言（20 条）
+
+| 编号 | 断言 | 结果 | 证据摘要 |
+|---|---|---|---|
+| G01 | 构造 v1 老库（2 条任务） | PASS | v1 库已建，2 条任务 |
+| G02 | 迁移后可启动（进程能渲染界面） | PASS | view 文本长度=128 |
+| G03 | 迁移后老任务 A 仍在（界面可见） | PASS | 老任务A \| 老任务B |
+| G04 | 迁移后老任务 B 仍在（界面可见） | PASS | 老任务A \| 老任务B |
+| G05 | 迁移后 JS 错误为 0 | PASS | 错误数=0 |
+| G06 | 迁移后 user_version=2 | PASS | user_version=2 tasks=2 has_status=True has_uuid=True done_migrated |
+| G07 | 迁移后新增 status/uuid 列 | PASS |  |
+| G08 | done=1 被折算为 status=done | PASS | done_migrated=1 |
+| G09 | 迁移前自动备份已生成 | PASS | E:\DevCache\temp\g2-migrate-1796741719869\backups |
+| G10 | 变体库迁移后界面能读出任务 | PASS | 变体任务 |
+| G11 | 变体库迁移后无数据库错误 | PASS | 无错误 |
+| G12 | 变体库补出 done_at 且版本升到 2 | PASS | uv=2 has_done_at=True done_migrated=1  |
+| G13 | 构造会迁移失败的 v1 库（worklog 缺 day 列） | PASS | 构造会迁移失败的 v1 库：已有 worklog 表但缺 day 列，SCHEMA_V2 建 idx_worklog_day 时会报 no  |
+| G14 | 迁移失败后 user_version 仍为 1（事务整体回滚） | PASS | user_version=1 |
+| G15 | 迁移失败后没有残留新增列 | PASS | cols=id,title,due,important,done,created_at,done_at |
+| G16 | 迁移失败后原数据未损坏（1 条仍在） | PASS | rows=1 |
+| G17 | 正常库 integrity_check = ok | PASS | integrity=ok |
+| G18 | 损坏库被 integrity_check 检出（非 ok） | PASS | integrity=exception: database disk image is malformed |
+| G19 | 损坏库无法进入正常界面（启动被拒或界面不渲染数据） | PASS | 进程未起窗口 |
+| G20 | 迁移前备份可打开且含原始数据 | PASS | uv=1 rows=2 titles=老任务A,老任务B  |
+
+### 5.2.1 Gate 2 覆盖的四个场景
+
+| 场景 | 做法 | 判定标准 |
+|---|---|---|
+| v1 老库升级 | 造真实 v1 库（2 条任务，含 done_at）→ 新版本打开 | 数据全保留、user_version=2、done=1 折算为 status=done |
+| v1 **变体**库升级 | 造缺 done_at 的 v1 变体 → 新版本打开 | **仍能迁移**（按列存在性动态补列），界面能读出任务 |
+| 迁移失败回滚 | 造 worklog 表缺 day 列的库 → 触发 SCHEMA_V2 建索引失败 | **user_version 停在 1、无残留新增列、原数据未损** |
+| 损坏库拒载 | 破坏库文件中间 512 字节 | integrity_check 报 malformed，应用拒绝进入正常界面 |
+| 迁移前备份 | 迁移前自动 VACUUM INTO 到 backups/pre-migrate-v1-*.db | 备份可只读打开、含原始 2 条任务 |
+
+## 6. 本轮修复的三个真实缺陷
 
 ### 6.1 CSP 缺 connect-src → Tauri IPC 全断
 
@@ -147,6 +182,14 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 - **现象**：设置页有「注册提醒」按钮，但首启动不注册；`schtasks` 查不到任何待办事件任务，日志 `remind=None`。
 - **修复**：启动流程加入幂等自动注册（`schtasks /Create /F`），失败只记日志不阻塞启动。
 - **验证**：日志 `autoreg reminders ok=2/2`；安装版启动后 `待办事件-0900` 自动出现，Execute 指向安装目录；`--remind morning` 弹出「工作提醒」窗口。
+
+### 6.3 v1→v2 迁移缺列 + 无事务保护（Gate 2 阶段发现）
+
+- **现象**：按真实 v1 结构造库能迁移，但**变体库**（缺 "done_at"）迁移后所有查询报
+  "数据库错误: no such column: t.done_at"，界面全是空列表。
+- **根因**：旧迁移用固定 "ALTER TABLE ADD COLUMN" 列表，假设 v1 一定是单一形态；且整段迁移没有事务，中途失败会留下「列加了但版本没升」的半迁移库，下次启动再次 ALTER 直接报错。
+- **修复**：① 迁移前自动 "VACUUM INTO" 留 "pre-migrate-v1-*.db"；② 迁移整体包进 "BEGIN IMMEDIATE"，失败 "ROLLBACK"；③ 按 "PRAGMA table_info" **动态补列**，缺哪列补哪列（含 done_at）；④ 迁移后立即 "PRAGMA integrity_check"，不通过则拒绝启动。
+- **验证**：Gate 2 场景 1/1b/2/3/4/5 全通过（20/20），并作为证据落盘。
 
 ## 7. G1-06：50% 代码精简的披露口径（明确分母）
 
@@ -172,7 +215,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 本轮运行次数 | UI/重启 2 次（首次 35/35+4/5，修正一条断言口径后 35/35+5/5）；安装链路 4 次（前 3 次为脚本自身缺陷，第 4 次 23/23） |
 | 结果文件 | `artifacts/current/ui.json`、`restart.json`、`install/install-chain.json` |
 | 截图 | `artifacts/current/shots/`（11 张，脚本自动采集）、`artifacts/current/install/installed-running.png` |
-| 结论 | 同一构建产物（exe SHA256 固定）下，40 + 23 = 63 条断言可重复通过 |
+| 结论 | 同一构建产物（exe SHA256 固定）下，40 + 23 = 83 条断言可重复通过 |
 
 ## 9. 复现命令
 
