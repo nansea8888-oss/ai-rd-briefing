@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "tag": "C998416",
-  "finishedAt": "2026-12-08T16:08:08.217Z",
+  "tag": "C886336",
+  "finishedAt": "2026-12-08T16:22:56.025Z",
   "exe": "F:\\代办事件\\dsh-v01\\src-tauri\\target\\release\\todo-events.exe",
-  "exeSha256": "3e59b6aa8e86ca56940401bb042b21b4ab7f48c6a5342c24b66238ec302d5198",
+  "exeSha256": "bd95e7f1730cd2226d9d079a5d582e40fd77fec6bdbbf33aecdce3012f15f311",
   "total": 35,
   "passed": 35,
   "checks": [

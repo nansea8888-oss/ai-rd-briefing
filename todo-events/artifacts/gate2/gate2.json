@@ -1,7 +1,7 @@
 {
   "ok": true,
   "mode": "gate2-data-safety",
-  "finishedAt": "2026-12-08T16:10:40.536Z",
+  "finishedAt": "2026-12-08T16:25:28.217Z",
   "total": 22,
   "passed": 22,
   "checks": [
@@ -48,7 +48,7 @@
     {
       "name": "迁移前自动备份已生成",
       "ok": true,
-      "detail": "E:\\DevCache\\temp\\g2-migrate-1796746090330\\backups"
+      "detail": "E:\\DevCache\\temp\\g2-migrate-1796746978099\\backups"
     },
     {
       "name": "变体库迁移后界面能读出任务",
