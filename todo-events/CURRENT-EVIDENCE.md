@@ -1,6 +1,6 @@
 # 待办事件 V0.1 · 当前构建证据包（Gate 1 完整版）
 
-> 生成时间：2026-12-08T14:59:28.194Z
+> 生成时间：2026-12-08T15:05:47.484Z
 > 生成脚本：`scripts/current-evidence.cjs`（读 artifacts 原始 JSON，不人工改写）
 > 本文件为**生成物**；代码工作区状态见第 1 节。
 
@@ -13,8 +13,8 @@
 | Cargo 包 | todo-events 0.1.0 |
 | npm 包 | todo-events 0.1.0 |
 | Git 分支 | main |
-| **Git HEAD（代码提交）** | `5e9c314189711026812d0e1472326cea86951e8c` |
-| 提交总数 | 11 |
+| **Git HEAD（代码提交）** | `2204ec23044243aa50a45899d921821c1efd3db9` |
+| 提交总数 | 16 |
 | **代码类未提交改动** | 无 —— 干净 |
 | 可执行文件 | `src-tauri/target/release/todo-events.exe` |
 | exe 大小 | 5148160 B |
@@ -22,10 +22,10 @@
 | 安装包 | `待办事件_0.1.0_x64-setup.exe`（2036331 B） |
 | 安装包 SHA256 | `ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183` |
 
-**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`5e9c314189711026812d0e1472326cea86951e8c`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
+**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`2204ec23044243aa50a45899d921821c1efd3db9`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
 
 ```
-git diff --stat 5e9c314189711026812d0e1472326cea86951e8c -- . ":(exclude)docs" ":(exclude)artifacts"
+git diff --stat 2204ec23044243aa50a45899d921821c1efd3db9 -- . ":(exclude)docs" ":(exclude)artifacts"
 # 输出应为空
 ```
 
@@ -36,6 +36,7 @@ git diff --stat 5e9c314189711026812d0e1472326cea86951e8c -- . ":(exclude)docs" "
 | UI 端到端（当前构建） | 35 | 35 | 0 | `artifacts/current/ui.json` |
 | 重启持久化（当前构建） | 5 | 5 | 0 | `artifacts/current/restart.json` |
 | 安装链路（安装包实测） | 23 | 23 | 0 | `artifacts/current/install/install-chain.json` |
+| Gate 2 数据安全 | 20 | 20 | 0 | `artifacts/current/gate2/gate2.json` |
 | **合计** | **83** | **83** | **0** | |
 
 判定：**PASS**

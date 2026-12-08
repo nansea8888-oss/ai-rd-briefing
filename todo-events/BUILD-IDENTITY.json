@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-08T15:05:47.756Z",
+  "headA": "2204ec23044243aa50a45899d921821c1efd3db9",
+  "headB": "5b29cc47eca2dcf2b1dcaaed67be1c5a589ce1d0",
+  "codeDiffBetweenAB": "",
+  "command": "git diff --stat 2204ec23044243aa50a45899d921821c1efd3db9 5b29cc47eca2dcf2b1dcaaed67be1c5a589ce1d0 -- . \":(exclude)docs\" \":(exclude)artifacts\"",
+  "interpretation": "两提交之间只有 docs/ 与 artifacts/ 变化，代码零改动",
+  "workspaceCleanCodeOnly": true,
+  "artifacts": {
+    "exe": {
+      "path": "src-tauri/target/release/todo-events.exe",
+      "bytes": 5148160,
+      "sha256": "cb249bc06698518ab24f34127117fb5e6d37866de73f6567cc94ba7f0b15eae3"
+    },
+    "installers": [
+      {
+        "file": "待办事件_0.1.0_x64-setup.exe",
+        "bytes": 2036331,
+        "sha256": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+      }
+    ]
+  },
+  "testResults": {
+    "ui": "35/35",
+    "restart": "5/5",
+    "install": "23/23",
+    "gate2": "20/20"
+  }
+}
