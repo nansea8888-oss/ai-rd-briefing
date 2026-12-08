@@ -1,9 +1,9 @@
 {
   "ok": true,
   "mode": "gate2-data-safety",
-  "finishedAt": "2026-12-08T14:57:36.696Z",
-  "total": 20,
-  "passed": 20,
+  "finishedAt": "2026-12-08T15:41:57.531Z",
+  "total": 22,
+  "passed": 22,
   "checks": [
     {
       "name": "构造 v1 老库（2 条任务）",
@@ -13,7 +13,7 @@
     {
       "name": "迁移后可启动（进程能渲染界面）",
       "ok": true,
-      "detail": "view 文本长度=128"
+      "detail": "view 文本长度=136"
     },
     {
       "name": "迁移后老任务 A 仍在（界面可见）",
@@ -31,14 +31,14 @@
       "detail": "错误数=0"
     },
     {
-      "name": "迁移后 user_version=2",
+      "name": "迁移后 user_version=3",
       "ok": true,
-      "detail": "user_version=2\r tasks=2\r has_status=True\r has_uuid=True\r done_migrated=1\r "
+      "detail": "user_version=3\r tasks=2\r has_status=True\r has_uuid=True\r has_sort=True\r has_dep=1\r done_migrated=1\r "
     },
     {
-      "name": "迁移后新增 status/uuid 列",
+      "name": "迁移后新增 status/uuid/sort_order 列",
       "ok": true,
-      "detail": ""
+      "detail": "user_version=3\r\ntasks=2\r\nhas_status=True\r\nhas_uuid=True\r\nhas_sort=True\r\nhas_dep=1\r\ndone_migrated=1\r\n"
     },
     {
       "name": "done=1 被折算为 status=done",
@@ -48,7 +48,7 @@
     {
       "name": "迁移前自动备份已生成",
       "ok": true,
-      "detail": "E:\\DevCache\\temp\\g2-migrate-1796741719869\\backups"
+      "detail": "E:\\DevCache\\temp\\g2-migrate-1796744390001\\backups"
     },
     {
       "name": "变体库迁移后界面能读出任务",
@@ -61,9 +61,19 @@
       "detail": "无错误"
     },
     {
-      "name": "变体库补出 done_at 且版本升到 2",
+      "name": "变体库补出 done_at 且版本升到目标版本",
       "ok": true,
-      "detail": "uv=2\r has_done_at=True\r done_migrated=1\r "
+      "detail": "uv=3\r has_done_at=True\r done_migrated=1\r "
+    },
+    {
+      "name": "v2 库升级后两条任务都可见",
+      "ok": true,
+      "detail": "v2任务一 | v2任务二"
+    },
+    {
+      "name": "v2 库升到 v3 且 sort_order 已回填",
+      "ok": true,
+      "detail": "uv=3\r has_sort=True\r sorts=1,2\r dep=1\r "
     },
     {
       "name": "构造会迁移失败的 v1 库（worklog 缺 day 列）",
