@@ -1,0 +1,22 @@
+{
+  "finishedAt": "2026-12-08T14:29:06.652Z",
+  "build": "todo-events v0.1.0 (4 页 + CSP 修复)",
+  "exe": "F:\\代办事件\\dsh-v01\\src-tauri\\target\\release\\todo-events.exe",
+  "exeBytes": 5140480,
+  "exeSha256": "1d105ec9bebf2363465718fd705de7003987d44395f0a2f08d312eac60332b9d",
+  "ui": {
+    "total": 35,
+    "passed": 35
+  },
+  "restart": {
+    "total": 5,
+    "passed": 5
+  },
+  "total": 40,
+  "passed": 40,
+  "verdict": "PASS",
+  "jsErrors": {
+    "firstRun": 0,
+    "secondRun": 0
+  }
+}

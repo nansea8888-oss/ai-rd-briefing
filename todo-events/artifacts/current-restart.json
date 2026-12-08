@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "mode": "verify",
+  "finishedAt": "2026-12-08T14:29:06.652Z",
+  "checks": [
+    {
+      "name": "重启后已完成任务仍在任务列表",
+      "ok": true,
+      "detail": "仍在"
+    },
+    {
+      "name": "重启后被恢复的任务仍在",
+      "ok": true,
+      "detail": "仍在"
+    },
+    {
+      "name": "重启后项目仍在",
+      "ok": true,
+      "detail": "仍在"
+    },
+    {
+      "name": "重启后当天日志仍在",
+      "ok": true,
+      "detail": "E2E日志-C057050：完成信息架构精简与 Gate 证据补齐。"
+    },
+    {
+      "name": "重启后 JS 错误数为 0",
+      "ok": true,
+      "detail": "错误数=0"
+    }
+  ]
+}
