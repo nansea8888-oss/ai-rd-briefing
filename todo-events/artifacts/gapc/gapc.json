@@ -1,100 +1,124 @@
 {
   "ok": true,
   "mode": "gap-c-features",
-  "finishedAt": "2026-12-08T15:45:02.896Z",
-  "tag": "C525489",
-  "total": 18,
-  "passed": 18,
+  "finishedAt": "2026-12-08T16:13:47.130Z",
+  "tag": "C248404",
+  "total": 19,
+  "passed": 19,
   "checks": [
     {
       "name": "任务页有「未完成」快捷筛选",
       "ok": true,
-      "detail": "[\"全部\",\"未完成\",\"今日\",\"逾期\",\"已完成\"]"
+      "detail": "[\"全部\",\"未完成\",\"今日\",\"逾期\",\"已完成\"]",
+      "full": ""
     },
     {
       "name": "标记一条任务为完成",
       "ok": true,
-      "detail": "clicked"
+      "detail": "clicked",
+      "full": ""
     },
     {
       "name": "「未完成」+「已完成」= 「全部」",
       "ok": true,
-      "detail": "全部=5 未完成=3 已完成=2"
+      "detail": "全部=5 未完成=3 已完成=2",
+      "full": ""
     },
     {
       "name": "「未完成」视图不含已完成任务",
       "ok": true,
-      "detail": "含已完成=false"
+      "detail": "含已完成=false",
+      "full": ""
     },
     {
       "name": "行内「上移」按钮可用",
       "ok": true,
-      "detail": "clicked"
+      "detail": "clicked",
+      "full": ""
     },
     {
       "name": "上移后顺序发生变化",
       "ok": true,
-      "detail": "[\"C排序甲-C525489\",\"C排序乙-C525489\"] → [\"C排序乙-C525489\",\"C排序甲-C525489\"]"
+      "detail": "[\"C排序甲-C248404\",\"C排序乙-C248404\"] → [\"C排序乙-C248404\",\"C排序甲-C248404\"]",
+      "full": ""
     },
     {
       "name": "重启后手动排序仍保持",
       "ok": true,
-      "detail": "[\"C排序乙-C525489\",\"C排序甲-C525489\"]"
+      "detail": "[\"C排序乙-C248404\",\"C排序甲-C248404\"]",
+      "full": ""
     },
     {
       "name": "能取到两条任务 id",
       "ok": true,
-      "detail": "idA=42 idB=43"
+      "detail": "idA=58 idB=59",
+      "full": ""
     },
     {
       "name": "设置依赖：乙 依赖 甲",
       "ok": true,
-      "detail": "ok"
+      "detail": "ok",
+      "full": ""
     },
     {
       "name": "依赖标记「等待 N 项」出现在界面",
       "ok": true,
-      "detail": "{\"chips\":1,\"found\":true}"
+      "detail": "{\"chips\":1,\"found\":true}",
+      "full": ""
     },
     {
       "name": "拒绝依赖自己",
       "ok": true,
-      "detail": "rejected"
+      "detail": "rejected",
+      "full": ""
+    },
+    {
+      "name": "三节点循环依赖被拒（甲←乙←丙←甲）",
+      "ok": true,
+      "detail": "dep1=ok dep2=ok dep3=rejected",
+      "full": ""
     },
     {
       "name": "把被依赖任务设为完成",
       "ok": true,
-      "detail": "ok"
+      "detail": "ok",
+      "full": ""
     },
     {
       "name": "被依赖任务完成后不再显示等待",
       "ok": true,
-      "detail": "{\"chips\":0,\"found\":true}"
+      "detail": "{\"chips\":0,\"found\":true}",
+      "full": ""
     },
     {
       "name": "生成日报按钮可用",
       "ok": true,
-      "detail": "clicked"
+      "detail": "clicked",
+      "full": ""
     },
     {
       "name": "日报输出含完成/新增数量",
       "ok": true,
-      "detail": "志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 生成日报 生成周报（近 7 天） 日报 2026-12-08 ~ 2026-12-08 完成 3 项任务，新增 5 项。 当前仍有 1 项逾期未完成。 期间记录 4 条工作日志。 涉及项目：无。"
+      "detail": "日报 2026-12-09 ~ 2026-12-09 完成 3 项任务，新增 5 项。 当前仍有 1 项逾期未完成。 期间记录 4 条工作日志。 涉及项目：无。",
+      "full": "日报 2026-12-09 ~ 2026-12-09 完成 3 项任务，新增 5 项。 当前仍有 1 项逾期未完成。 期间记录 4 条工作日志。 涉及项目：无。"
     },
     {
       "name": "生成周报按钮可用",
       "ok": true,
-      "detail": "clicked"
+      "detail": "clicked",
+      "full": ""
     },
     {
       "name": "周报输出含日期区间或统计",
       "ok": true,
-      "detail": "工作记录 每日日志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 生成日报 生成周报（近 7 天） 周报 2026-12-02 ~ 2026-12-08 完成 3 "
+      "detail": "工作记录 每日日志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 生成日报 生成周报（近 7 天） 周报 2026-12-03 ~ 2026-12-09 完成 3 ",
+      "full": ""
     },
     {
       "name": "重启后 JS 错误为 0",
       "ok": true,
-      "detail": "错误数=0"
+      "detail": "错误数=0",
+      "full": ""
     }
   ]
 }

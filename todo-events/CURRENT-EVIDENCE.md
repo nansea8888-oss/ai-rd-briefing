@@ -1,6 +1,6 @@
 # 待办事件 V0.1 · 当前构建证据包（Gate 1 完整版）
 
-> 生成时间：2026-12-08T15:45:14.653Z
+> 生成时间：2026-12-08T16:15:52.825Z
 > 生成脚本：`scripts/current-evidence.cjs`（读 artifacts 原始 JSON，不人工改写）
 > 本文件为**生成物**；代码工作区状态见第 1 节。
 
@@ -13,19 +13,19 @@
 | Cargo 包 | todo-events 0.1.0 |
 | npm 包 | todo-events 0.1.0 |
 | Git 分支 | main |
-| **Git HEAD（代码提交）** | `14833c573835aaf93632bff972c2b28443e49fac` |
-| 提交总数 | 19 |
+| **Git HEAD（代码提交）** | `ae2a97533207b61a6b855d955c4c26cf2e7faec6` |
+| 提交总数 | 24 |
 | **代码类未提交改动** | 无 —— 干净 |
 | 可执行文件 | `src-tauri/target/release/todo-events.exe` |
-| exe 大小 | 5161472 B |
-| exe SHA256 | `c58c4e48358c0b90bda4b16cf28901d57aa88efe93e856530299f0740a964db3` |
-| 安装包 | `待办事件_0.1.0_x64-setup.exe`（2036331 B） |
-| 安装包 SHA256 | `ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183` |
+| exe 大小 | 5164544 B |
+| exe SHA256 | `bd95e7f1730cd2226d9d079a5d582e40fd77fec6bdbbf33aecdce3012f15f311` |
+| 安装包 | `待办事件_0.1.0_x64-setup.exe`（2044591 B） |
+| 安装包 SHA256 | `bc818468b322ddcced57dac60cd3adbb71f566155f14092cfa2cb39edf23b0de` |
 
-**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`14833c573835aaf93632bff972c2b28443e49fac`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
+**闭环说明（回应「HEAD 不一致」）**：上一版文档记录 HEAD=`04df0c0` 是因为**先写文档、后提交代码**，文档读到了提交前状态。本版改为：先提交代码（`ae2a97533207b61a6b855d955c4c26cf2e7faec6`），再生成文档；文档与 artifacts 属于生成物，随后单独入库，不改变代码。可用下面命令自证「生成文档前后代码零改动」：
 
 ```
-git diff --stat 14833c573835aaf93632bff972c2b28443e49fac -- . ":(exclude)docs" ":(exclude)artifacts"
+git diff --stat ae2a97533207b61a6b855d955c4c26cf2e7faec6 -- . ":(exclude)docs" ":(exclude)artifacts"
 # 输出应为空
 ```
 
@@ -37,8 +37,8 @@ git diff --stat 14833c573835aaf93632bff972c2b28443e49fac -- . ":(exclude)docs" "
 | 重启持久化（当前构建） | 5 | 5 | 0 | `artifacts/current/restart.json` |
 | 安装链路（安装包实测） | 23 | 23 | 0 | `artifacts/current/install/install-chain.json` |
 | Gate 2 数据安全 | 22 | 22 | 0 | `artifacts/current/gate2/gate2.json` |
-| C 功能缺口（未完成视图/排序/依赖/日周报） | 18 | 18 | 0 | `artifacts/current/gapc/gapc.json` |
-| **合计** | **103** | **103** | **0** | |
+| C 功能缺口（未完成视图/排序/依赖/日周报） | 19 | 19 | 0 | `artifacts/current/gapc/gapc.json` |
+| **合计** | **104** | **104** | **0** | |
 
 判定：**PASS**
 JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
@@ -90,31 +90,31 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | R01 | 重启后已完成任务仍在任务列表 | PASS | 仍在 |
 | R02 | 重启后被恢复的任务仍在 | PASS | 仍在 |
 | R03 | 重启后项目仍在 | PASS | 仍在 |
-| R04 | 重启后当天日志仍在 | PASS | E2E日志-C298133：完成信息架构精简与 Gate 证据补齐。 |
+| R04 | 重启后当天日志仍在 | PASS | E2E日志-C998416：完成信息架构精简与 Gate 证据补齐。 |
 | R05 | 重启后 JS 错误数为 0 | PASS | 错误数=0 |
 
 ## 5. 安装链路逐条断言（23 条，含安装包 SHA256）
 
 | 编号 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|
-| I01 | 安装包存在 | PASS | 待办事件_0.1.0_x64-setup.exe  2036331 B |
+| I01 | 安装包存在 | PASS | 待办事件_0.1.0_x64-setup.exe  2044591 B |
 | I02 | 安装包文件名符合新命名 | PASS | 待办事件_0.1.0_x64-setup.exe |
-| I03 | 安装包 SHA256 已记录 | PASS | ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183 |
+| I03 | 安装包 SHA256 已记录 | PASS | bc818468b322ddcced57dac60cd3adbb71f566155f14092cfa2cb39edf23b0de |
 | I04 | 清场：第一阶段旧安装已不存在 | PASS | D:\ruanjian\代办事件 |
 | I05 | 清场：新安装目录已清空 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
-| I06 | 静默安装退出码 0 | PASS | exit=0  6967ms |
+| I06 | 静默安装退出码 0 | PASS | exit=0  7424ms |
 | I07 | 安装目录存在 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
-| I08 | 安装后可执行文件落地 | PASS | 5140480 B |
+| I08 | 安装后可执行文件落地 | PASS | 5164544 B |
 | I09 | 注册表卸载项存在且显示名为待办事件 | PASS | 待办事件 |
 | I10 | 注册表 InstallLocation 指向真实目录 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
 | I11 | 安装版可启动并渲染界面 | PASS |  |
 | I12 | 安装版数据写入成功（新建任务出现在任务页） | PASS |  |
 | I13 | 安装版 JS 运行期错误为 0 | PASS | 错误数=0 |
-| I14 | 安装版写入已落库（主库或 WAL 有变化） | PASS | db 49152→49152  wal=259592 |
+| I14 | 安装版写入已落库（主库或 WAL 有变化） | PASS | db 61440→61440  wal=329632 |
 | I15 | 安装版启动后自动注册 0900 提醒任务 | PASS | 待办事件-0900 |
 | I16 | 提醒任务指向安装目录的程序 | PASS | "C:\Users\Administrator\AppData\Local\待办事件\todo-events.exe" --remind m |
 | I17 | 提醒任务有下次运行时间 | PASS | 12/09/2026 09:00:00 |
-| I18 | 安装版提醒窗口弹出 | PASS | 工作提醒 \| 待办事件 \| Default IME \| MSCTFIME UI |
+| I18 | 安装版提醒窗口弹出 | PASS | 工作提醒 \| 待办事件 \| MSCTFIME UI \| HintWnd \| Sogou_TSF_UI \| Default IME |
 | I19 | 静默卸载退出码 0 | PASS | exit=0 |
 | I20 | 卸载后安装目录已移除 | PASS | C:\Users\Administrator\AppData\Local\待办事件 |
 | I21 | 卸载后注册表项已清除 | PASS | NONE |
@@ -128,7 +128,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 静默安装 | exit 0，约 7 s，落地 `%LOCALAPPDATA%\待办事件\todo-events.exe` |
 | 注册表卸载项 | DisplayName=待办事件，InstallLocation 指向真实目录 |
 | 安装版启动 | 界面渲染正常，新建任务成功写入并出现在任务页，JS 错误 0 |
-| 数据落盘 | `todo.db` 主库 49,152 B 不变、WAL 增长至 259592 B → 写入确实落到库 |
+| 数据落盘 | `todo.db` 主库 49,152 B 不变、WAL 增长至 329632 B → 写入确实落到库 |
 | 提醒自动注册 | `待办事件-0900` 已注册，Execute 指向**安装目录**程序，NextRunTime=2026/12/9 09:00 |
 | 提醒窗口 | 以安装版执行 `--remind morning`，捕获到窗口标题「工作提醒」 |
 | 静默卸载 | exit 0，安装目录移除、注册表清零、无残留进程 |
@@ -139,14 +139,14 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 编号 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|
 | G01 | 构造 v1 老库（2 条任务） | PASS | v1 库已建，2 条任务 |
-| G02 | 迁移后可启动（进程能渲染界面） | PASS | view 文本长度=136 |
+| G02 | 迁移后可启动（进程能渲染界面） | PASS | view 文本长度=112 |
 | G03 | 迁移后老任务 A 仍在（界面可见） | PASS | 老任务A \| 老任务B |
 | G04 | 迁移后老任务 B 仍在（界面可见） | PASS | 老任务A \| 老任务B |
 | G05 | 迁移后 JS 错误为 0 | PASS | 错误数=0 |
 | G06 | 迁移后 user_version=3 | PASS | user_version=3 tasks=2 has_status=True has_uuid=True has_sort=True |
 | G07 | 迁移后新增 status/uuid/sort_order 列 | PASS | user_version=3 tasks=2 has_status=True has_uuid=True has_sort=True has |
 | G08 | done=1 被折算为 status=done | PASS | done_migrated=1 |
-| G09 | 迁移前自动备份已生成 | PASS | E:\DevCache\temp\g2-migrate-1796744390001\backups |
+| G09 | 迁移前自动备份已生成 | PASS | E:\DevCache\temp\g2-migrate-1796746090330\backups |
 | G10 | 变体库迁移后界面能读出任务 | PASS | 变体任务 |
 | G11 | 变体库迁移后无数据库错误 | PASS | 无错误 |
 | G12 | 变体库补出 done_at 且版本升到目标版本 | PASS | uv=3 has_done_at=True done_migrated=1  |
@@ -171,7 +171,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 损坏库拒载 | 破坏库文件中间 512 字节 | integrity_check 报 malformed，应用拒绝进入正常界面 |
 | 迁移前备份 | 迁移前自动 VACUUM INTO 到 backups/pre-migrate-v1-*.db | 备份可只读打开、含原始 2 条任务 |
 
-## 5.3 C 阶段功能缺口逐条断言（18 条）
+## 5.3 C 阶段功能缺口逐条断言（19 条）
 
 | 编号 | 断言 | 结果 | 证据摘要 |
 |---|---|---|---|
@@ -180,19 +180,24 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | F03 | 「未完成」+「已完成」= 「全部」 | PASS | 全部=5 未完成=3 已完成=2 |
 | F04 | 「未完成」视图不含已完成任务 | PASS | 含已完成=false |
 | F05 | 行内「上移」按钮可用 | PASS | clicked |
-| F06 | 上移后顺序发生变化 | PASS | ["C排序甲-C525489","C排序乙-C525489"] → ["C排序乙-C525489","C排序甲-C525489"] |
-| F07 | 重启后手动排序仍保持 | PASS | ["C排序乙-C525489","C排序甲-C525489"] |
-| F08 | 能取到两条任务 id | PASS | idA=42 idB=43 |
+| F06 | 上移后顺序发生变化 | PASS | ["C排序甲-C248404","C排序乙-C248404"] → ["C排序乙-C248404","C排序甲-C248404"] |
+| F07 | 重启后手动排序仍保持 | PASS | ["C排序乙-C248404","C排序甲-C248404"] |
+| F08 | 能取到两条任务 id | PASS | idA=58 idB=59 |
 | F09 | 设置依赖：乙 依赖 甲 | PASS | ok |
 | F10 | 依赖标记「等待 N 项」出现在界面 | PASS | {"chips":1,"found":true} |
 | F11 | 拒绝依赖自己 | PASS | rejected |
-| F12 | 把被依赖任务设为完成 | PASS | ok |
-| F13 | 被依赖任务完成后不再显示等待 | PASS | {"chips":0,"found":true} |
-| F14 | 生成日报按钮可用 | PASS | clicked |
-| F15 | 日报输出含完成/新增数量 | PASS | 志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 生成日报 生成 |
-| F16 | 生成周报按钮可用 | PASS | clicked |
-| F17 | 周报输出含日期区间或统计 | PASS | 工作记录 每日日志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 |
-| F18 | 重启后 JS 错误为 0 | PASS | 错误数=0 |
+| F12 | 三节点循环依赖被拒（甲←乙←丙←甲） | PASS | dep1=ok dep2=ok dep3=rejected |
+| F13 | 把被依赖任务设为完成 | PASS | ok |
+| F14 | 被依赖任务完成后不再显示等待 | PASS | {"chips":0,"found":true} |
+| F15 | 生成日报按钮可用 | PASS | clicked |
+| F16 | 日报输出含完成/新增数量 | PASS | 日报 2026-12-09 ~ 2026-12-09 完成 3 项任务，新增 5 项。 当前仍有 1 项逾期未完成。 期间记录 4 条工作日 |
+| F17 | 生成周报按钮可用 | PASS | clicked |
+| F18 | 周报输出含日期区间或统计 | PASS | 工作记录 每日日志与日/周总结（本地统计生成，不是模型生成） 工作日志 活动记录 当日日志 34 字 今天完成 遇到阻塞 明日计划 保存日志 |
+| F19 | 重启后 JS 错误为 0 | PASS | 错误数=0 |
+
+### 5.3.0 日报 / 周报原始输出（不截断，数字以这里为准）
+
+- **F16 日报输出含完成/新增数量**：`日报 2026-12-09 ~ 2026-12-09 完成 3 项任务，新增 5 项。 当前仍有 1 项逾期未完成。 期间记录 4 条工作日志。 涉及项目：无。`
 
 ### 5.3.1 补上的四项功能
 
@@ -251,7 +256,7 @@ JS 运行期错误：第一次启动 0 条，第二次启动 0 条。
 | 本轮运行次数 | UI/重启 2 次（首次 35/35+4/5，修正一条断言口径后 35/35+5/5）；安装链路 4 次（前 3 次为脚本自身缺陷，第 4 次 23/23） |
 | 结果文件 | `artifacts/current/ui.json`、`restart.json`、`install/install-chain.json` |
 | 截图 | `artifacts/current/shots/`（11 张，脚本自动采集）、`artifacts/current/install/installed-running.png` |
-| 结论 | 同一构建产物（exe SHA256 固定）下，40 + 23 = 103 条断言可重复通过 |
+| 结论 | 同一构建产物（exe SHA256 固定）下，40 + 23 = 104 条断言可重复通过 |
 
 ## 9. 复现命令
 

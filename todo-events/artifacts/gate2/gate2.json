@@ -1,7 +1,7 @@
 {
   "ok": true,
   "mode": "gate2-data-safety",
-  "finishedAt": "2026-12-08T15:41:57.531Z",
+  "finishedAt": "2026-12-08T16:10:40.536Z",
   "total": 22,
   "passed": 22,
   "checks": [
@@ -13,7 +13,7 @@
     {
       "name": "迁移后可启动（进程能渲染界面）",
       "ok": true,
-      "detail": "view 文本长度=136"
+      "detail": "view 文本长度=112"
     },
     {
       "name": "迁移后老任务 A 仍在（界面可见）",
@@ -48,7 +48,7 @@
     {
       "name": "迁移前自动备份已生成",
       "ok": true,
-      "detail": "E:\\DevCache\\temp\\g2-migrate-1796744390001\\backups"
+      "detail": "E:\\DevCache\\temp\\g2-migrate-1796746090330\\backups"
     },
     {
       "name": "变体库迁移后界面能读出任务",

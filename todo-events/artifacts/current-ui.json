@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "tag": "C862385",
-  "finishedAt": "2026-12-08T14:59:12.414Z",
+  "tag": "C998416",
+  "finishedAt": "2026-12-08T16:08:08.217Z",
   "exe": "F:\\代办事件\\dsh-v01\\src-tauri\\target\\release\\todo-events.exe",
-  "exeSha256": "cb249bc06698518ab24f34127117fb5e6d37866de73f6567cc94ba7f0b15eae3",
+  "exeSha256": "3e59b6aa8e86ca56940401bb042b21b4ab7f48c6a5342c24b66238ec302d5198",
   "total": 35,
   "passed": 35,
   "checks": [
@@ -55,12 +55,12 @@
     {
       "name": "日历含任务标记",
       "ok": true,
-      "detail": "标记=3"
+      "detail": "标记=1"
     },
     {
       "name": "列表↔日历切换后列表数据不变",
       "ok": true,
-      "detail": "条数=9"
+      "detail": "条数=2"
     },
     {
       "name": "行内顺延按钮可用",
@@ -160,7 +160,7 @@
     {
       "name": "备份列表出现记录",
       "ok": true,
-      "detail": "行数=8"
+      "detail": "行数=9"
     },
     {
       "name": "备份校验按钮可用",
@@ -170,7 +170,7 @@
     {
       "name": "校验返回真实库信息",
       "ok": true,
-      "detail": "v2 · 任务 9 · 项目 3 · 日志 4"
+      "detail": "v3 · 任务 2 · 项目 1 · 日志 2"
     },
     {
       "name": "设置页渲染完成",

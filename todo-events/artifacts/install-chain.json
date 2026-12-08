@@ -1,18 +1,18 @@
 {
   "ok": true,
   "mode": "install-chain",
-  "finishedAt": "2026-12-08T14:37:25.225Z",
+  "finishedAt": "2026-12-08T16:15:47.874Z",
   "setup": {
     "file": "待办事件_0.1.0_x64-setup.exe",
-    "bytes": 2036331,
-    "sha256": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+    "bytes": 2044591,
+    "sha256": "bc818468b322ddcced57dac60cd3adbb71f566155f14092cfa2cb39edf23b0de"
   },
   "installDir": "C:\\Users\\Administrator\\AppData\\Local\\待办事件",
   "db": {
     "path": "C:\\Users\\Administrator\\AppData\\Roaming\\com.nansea.todoevents\\todo.db",
-    "before": 49152,
-    "after": 49152,
-    "wal": 259592
+    "before": 61440,
+    "after": 61440,
+    "wal": 329632
   },
   "total": 23,
   "passed": 23,
@@ -20,7 +20,7 @@
     {
       "name": "安装包存在",
       "ok": true,
-      "detail": "待办事件_0.1.0_x64-setup.exe  2036331 B"
+      "detail": "待办事件_0.1.0_x64-setup.exe  2044591 B"
     },
     {
       "name": "安装包文件名符合新命名",
@@ -30,7 +30,7 @@
     {
       "name": "安装包 SHA256 已记录",
       "ok": true,
-      "detail": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+      "detail": "bc818468b322ddcced57dac60cd3adbb71f566155f14092cfa2cb39edf23b0de"
     },
     {
       "name": "清场：第一阶段旧安装已不存在",
@@ -45,7 +45,7 @@
     {
       "name": "静默安装退出码 0",
       "ok": true,
-      "detail": "exit=0  6967ms"
+      "detail": "exit=0  7424ms"
     },
     {
       "name": "安装目录存在",
@@ -55,7 +55,7 @@
     {
       "name": "安装后可执行文件落地",
       "ok": true,
-      "detail": "5140480 B"
+      "detail": "5164544 B"
     },
     {
       "name": "注册表卸载项存在且显示名为待办事件",
@@ -85,7 +85,7 @@
     {
       "name": "安装版写入已落库（主库或 WAL 有变化）",
       "ok": true,
-      "detail": "db 49152→49152  wal=259592"
+      "detail": "db 61440→61440  wal=329632"
     },
     {
       "name": "安装版启动后自动注册 0900 提醒任务",
@@ -105,7 +105,7 @@
     {
       "name": "安装版提醒窗口弹出",
       "ok": true,
-      "detail": "工作提醒 | 待办事件 | Default IME | MSCTFIME UI"
+      "detail": "工作提醒 | 待办事件 | MSCTFIME UI | HintWnd | Sogou_TSF_UI | Default IME"
     },
     {
       "name": "静默卸载退出码 0",

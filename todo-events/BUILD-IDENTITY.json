@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-08T15:45:14.913Z",
-  "headA": "14833c573835aaf93632bff972c2b28443e49fac",
-  "headB": "3947c041dca027844e4aed0692fa6a1e8cd432b8",
+  "generatedAt": "2026-12-08T16:15:53.103Z",
+  "headA": "ae2a97533207b61a6b855d955c4c26cf2e7faec6",
+  "headB": "e3882406e6269f43fc1d6a93d6c5e651b0c2051b",
   "codeDiffBetweenAB": "",
-  "command": "git diff --stat 14833c573835aaf93632bff972c2b28443e49fac 3947c041dca027844e4aed0692fa6a1e8cd432b8 -- . \":(exclude)docs\" \":(exclude)artifacts\"",
+  "command": "git diff --stat ae2a97533207b61a6b855d955c4c26cf2e7faec6 e3882406e6269f43fc1d6a93d6c5e651b0c2051b -- . \":(exclude)docs\" \":(exclude)artifacts\"",
   "interpretation": "两提交之间只有 docs/ 与 artifacts/ 变化，代码零改动",
   "workspaceCleanCodeOnly": true,
   "artifacts": {
     "exe": {
       "path": "src-tauri/target/release/todo-events.exe",
-      "bytes": 5161472,
-      "sha256": "c58c4e48358c0b90bda4b16cf28901d57aa88efe93e856530299f0740a964db3"
+      "bytes": 5164544,
+      "sha256": "bd95e7f1730cd2226d9d079a5d582e40fd77fec6bdbbf33aecdce3012f15f311"
     },
     "installers": [
       {
         "file": "待办事件_0.1.0_x64-setup.exe",
-        "bytes": 2036331,
-        "sha256": "ed047cbcb2fd158a161e5da69dc91bb5f615364917f22a4100d097005d366183"
+        "bytes": 2044591,
+        "sha256": "bc818468b322ddcced57dac60cd3adbb71f566155f14092cfa2cb39edf23b0de"
       }
     ]
   },
@@ -24,6 +24,7 @@
     "ui": "35/35",
     "restart": "5/5",
     "install": "23/23",
-    "gate2": "22/22"
+    "gate2": "22/22",
+    "gapc": "19/19"
   }
 }
