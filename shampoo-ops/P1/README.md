@@ -10,7 +10,7 @@
 | [TASK-P1.md](TASK-P1.md) | P1 任务书（下发实现方的完整规格：文件清单 / 数据 schema / 校验 / 写入九步 / 备份 / 种子口径 / 禁止项） |
 | [ACCEPTANCE-SUBMISSION.md](ACCEPTANCE-SUBMISSION.md) | **待审**：A 组 + J 组逐条 → 实测 → 证据路径；含缺陷 D1 与两次取证事故 |
 | [SPEC-RULING-2026-12-11.md](SPEC-RULING-2026-12-11.md) | 规格侧 7 项裁决（Q01/Q03/Q05/Q06/Q07/Q08/Q14）原文 + 逐条表态 |
-| [IMPLEMENTER-NOTES.md](IMPLEMENTER-NOTES.md) | 实现方记录的歧义取舍（供审阅是否越界） |
+| [VERDICT-2026-12-11.md](VERDICT-2026-12-11.md) | **验收结论（ChatGPT 独立会话）**：BLOCKED，23 PASS / 0 FAIL / 1 BLOCKED（A06 手机实访） |`r`n| [IMPLEMENTER-NOTES.md](IMPLEMENTER-NOTES.md) | 实现方记录的歧义取舍（供审阅是否越界） |
 
 ## 证据（evidence/）
 
