@@ -1,0 +1,10 @@
+== 处置时间: 2026-12-11 07:25:08 +08:00
+== 步骤1: 停旧原型 (7701=server.cjs PID 26788；7702=serve.cjs PID 60784)
+before: PID=26788 cmd="<NODE>" server.cjs 
+after:  PID=26788 仍存在=False
+before: PID=60784 cmd="<NODE>" serve.cjs 
+after:  PID=60784 仍存在=False
+== 端口复核 (7700-7800)
+listen 127.0.0.1:7799 pid=45220
+listen 127.0.0.1:7788 pid=42472
+== 7701 独占性检查: 0 个监听

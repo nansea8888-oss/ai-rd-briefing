@@ -1,0 +1,49 @@
+node.exe : (node:72436) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }
+) will be removed. Use fs.rm(path, { recursive: true }) instead
+所在位置 行:7 字符: 8
++ $out = & node "$root\_过程\tools\p1-acceptance.cjs" 2>&1 | Out-String
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:72436) [D...true }) instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS  A01  无 npm 安装步骤  [package.json/node_modules/package-lock 均不存在，运行代码无 npm 调用]
+PASS  A02  无前端框架 / TypeScript  [无 .ts/.tsx，无框架关键字]
+PASS  A03  无 CDN / 外部字体（只扫运行时代码，README 说明文字不计）
+PASS  A09  无数据库依赖  [仅 JSON 文件]
+PASS  PRE  验收前 7701 端口空闲（无第三方实例冒名）  [free]
+PASS  A04  Node 内置 http 监听 7701  [health 200, ok=true]
+PASS  A05  localhost 可访问  [serverDate=2026-12-11T07:41:04+08:00]
+PASS  A08  无登录单人可用  [无 cookie/session，直接 200]
+PASS  J02a  合法 PUT 成功  [status=200]
+PASS  J02b  过期 revision → 409  [status=409]
+PASS  J02c  负数金额 → 400  [status=400]
+PASS  J02d  订单数小数 → 400  [status=400]
+PASS  J02e  未知字段 → 400  [status=400]
+PASS  J02f  非 JSON Content-Type → 415  [status=415]
+PASS  J02g  空值与 0 区分（0 存 0，null 存 null）  [{"zero":0,"nulled":null}]
+PASS  J12  超大请求 → 413  [status=413]
+PASS  J11  路径穿越全部拒绝  [/../server.cjs=403 /%2e%2e/server.cjs=403 /assets/../data/tasks.json=403 /assets/%2e%2e/data/tasks.json=403]
+PASS  J05  每次写入都有备份（新增快照目录）  [新增 tasks 快照=7（本节共 9 次写入）]
+PASS  J06  单文件保留最近 7 份  [tasks 备份目录=7]
+PASS  J04  20 并发写入串行化且文件完整  [revisions=21 unique=20]
+PASS  J03  临时文件 + rename 原子替换，且无残留  [tmp 文件残留=0]
+PASS  J10  写入失败保留原文件字节  [status=500 hash bba83002c8957a70->bba83002c8957a70]
+PASS  A10  重启后数据保留  [rev 10->10]
+PASS  J14  重启后逐字段一致  [object equal=true]
+PASS  J01  主数据为本地 JSON + 有启动日志  [data/*.json=7]
+PASS  J07  损坏文件被隔离且不重建空数据  [status=503 quarantined=1 contentsGone=true otherEntity=200]
+PASS  J08a  恢复 CLI --list 可用  [len=1125]
+PASS  J08  恢复前先备份当前数据（快照内容逐字节等于恢复前文件）  [exit=0 snapshots-matching=2]
+PASS  J09  恢复校验 schemaVersion，失败不动文件  [exit=2 hash e79d2037cdc62c61->e79d2037cdc62c61]
+PASS  J06b  恢复后单文件备份仍 ≤7 份（D1 回归）  [{"daily-metrics.json":7,"app-meta.json":7,"tasks.json":7}]
+PASS  A06  局域网可达前置条件（绑定 0.0.0.0 + 防火墙放行）  [bind=0.0.0.0 firewall=True lanSelf=200（手机实访待用户）]
+PASS  A07  手机 UA 写入后电脑端同源可见  [mobile=200 desktop sees gmv=12.5]
+PASS  J13  服务停止时请求失败而非伪成功  [connection refused（UI 级待 P2 表单复验）]
+PASS  CLEAN  测试后数据已还原、无隔离残留  [corrupt 残留=0]
+PASS  CLEAN2  测试后 7 份数据字节与运行前逐字节相同  [all equal]
+
+结果：PASS 35 / FAIL 0
+
+
+exit=0

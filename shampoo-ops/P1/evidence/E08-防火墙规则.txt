@@ -1,0 +1,4 @@
+== 防火墙处置: 2026-12-11 07:25:15 +08:00
+created: shampoo-ops 7701 (LAN) | Inbound | Allow | profile=Private | enabled=True
+verify: name=shampoo-ops 7701 (LAN) enabled=True dir=Inbound action=Allow profile=Private proto=TCP port=7701
+回滚命令: Remove-NetFirewallRule -DisplayName 'shampoo-ops 7701 (LAN)'
