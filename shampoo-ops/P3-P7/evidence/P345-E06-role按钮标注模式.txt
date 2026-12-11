@@ -1,0 +1,11 @@
+{
+ "annotateOn": "on",
+ "view1": "content",
+ "roleRows": 20,
+ "clickable": true,
+ "changed": true,
+ "before": "内容详情\n抖音 · 修订 1\n查备案\n平台\n抖音\n内容 ID\ncontent-2",
+ "after": "内容详情\n抖音 · 修订 1\n摸发根\n平台\n抖音\n内容 ID\ncontent-2",
+ "dialogOpen": false,
+ "annotateOff": "off"
+}
