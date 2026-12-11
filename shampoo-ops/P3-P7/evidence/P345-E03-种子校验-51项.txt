@@ -1,0 +1,61 @@
+== DSH 独立校验：P1 种子数据 ==
+时间: 2026/12/11 08:08:35
+产品目录: <WORKBENCH>\shampoo-ops
+源文件: 10_内容执行包_30天x4平台.md / 11_素材配置指南.md
+今日: 2026-12-11  本周: 2026-W50
+
+PASS  UTF-8 无 BOM: tasks.json
+PASS  schemaVersion=1: tasks.json  [got 1]
+PASS  items 是数组: tasks.json
+PASS  UTF-8 无 BOM: contents.json
+PASS  schemaVersion=1: contents.json  [got 1]
+PASS  items 是数组: contents.json
+PASS  UTF-8 无 BOM: materials.json
+PASS  schemaVersion=1: materials.json  [got 1]
+PASS  items 是数组: materials.json
+PASS  UTF-8 无 BOM: period-tasks.json
+PASS  schemaVersion=1: period-tasks.json  [got 1]
+PASS  items 是数组: period-tasks.json
+PASS  UTF-8 无 BOM: daily-metrics.json
+PASS  schemaVersion=1: daily-metrics.json  [got 1]
+PASS  items 是数组: daily-metrics.json
+PASS  UTF-8 无 BOM: annotations.json
+PASS  schemaVersion=1: annotations.json  [got 1]
+PASS  items 是数组: annotations.json
+PASS  app-meta appVersion=1.0.0  [1.0.0]
+PASS  app-meta schemaVersion=1
+PASS  字段集合严格匹配 §2
+PASS  daily 任务 = 19  [got 19]
+PASS  软任务 = 1（level=weekly, isRequired=false）  [weekly=1]
+PASS  tasks 总数 = 20  [got 20]
+PASS  contents = 20（19 + 公众号第1篇，P2 补齐）  [got 20]
+PASS  materials = 21  [got 21]
+PASS  周任务 = 5  [got 5]
+PASS  月任务 = 6  [got 6]
+PASS  daily-metrics 至多 1 条且数值为空（运行时状态）  [got 1]
+PASS  annotations 空
+PASS  daily 日期集合 = 今天-3 … 今天+3  [2026-12-08,2026-12-09,2026-12-10,2026-12-11,2026-12-12,2026-12-13,2026-12-14]
+PASS  今天恰好 4 条硬任务（抖音2+小红书1+视频号1）  [today=2026-12-11 n=4]
+PASS  软任务 date=null 且 periodKey=本周 ISO 周  [2026-W50 vs 2026-W50]
+PASS  周任务 periodKey=本周  [2026-W50]
+PASS  月任务 periodKey=2026-12  [2026-12]
+PASS  task id 规则
+PASS  软任务 id 形如 task-<D4日期>-wechat_mp-01  [task-20261211-wechat_mp-01]
+PASS  material id 规则 s1-s10/p1-p6/t1-t5
+PASS  id 唯一（tasks/contents/materials/period）
+PASS  引用完整性（contentId / materialIds / related*）
+PASS  软任务 contentId=content-wechat-mp-01（P2 补齐后）  [content-wechat-mp-01]
+PASS  platform script 字段形状严格匹配
+PASS  内容文本逐字出自 10 号文（hook/points/ending/正文/开头/结尾）
+PASS  21 素材 name/description 逐字出自 11 号文
+PASS  所有 contents source.verified=false
+PASS  所有 contents 记录了 source.fileName=10_内容执行包…
+PASS  所有 contents 有 source.anchor
+PASS  全部 status=pending（tasks/periods/materials）
+PASS  时间戳格式 +08:00 本地时间
+PASS  tasks/contents revision 为正整数（运行时已递增属正常）  [task rev 范围 1-21]
+PASS  「发涩」在种子内跨平台（≥2 平台）  [xiaohongshu,douyin,wechat_channel,wechat_mp]
+
+结果：PASS 51 / FAIL 0
+
+exit=0

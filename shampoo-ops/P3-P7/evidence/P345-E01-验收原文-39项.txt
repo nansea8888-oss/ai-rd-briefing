@@ -1,0 +1,43 @@
+PASS  P3-TABS  五视图 tab 存在
+PASS  P3-CONTENT-VIEW  切到内容库  [view=content]
+PASS  E-CONTENT  内容库列出内容（≥20）  [rows=21]
+PASS  E-DETAIL  内容详情含平台字段  [内容详情 抖音 · 修订 1 查备案 平台 抖音 内容 ID content-2]
+PASS  L-BADGE  来源徽章「示例·未核对」
+PASS  L-SRC  显示源文件名
+PASS  F07  「发涩」四平台命中  [n=5 platforms=抖音/小红书/视频号/公众号]
+PASS  F08  结果显示命中字段与片段  [搜索结果 内容 5 条 · 素材 0 条 · 命中平台 4 个 抖音 涩我不狡辩 痛点 1： 洗完发涩 抖音 洗法反了 ]
+PASS  F09  点击结果打开内容  [view=content]
+PASS  F06  可按素材名检索  [hits=1]
+PASS  F10  无结果空状态  [没有匹配「zzzz不存在」的内容或素材 原因：搜索范围是内容标题、各平台脚本全部]
+PASS  E01  素材 21 项  [cards=42]
+PASS  E02/E03  素材三态切换并落盘  [pending→done]
+PASS  E02b  循环回原状态
+PASS  D-VIEW  切到周/月任务  [view=period]
+PASS  D01/D02  周 5 + 月 6  [items=22 0 / 5 | 0 / 6]
+PASS  D03  周任务勾选落盘  [status=done]
+PASS  D05  周进度独立且更新为 1/5  [1 / 5 | 20%]
+PASS  D03b  可撤销
+PASS  D08  软任务单列不计入  [hit]
+PASS  D06  月进度独立显示
+PASS  G08  历史列表可见  [rows=1]
+PASS  G03/G04  非法值被拒（负订单）  [每日数据历史 1 条记录 · 日期倒序 日期倒序，每行可单独编辑并保存（PUT /api/daily]
+PASS  G01/G07  合法值保存落盘
+PASS  G05  空值保存为 null
+PASS  H01/H02  标注开关 + 虚线框  [dashed=18]
+PASS  H03  点块打开意见弹窗
+PASS  H04/H05  意见保存落盘  [n=1]
+PASS  H11  稳定 componentId  [{"componentId":"dash.today-progress","label":"工作台·今日进度"}]
+PASS  H06  标记点出现
+PASS  H08  可标记已处理  [resolved]
+PASS  H09  标注下输入框可用
+PASS  H10  标注下点完成不被拦  [status=done]
+PASS  K01  冻结色板  [["#F5F3EC","#244C3B","#E98568","rgb(245, 243, 236)"]]
+PASS  CR1  无手机媒体查询  [media=0]
+PASS  A07b  无 localStorage 写入
+PASS  A03b  无外部资源
+PASS  K06  无横向溢出  [1403<=1403]
+PASS  CLEAN  data 逐字节还原
+
+结果：PASS 39 / FAIL 0
+
+exit=0
